@@ -25,6 +25,7 @@ IUSE="pservers zeroconf ${ALL_STORAGE_EXP[*]} ${ALL_ADVERTISERS_EXP[*]}"
 
 RDEPEND="acct-user/mirrors
          acct-group/mirrors
+         app-admin/apache-tools
          dev-python/croniter
          dev-python/asyncio-glib
          dev-python/aiohttp
