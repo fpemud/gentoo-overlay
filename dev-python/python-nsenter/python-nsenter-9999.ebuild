@@ -17,5 +17,13 @@ SLOT="0"
 IUSE=""
 
 DEPEND="dev-python/setuptools[${PYTHON_USEDEP}]
+        dev-python/wheel[${PYTHON_USEDEP}]
+        dev-python/pip[${PYTHON_USEDEP}]
+        dev-python/flake8[${PYTHON_USEDEP}]
         dev-python/contextlib2[${PYTHON_USEDEP}]"
 RDEPEND=""
+
+src_prepare() {
+	default
+	sed -i "/entry_points/d" setup.py	# do not install /usr/bin/nsenter
+}
