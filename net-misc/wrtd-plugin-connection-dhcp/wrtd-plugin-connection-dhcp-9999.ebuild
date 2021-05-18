@@ -6,7 +6,7 @@ EAPI="6"
 
 inherit git-r3
 
-EGIT_REPO_URI="https://github.com/flexWRT/wrtd-plugin-wconn-dhcp"
+EGIT_REPO_URI="https://gitee.com/fpemud/wrtd-plugin-connection-dhcp"
 SRC_URI=""
 KEYWORDS="-* amd64 x86"
 
@@ -15,6 +15,5 @@ LICENSE="GPL-3"
 SLOT="0"
 IUSE=""
 
-RDEPEND="net-misc/wrtd
-         net-misc/dhcp[client]"
+RDEPEND="net-misc/wrtd"
 DEPEND=""
