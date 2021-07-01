@@ -152,9 +152,6 @@ src_configure() {
 src_install() {
 	cmake_src_install
 
-	newinitd "${FILESDIR}/${PN}-initd" "${PN}"
-	newconfd "${FILESDIR}/${PN}-confd" "${PN}"
-
 	keepdir /var/{lib,log}/ethminer
 	fowners ethminer:ethminer /var/{lib,log}/ethminer
 }
