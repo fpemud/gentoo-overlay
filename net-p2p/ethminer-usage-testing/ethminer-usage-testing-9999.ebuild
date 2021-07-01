@@ -12,7 +12,7 @@ HOMEPAGE="https://github.com/ethereum-mining/ethminer"
 
 EGIT_REPO_URI="https://github.com/TroyNeubauer/ethminer.git"
 EGIT_SUBMODULES=( cmake/cable )
-EGIT_BRANCH="usage-tesing"
+EGIT_BRANCH="usage-testing"
 KEYWORDS="~amd64 ~x86"
 
 LICENSE="GPL-3+ LGPL-3+"
@@ -38,6 +38,7 @@ DEPEND="${RDEPEND}
 BDEPEND="
 	>=dev-util/cmake-3.5
 	virtual/pkgconfig
+        dev-cpp/cli11
 "
 
 pkg_setup() {
