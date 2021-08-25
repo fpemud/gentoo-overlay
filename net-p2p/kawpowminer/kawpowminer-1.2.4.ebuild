@@ -33,27 +33,27 @@ fi
 
 LICENSE="GPL-3.0"
 SLOT="0"
-#IUSE="apicore binkern cpu cuda dbus debug +opencl verbose-debug"
+IUSE="apicore binkern cpu cuda dbus debug +opencl verbose-debug"
 
 #QA_PREBUILT="${KERNELS_DIR}/ethash_*"
 
-#RDEPEND="
-#	dev-cpp/ethash
-#	>=dev-cpp/libjson-rpc-cpp-1.0.0[http-client]
-#	dev-libs/boost
-#	dev-libs/jsoncpp
-#	dev-libs/openssl
-#	cuda? ( dev-util/nvidia-cuda-toolkit )
-#	dbus? ( sys-apps/dbus )
-#	opencl? ( virtual/opencl )
-#"
-#DEPEND="${RDEPEND}
-#	dbus? ( virtual/pkgconfig )
-#"
-#BDEPEND="
-#	>=dev-util/cmake-3.5
-#	virtual/pkgconfig
-#"
+RDEPEND="
+	dev-cpp/ethash
+	>=dev-cpp/libjson-rpc-cpp-1.0.0[http-client]
+	dev-libs/boost
+	dev-libs/jsoncpp
+	dev-libs/openssl
+	cuda? ( dev-util/nvidia-cuda-toolkit )
+	dbus? ( sys-apps/dbus )
+	opencl? ( virtual/opencl )
+"
+DEPEND="${RDEPEND}
+	dbus? ( virtual/pkgconfig )
+"
+BDEPEND="
+	>=dev-util/cmake-3.5
+	virtual/pkgconfig
+"
 
 #pkg_setup() {
 #	enewgroup ethminer
@@ -142,25 +142,25 @@ src_prepare() {
 }
 
 src_configure() {
-#	local mycxxflags=(
-#		-Wno-deprecated-declarations
-#		-I"${WORKDIR}/CLI11-${CLI11_VER}/include"
-#	)
-#
-#	append-cxxflags ${mycxxflags[@]}
-#
-#	local mycmakeargs=(
-#		-DBUILD_SHARED_LIBS=OFF
-#
-#		-DAPICORE=$(usex apicore)
-#		-DBINKERN=$(usex binkern)
-#		-DDEVBUILD=$(usex verbose-debug)
-#		-DETHASHCL=$(usex opencl)
-#		-DETHASHCPU=$(usex cpu)
-#		-DETHASHCUDA=$(usex cuda)
-#		-DETHDBUS=$(usex dbus)
-#	)
-#
+	local mycxxflags=(
+		-Wno-deprecated-declarations
+		-I"${WORKDIR}/CLI11-${CLI11_VER}/include"
+	)
+
+	append-cxxflags ${mycxxflags[@]}
+
+	local mycmakeargs=(
+		-DBUILD_SHARED_LIBS=OFF
+
+		-DAPICORE=$(usex apicore)
+		-DBINKERN=$(usex binkern)
+		-DDEVBUILD=$(usex verbose-debug)
+		-DETHASHCL=$(usex opencl)
+		-DETHASHCPU=$(usex cpu)
+		-DETHASHCUDA=$(usex cuda)
+		-DETHDBUS=$(usex dbus)
+	)
+
 	cmake_src_configure
 }
 
