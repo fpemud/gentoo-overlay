@@ -2,13 +2,14 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
+EAPI=7
 
-PYTHON_COMPAT=( python2_7 )
+PYTHON_COMPAT=( python3_9 )
 
-EGIT_REPO_URI="git://github.com/houtianze/bypy.git"
+EGIT_REPO_URI="https://github.com/houtianze/bypy.git"
 
 inherit git-r3 distutils-r1
+
 DESCRIPTION="Python client for Baidu Yun Cloud Storage"
 HOMEPAGE="https://github.com/houtianze/bypy"
 
