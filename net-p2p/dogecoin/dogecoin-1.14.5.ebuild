@@ -41,7 +41,13 @@ src_prepare() {
 	default
 
 	eautoreconf
+
 	sed -i 's#/var/lib/dogecoin#/var/cache/dogecoin#g' contrib/init/dogecoind.service
+
+	sed -i 's/TemporaryFileSystem/#TemporaryFileSystem/g' contrib/init/dogecoind.service
+	sed -i 's/BindReadOnlyPaths/#BindReadOnlyPaths/g' contrib/init/dogecoind.service
+	sed -i 's/BindReadOnlyPaths/#BindReadOnlyPaths/g' contrib/init/dogecoind.service
+	sed -i 's/BindPaths/#BindPaths/g' contrib/init/dogecoind.service
 }
 
 src_configure() {
@@ -56,9 +62,18 @@ src_configure() {
 src_install() {
 	default
 
-	use zeromq && dodoc doc/zmq.md
+	insinto /etc/dogecoin
+	newins "${FILESDIR}/dogecoin.conf" dogecoin.conf
+	fowners dogecoin:dogecoin /etc/dogecoin/dogecoin.conf
+	fperms 600 /etc/dogecoin/dogecoin.conf
 
 	systemd_newunit "contrib/init/dogecoind.service" "dogecoind.service"
+
+	mkdir -p "${D}/usr/lib/tmpfiles.d"
+	echo "d /var/cache/dogecoin 0755 dogecoin dogecoin" >> "${D}/usr/lib/tmpfiles.d/dogecoin.conf"
+	echo "d /var/log/dogecoin 0755 dogecoin dogecoin" >> "${D}/usr/lib/tmpfiles.d/dogecoin.conf"
+
+	use zeromq && dodoc doc/zmq.md
 }
 
 pkg_extra_files() {
