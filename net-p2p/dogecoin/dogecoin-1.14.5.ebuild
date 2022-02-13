@@ -3,7 +3,7 @@
 
 EAPI=7
 
-DB_VER="4.8"
+DB_VER="5.3"
 inherit autotools bash-completion-r1 db-use systemd flag-o-matic
 
 DESCRIPTION="Dogecoin is a community-driven cryptocurrency that was inspired by a Shiba Inu meme."
@@ -13,25 +13,52 @@ SRC_URI="https://github.com/dogecoin/dogecoin/archive/refs/tags/v${PV}.tar.gz ->
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~mips ~ppc ~ppc64 ~x86 ~amd64-linux ~x86-linux"
-IUSE="test +wallet"
+IUSE="test +wallet zeromq"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
 	wallet? ( sys-libs/db:$(db_ver_to_slot "${DB_VER}")=[cxx] )
+	zeromq? ( net-libs/zeromq:= )
 "
 BDEPEND="
 	>=sys-devel/automake-1.13
 	|| ( >=sys-devel/gcc-7[cxx] >=sys-devel/clang-5 )
 "
 
+DOCS=(
+	doc/bips.md
+	doc/files.md
+	doc/REST-interface.md
+	doc/reduce-memory.md
+	doc/reduce-traffic.md
+	doc/release-notes.md
+	doc/tor.md
+)
+
+src_prepare() {
+	default
+
+	eautoreconf
+	sed -i 's#/var/lib/dogecoin#/var/cache/dogecoin#g' contrib/init/dogecoind.service
+}
+
 src_configure() {
 	local my_econf=(
 		$(use_enable test tests)
 		$(use_enable wallet)
+		$(use_enable zeromq zmq)
 	)
 	econf "${my_econf[@]}"
 }
 
-#pkg_extra_files() {
-#        echo "/var/cache/bitcoind/***"
-#}
+src_install() {
+	default
+
+	use zeromq && dodoc doc/zmq.md
+
+	systemd_newunit "contrib/init/dogecoind.service" "dogecoind.service"
+}
+
+pkg_extra_files() {
+        echo "/var/cache/dogecoind/***"
+}
