@@ -17,6 +17,8 @@ IUSE="test +wallet zeromq"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
+	acct-group/dogecoin
+	acct-user/dogecoin
 	wallet? ( sys-libs/db:$(db_ver_to_slot "${DB_VER}")=[cxx] )
 	zeromq? ( net-libs/zeromq:= )
 "
