@@ -22,7 +22,7 @@ src_unpack() {
 }
 
 src_install() {
-	insinto "/usr/share/${PN%-*}"
+	insinto "/usr/share/${PN}"
 	doins "${DISTDIR}/en_win98_se.iso"
-	ln -f -s "en_win98_se.iso" "${D}/usr/share/${PN%-*}/windows-98-setup.iso"
+	ln -f -s "en_win98_se.iso" "${D}/usr/share/${PN}/windows-98-setup.iso"
 }
