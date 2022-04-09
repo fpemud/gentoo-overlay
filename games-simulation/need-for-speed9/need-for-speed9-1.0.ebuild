@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils games check-reqs
+EAPI=7
+inherit eutils check-reqs
 
 DESCRIPTION="Need For Speed 9 - Most Wanted Black Edition"
 HOMEPAGE="http://www.ea.com/need-for-speed-most-wanted"
@@ -75,6 +75,7 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_uesr
 
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
@@ -85,24 +86,22 @@ src_prepare() {
 src_install() {
 	strip-linguas ${LANGS}
 
-	dodir "${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "Need For Speed Most Wanted" "${D}/${GAMES_PREFIX_OPT}/${PN}"
+	dodir "opt/${PN}"
+	cp -r "Need For Speed Most Wanted" "${D}/opt/${PN}"
 
-	dodir "${GAMES_PREFIX_OPT}/${PN}/language-pack"
+	dodir "opt/${PN}/language-pack"
 	for f in en_US ${LINGUAS}; do
-		cp -r "language-pack/${f}" "${D}/${GAMES_PREFIX_OPT}/${PN}/language-pack"
+		cp -r "language-pack/${f}" "${D}/opt/${PN}/language-pack"
 	done
 
-	dodir "${GAMES_PREFIX_OPT}/${PN}/registry-patch"
+	dodir "opt/${PN}/registry-patch"
 	for f in en_US ${LINGUAS}; do
-		cp -r "${DISTDIR}/${PN}_${f}.reg" "${D}/${GAMES_PREFIX_OPT}/${PN}/registry-patch/${f}.reg"
+		cp -r "${DISTDIR}/${PN}_${f}.reg" "${D}/opt/${PN}/registry-patch/${f}.reg"
 	done
 
-	dogamesbin "${PN}"
+	dobin "${PN}"
 	doicon "${DISTDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
-
-	prepgamesdirs
 }
 
 pkg_extra_files() {
