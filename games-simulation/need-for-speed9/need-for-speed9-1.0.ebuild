@@ -75,7 +75,7 @@ src_unpack() {
 }
 
 src_prepare() {
-	eapply_uesr
+	eapply_user
 
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \

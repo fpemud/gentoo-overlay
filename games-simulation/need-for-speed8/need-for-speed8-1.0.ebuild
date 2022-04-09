@@ -55,8 +55,8 @@ src_prepare() {
 }
 
 src_install() {
-	dodir "${OPT}/${PN}"
-	cp -r "Need for Speed Underground 2" "${D}/${OPT}/${PN}"
+	dodir "opt/${PN}"
+	cp -r "Need for Speed Underground 2" "${D}/opt/${PN}"
 
 	dobin "${PN}"
 	doicon "${FILESDIR}/${PN}.png"

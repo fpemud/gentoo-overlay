@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils games check-reqs
+EAPI=7
+inherit eutils check-reqs
 
 DESCRIPTION="Need For Speed - Carbon"
 HOMEPAGE="http://www.ea.com/need-for-speed-carbon"
@@ -46,6 +46,8 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
+
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
 	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" \
@@ -55,14 +57,12 @@ src_prepare() {
 src_install() {
 	strip-linguas ${LANGS}
 
-	dodir "${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "Need For Speed Carbon" "${D}/${GAMES_PREFIX_OPT}/${PN}"
+	dodir "opt/${PN}"
+	cp -r "Need For Speed Carbon" "${D}/opt/${PN}"
 
-	dogamesbin "${PN}"
+	dobin "${PN}"
 	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
-
-	prepgamesdirs
 }
 
 pkg_extra_files() {
