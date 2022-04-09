@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils games check-reqs
+EAPI=7
+inherit eutils check-reqs
 
 DESCRIPTION="Need For Speed 8 - Underground 2"
 HOMEPAGE=""
@@ -46,6 +46,8 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
+
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
 	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" \
@@ -53,12 +55,10 @@ src_prepare() {
 }
 
 src_install() {
-	dodir "${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "Need for Speed Underground 2" "${D}/${GAMES_PREFIX_OPT}/${PN}"
+	dodir "${OPT}/${PN}"
+	cp -r "Need for Speed Underground 2" "${D}/${OPT}/${PN}"
 
-	dogamesbin "${PN}"
+	dobin "${PN}"
 	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
-
-	prepgamesdirs
 }
