@@ -74,7 +74,7 @@ fi
 # Make configuration directory
 mkdir -p "$CFGDIR"
 rm -rf "$DATADIR/drive_c/users/$(id -un)/Local Settings/Application Data/NFS Underground 2"
-ln -sf "$CFGDIR" "$DATADIR/drive_c/users/$(id -un)/Local Settings/Application Data/NFS Underground 2"
+ln -sTf "$CFGDIR" "$DATADIR/drive_c/users/$(id -un)/Local Settings/Application Data/NFS Underground 2"
 
 # run the game
 cd "$DATADIR/drive_c/Need for Speed Underground 2"

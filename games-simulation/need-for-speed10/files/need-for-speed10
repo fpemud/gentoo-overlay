@@ -84,8 +84,8 @@ fi
 
 # Make configuration directory
 mkdir -p "$CFGDIR"
-rm -rf "$DATADIR/drive_c/users/$(id -un)/My Documents"
-ln -sf "$CFGDIR" "$DATADIR/drive_c/users/$(id -un)/My Documents"
+rm -rf "$DATADIR/drive_c/users/$(id -un)/Documents"
+ln -sTf "$CFGDIR" "$DATADIR/drive_c/users/$(id -un)/Documents"
 
 # run the game
 cd "$DATADIR/drive_c/Need For Speed Carbon"
