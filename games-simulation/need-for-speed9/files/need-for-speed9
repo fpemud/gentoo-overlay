@@ -75,6 +75,7 @@ CFGDIR=			# fill by ebuild
 
 # Create wine directory
 create_wine_dir "$DATADIR"
+WINEPREFIX="$DATADIR" setup_dxvk-bin.sh install --symlink
 
 # Make links of "$GAMEDIR/*" to "$DATADIR"
 if [ ! -e "$DATADIR/drive_c/Need For Speed Most Wanted" ] ; then
