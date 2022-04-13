@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils games check-reqs
+EAPI=7
+inherit eutils check-reqs
 
 DESCRIPTION="Need For Speed 11 - Hot Pursuit Reloaded"
 HOMEPAGE=""
@@ -22,7 +22,8 @@ RESTRICT="mirror"
 DEPEND="app-arch/unzip
 	app-arch/cabextract
 	app-arch/p7zip"
-RDEPEND="virutal/wine[abi_x86_32]"
+RDEPEND="virtual/wine[abi_x86_32]
+         app-emulation/dxvk-bin[abi_x86_32]"
 
 CHECKREQS_DISK_BUILD=16G
 
@@ -120,6 +121,7 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
 
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
@@ -130,15 +132,15 @@ src_prepare() {
 src_install() {
 	strip-linguas ${LANGS}
 
-	dodir "${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "Need for Speed(TM) Hot Pursuit" "${D}/${GAMES_PREFIX_OPT}/${PN}"
+	dodir "opt/${PN}"
+	cp -r "Need for Speed(TM) Hot Pursuit" "${D}/opt/${PN}"
 
-	dodir "${GAMES_PREFIX_OPT}/${PN}/registry-patch"
+	dodir "opt/${PN}/registry-patch"
 	for f in en ${LINGUAS}; do
-		cp "${DISTDIR}/${PN}_${f}.reg" "${D}/${GAMES_PREFIX_OPT}/${PN}/registry-patch/${f}.reg"
+		cp "${DISTDIR}/${PN}_${f}.reg" "${D}/opt/${PN}/registry-patch/${f}.reg"
 	done
 
-	dogamesbin "${PN}"
+	dobin "${PN}"
 
 	local res
 	for res in 16 32 48 256; do
@@ -146,6 +148,9 @@ src_install() {
 	done
 
 	domenu "${FILESDIR}/${PN}.desktop"
+}
 
-	prepgamesdirs
+pkg_extra_files() {
+	echo ".config/need-for-speed11/***"
+	echo ".local/share/need-for-speed11/***"
 }
