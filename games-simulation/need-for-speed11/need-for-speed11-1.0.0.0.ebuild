@@ -133,7 +133,7 @@ src_install() {
 	cp -r "Need for Speed(TM) Hot Pursuit" "${D}/opt/${PN}"
 
 	dodir "opt/${PN}/registry-patch"
-	for f in en ${LINGUAS}; do
+	for f in en_GB ${LINGUAS}; do
 		cp "${FILESDIR}/${PN}_${f}.reg" "${D}/opt/${PN}/registry-patch/${f}.reg"
 	done
 
