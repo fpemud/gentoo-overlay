@@ -90,7 +90,7 @@ rm -rf "$DATADIR/drive_c/users/$(id -un)/Documents"
 ln -sTf "$CFGDIR" "$DATADIR/drive_c/users/$(id -un)/Documents"
 
 # Import the default registry file
-WINEPREFIX="$DATADIR" regedit "$GAMEDIR/registry-patch/en.reg"
+WINEPREFIX="$DATADIR" regedit "$GAMEDIR/registry-patch/en_GB.reg"
 
 # Import the correct registry file
 langu=$(get_cur_lang)
@@ -98,6 +98,7 @@ langu=${langu%%.*}
 for f in `find "$GAMEDIR/registry-patch" -print`; do
     if [ "$langu" == "$(basename $f)" ] ; then
         WINEPREFIX="$DATADIR" regedit "$GAMEDIR/registry-patch/${langu}.reg"
+    fi
 done
 
 # run the game
