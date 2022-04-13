@@ -1,0 +1,13 @@
+[HKEY_LOCAL_MACHINE\SOFTWARE\Electronic Arts]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Electronic Arts\Need for Speed(TM) Hot Pursuit]
+"DisplayName"="Need for Speed(TM) Hot Pursuit"
+"ProductName"="Need for Speed(TM) Hot Pursuit"
+"Locale"="en_UK"
+"Language"="English (UK)"
+"Product GUID"="{83A606F5-BF6F-42ED-9F33-B9F74297CDED}"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Electronic Arts\Need for Speed(TM) Hot Pursuit\1.0]
+"DisplayName"="Need for Speed(TM) Hot Pursuit"
+"Language"=dword:00000013
+"LanguageName"="English (UK)"

@@ -7,12 +7,7 @@ inherit eutils check-reqs
 
 DESCRIPTION="Need For Speed 11 - Hot Pursuit Reloaded"
 HOMEPAGE=""
-SRC_URI="ftp://fpemud-workstation/distfiles-private/${PN}_16x16x32.png
-         ftp://fpemud-workstation/distfiles-private/${PN}_32x32x32.png
-         ftp://fpemud-workstation/distfiles-private/${PN}_48x48x32.png
-         ftp://fpemud-workstation/distfiles-private/${PN}_256x256x32.png
-	 ftp://fpemud-workstation/distfiles-private/${PN}_en_GB.reg
-	 ftp://fpemud-workstation/distfiles-private/Need.for.Speed.11.Hot.Pursuit-RELOADED.iso"
+SRC_URI="http://fpemud-distfiles.local/pub/Need.for.Speed.11.Hot.Pursuit-RELOADED.iso"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -137,14 +132,14 @@ src_install() {
 
 	dodir "opt/${PN}/registry-patch"
 	for f in en ${LINGUAS}; do
-		cp "${DISTDIR}/${PN}_${f}.reg" "${D}/opt/${PN}/registry-patch/${f}.reg"
+		cp "${FILESDIR}/${PN}_${f}.reg" "${D}/opt/${PN}/registry-patch/${f}.reg"
 	done
 
 	dobin "${PN}"
 
 	local res
 	for res in 16 32 48 256; do
-		newicon -s ${res} "${DISTDIR}/${PN}_${res}x${res}x32.png" "${PN}.png"
+		newicon -s ${res} "${FILESDIR}/${PN}_${res}x${res}x32.png" "${PN}.png"
 	done
 
 	domenu "${FILESDIR}/${PN}.desktop"
