@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Apache Air Assault
+Type=Application
+Comment=Apache Air Assault
+Exec=apache-air-assault
+TryExec=apache-air-assault
+Icon=apache-air-assault
+Categories=Game;
