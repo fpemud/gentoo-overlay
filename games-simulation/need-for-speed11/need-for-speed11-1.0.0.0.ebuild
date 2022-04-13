@@ -22,6 +22,8 @@ RDEPEND="virtual/wine[abi_x86_32]
 
 CHECKREQS_DISK_BUILD=16G
 
+S="${WORKDIR}"
+
 #LANGS="cs de en_GB en_US es fr hu it nl pl ru zh_TW"
 LANGS="en_GB"
 for X in ${LANGS};
