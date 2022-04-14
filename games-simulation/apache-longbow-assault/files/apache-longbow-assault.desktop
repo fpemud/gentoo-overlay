@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Apache Longbow Assault
+Type=Application
+Comment=Apache Longbow Assault
+Exec=apache-longbow-assault
+TryExec=apache-longbow-assault
+Icon=apache-longbow-assault
+Categories=Game;
