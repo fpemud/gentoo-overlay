@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=7
-inherit eutils
+inherit eutils desktop
 
 DESCRIPTION="Apache Longbow Assault"
 HOMEPAGE=""
@@ -32,7 +32,7 @@ src_install() {
 
 	# FIXME
 	if [ -e "Longbow/Longbow.exe" ] ; then
-		cp -f "Apache Air Longbow/Longbow.exe" "${D}/opt/${PN}/Longbow"
+		cp -f "Longbow/Longbow.exe" "${D}/opt/${PN}/Longbow"
 	fi
 
 	dobin "${FILESDIR}/${PN}"

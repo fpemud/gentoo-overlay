@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=7
-inherit eutils
+inherit eutils desktop
 
 DESCRIPTION="Apache Air Assault"
 HOMEPAGE=""
