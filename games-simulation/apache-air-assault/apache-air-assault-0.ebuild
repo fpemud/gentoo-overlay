@@ -30,6 +30,11 @@ src_prepare() {
 src_install() {
 	unzip -q "${DISTDIR}/${PN}.zip" -d "${D}"
 
+	# FIXME
+	if [ -e "Apache Air Assault/Apache.exe" ] ; then
+		cp -f "Apache Air Assault/Apache.exe" "${D}/opt/${PN}/Apache Air Assault"
+	fi
+
 	dobin "${FILESDIR}/${PN}"
 #	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
