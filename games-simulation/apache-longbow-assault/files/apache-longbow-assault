@@ -69,16 +69,21 @@ get_cur_lang ()
 }
 
 # Variables
-GAMEDIR=/opt/apache-longbow-assault
-DATADIR=~/.local/share/apache-longbow-assault
+GAMEDIR=		# fill by ebuild
+DATADIR=		# fill by ebuild
+CFGDIR=			# fill by ebuild
 
 # Create wine directory
 create_wine_dir "$DATADIR"
+WINEPREFIX="$DATADIR" setup_dxvk-bin.sh install --symlink
 
 # Make links of "$GAMEDIR/*" to "$DATADIR"
 if [ ! -e "$DATADIR/drive_c/Longbow" ] ; then
     create_link "$GAMEDIR/Longbow" "$DATADIR/drive_c"
 fi
+
+# Make configuration directory
+mkdir -p "$CFGDIR"
 
 # run the game
 cd "$DATADIR/drive_c/Longbow"

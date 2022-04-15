@@ -25,6 +25,11 @@ src_unpack() {
 
 src_prepare() {
 	eapply_user
+
+	# Prepare the wrapper script
+	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
+	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" \
+	    -e "s/^CFGDIR=.*$/CFGDIR=~\/.config\/${PN}/g" "${FILESDIR}/${PN}" > "${WORKDIR}/${PN}"
 }
 
 src_install() {
