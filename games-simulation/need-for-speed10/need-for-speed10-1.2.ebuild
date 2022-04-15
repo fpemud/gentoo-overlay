@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=7
-inherit eutils check-reqs
+inherit eutils check-reqs desktop
 
 DESCRIPTION="Need For Speed - Carbon"
 HOMEPAGE="http://www.ea.com/need-for-speed-carbon"
