@@ -40,7 +40,7 @@ src_install() {
 		cp -f "Apache Air Assault/Apache.exe" "${D}/opt/${PN}/Apache Air Assault"
 	fi
 
-	dobin "${FILESDIR}/${PN}"
+	dobin "${PN}"
 #	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
 }

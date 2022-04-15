@@ -40,7 +40,7 @@ src_install() {
 		cp -f "Longbow/Longbow.exe" "${D}/opt/${PN}/Longbow"
 	fi
 
-	dobin "${FILESDIR}/${PN}"
+	dobin "${PN}"
 #	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
 }
