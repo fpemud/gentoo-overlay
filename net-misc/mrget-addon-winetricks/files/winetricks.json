@@ -1,0 +1,8 @@
+{
+    "mirrors": [
+        {
+            "url": "https://file.winegame.net/winetricks",
+            "role": "wild-mirror"
+        }
+    ]
+}
