@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=4
-inherit games
+EAPI=7
+inherit desktop
 
 DESCRIPTION="Half-life2"
 HOMEPAGE="http://orange.half-life2.com/portal.html"
@@ -14,8 +14,7 @@ SLOT="0"
 KEYWORDS="-* ~amd64 ~x86"
 
 IUSE=""
-RESTRICT="strip fetch"
-
+RESTRICT="strip"
 
 DEPEND=""
 RDEPEND="dev-libs/nss[abi_x86_32]
@@ -26,6 +25,7 @@ RDEPEND="dev-libs/nss[abi_x86_32]
          media-libs/libsdl2[abi_x86_32]
          x11-libs/cairo[abi_x86_32]
          x11-libs/gtk+:2[abi_x86_32]
+         net-misc/curl[abi_x86_32]
          net-print/cups[abi_x86_32]
          media-fonts/font-ibm-type1"
 
@@ -36,6 +36,7 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
 
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/HL2/g" \
@@ -49,26 +50,24 @@ src_prepare() {
 }
 
 src_install() {
-	local dir="${GAMES_PREFIX_OPT}/HL2"
+	local dir="opt/HL2"
 
-	dodir "${GAMES_PREFIX_OPT}"
-	tar -xzf "${DISTDIR}/HL2.tar.gz" -C "${D}/${GAMES_PREFIX_OPT}"
-	find "${D}/${GAMES_PREFIX_OPT}" -name "*.cache" | xargs rm -f
+	dodir "opt"
+	tar -xzf "${DISTDIR}/HL2.tar.gz" -C "${D}/opt"
+	find "${D}/opt" -name "*.cache" | xargs rm -f
 
-	dogamesbin "half-life"
+	dobin "half-life"
 	make_desktop_entry "half-life" "Half-Life" "half-life"
 
-	dogamesbin "half-life2"
+	dobin "half-life2"
 	make_desktop_entry "half-life2" "Half-Life2" "half-life2"
 
-	dogamesbin "half-life2-episode1"
+	dobin "half-life2-episode1"
 	make_desktop_entry "half-life2-episode1" "Half-Life2: Episode 1" "half-life2-episode1"
 
-	dogamesbin "half-life2-episode2"
+	dobin "half-life2-episode2"
 	make_desktop_entry "half-life2-episode2" "Half-Life2: Episode 2" "half-life2-episode2"
 
-	dogamesbin "half-life2-lostcoast"
+	dobin "half-life2-lostcoast"
 	# don't add menu entry for test episode
-
-	prepgamesdirs
 }
