@@ -17,6 +17,8 @@ RESTRICT="mirror"
 DEPEND="app-arch/p7zip"
 RDEPEND="virtual/wine[abi_x86_32]"
 
+S="${WORKDIR}"
+
 #src_unpack() {
 #	7z x "${FILESDIR}/Home Sheep Home 2 A Little Epic Setup.exe" -o"${WORKDIR}"
 #
@@ -34,6 +36,8 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
+
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
 	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" "${FILESDIR}/${PN}" > "${WORKDIR}/${PN}"
@@ -45,7 +49,7 @@ src_install() {
 	cp -r "default-config"    "${D}/opt/${PN}"
 	cp -r "Home Sheep Home 2" "${D}/opt/${PN}"
 
-	dogamesbin "${PN}"
+	dobin "${PN}"
 	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
 }
