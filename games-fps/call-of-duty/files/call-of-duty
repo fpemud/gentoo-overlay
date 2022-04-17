@@ -11,7 +11,6 @@ create_wine_dir ()
     fi
     WINEPREFIX="$winedir" wineboot
 
-
     # change softlink to real directory in user directory
     userdir="$winedir/drive_c/users/$(id -un)"
     SAVEIFS=$IFS
@@ -31,7 +30,7 @@ create_link ()
     srcdir=${1:?} ; shift			# only accept absolute path without trailing slash
     dstdir=${1:?} ; shift			# same as above
     dstdir_in="$dstdir/$(basename $srcdir)"
-    
+
     # make dstdir in srcdir
     if [ ! -e "$dstdir_in" ] ; then
         mkdir -p "$dstdir_in"
@@ -52,15 +51,16 @@ create_link ()
             mkdir -p "$dstdir_in/$f"
         else
             # create softlink
-            ln -s -t `dirname "$dstdir_in/$f"` $srcf
+            ln -s -f -t `dirname "$dstdir_in/$f"` $srcf
         fi
     done
     IFS=$SAVEIFS
 }
 
 # Variables
-GAMEDIR=/opt/call-of-duty
-DATADIR=~/.cache/call-of-duty
+GAMEDIR=		# fill by ebuild
+DATADIR=		# fill by ebuild
+CFGDIR=			# fill by ebuild
 
 # Create wine directory
 create_wine_dir "$DATADIR"

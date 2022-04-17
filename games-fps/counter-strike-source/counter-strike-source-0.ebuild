@@ -34,18 +34,16 @@ src_unpack() {
 }
 
 src_install() {
-	local dir="opt/Counter-Strike-Source"
-
 	dodir "opt"
 	tar -xzf "${DISTDIR}/Counter-Strike-Source.tar.gz" -C "${D}/opt"
 
-	find "${D}/${dir}" -name "*.so" | xargs chmod 750
-	chmod 750 "${D}/${dir}/hl2_linux"
-	chmod 750 "${D}/${dir}/hl2.sh"
-	chmod 750 "${D}/${dir}/css.sh"
+	find "${D}/opt/Counter-Strike-Source" -name "*.so" | xargs chmod 750
+	chmod 750 "${D}/opt/Counter-Strike-Source/hl2_linux"
+	chmod 750 "${D}/opt/Counter-Strike-Source/hl2.sh"
+	chmod 750 "${D}/opt/Counter-Strike-Source/css.sh"
 
 	newicon "${D}/opt/Counter-Strike-Source/cstrike/resource/game.ico" "${PN}.ico"
 
-	make_wrapper "${PN}" "./css.sh" "${dir}"
+	make_wrapper "${PN}" "./css.sh" "/opt/Counter-Strike-Source"
 	make_desktop_entry "${PN}" "Counter Strike: Source" "${PN}"
 }
