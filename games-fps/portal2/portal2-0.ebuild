@@ -2,9 +2,9 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=4
+EAPI=7
 
-inherit games
+inherit desktop
 
 DESCRIPTION="Portal 2"
 HOMEPAGE="http://www.valvesoftware.com/games/portal2.html"
@@ -35,19 +35,19 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
+
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/Portal2/g" \
 	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/Portal2/g" "${FILESDIR}/${PN}" > "${WORKDIR}/${PN}"
 }
 
 src_install() {
-	dodir "${GAMES_PREFIX_OPT}"
-	tar -xzf "${DISTDIR}/Portal2.tar.gz" -C "${D}/${GAMES_PREFIX_OPT}"
-        rm "${D}/${GAMES_PREFIX_OPT}/Portal2/bin/libstdc++.so.6"               # bug: https://github.com/ValveSoftware/steam-for-linux/issues/3273
+	dodir "opt"
+	tar -xzf "${DISTDIR}/Portal2.tar.gz" -C "${D}/opt"
+        rm "${D}/opt/Portal2/bin/libstdc++.so.6"               # bug: https://github.com/ValveSoftware/steam-for-linux/issues/3273
 
-	dogamesbin "${PN}"
-	doicon "${D}/${GAMES_PREFIX_OPT}/Portal2/portal2.png"
+	dobin "${PN}"
+	doicon "${D}/opt/Portal2/portal2.png"
 	make_desktop_entry "${PN}" "Portal 2" "${PN}"
-
-	prepgamesdirs
 }

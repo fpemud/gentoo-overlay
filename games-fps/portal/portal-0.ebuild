@@ -2,9 +2,9 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=4
+EAPI=7
 
-inherit games
+inherit desktop
 
 DESCRIPTION="Portal"
 HOMEPAGE="http://www.valvesoftware.com/games/portal.html"
@@ -35,6 +35,7 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
 
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/Portal/g" \
@@ -42,17 +43,15 @@ src_prepare() {
 }
 
 src_install() {
-	local dir="${GAMES_PREFIX_OPT}/Portal"
+	local dir="opt/Portal"
 
-	dodir "${GAMES_PREFIX_OPT}"
-	tar -xzf "${DISTDIR}/Portal.tar.gz" -C "${D}/${GAMES_PREFIX_OPT}"
-	find "${D}/${GAMES_PREFIX_OPT}/Portal" -name *.cache -print0 | xargs -0 rm
+	dodir "opt"
+	tar -xzf "${DISTDIR}/Portal.tar.gz" -C "${D}/opt"
+	find "${D}/opt/Portal" -name *.cache -print0 | xargs -0 rm
 
-	dogamesbin "${PN}"
-	newicon "${D}/${GAMES_PREFIX_OPT}/Portal/portal/resource/game.ico" "${PN}.ico"
+	dobin "${PN}"
+	newicon "${D}/opt/Portal/portal/resource/game.ico" "${PN}.ico"
 	make_desktop_entry "${PN}" "Portal" "${PN}"
-
-	prepgamesdirs
 }
 
 pkg_extra_files() {
