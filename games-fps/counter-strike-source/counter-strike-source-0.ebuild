@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=4
-inherit games
+EAPI=7
+inherit desktop wrapper
 
 DESCRIPTION="Counter Strike: Source"
 HOMEPAGE="http://orange.half-life2.com/portal.html"
@@ -34,20 +34,18 @@ src_unpack() {
 }
 
 src_install() {
-	local dir="${GAMES_PREFIX_OPT}/Counter-Strike-Source"
+	local dir="opt/Counter-Strike-Source"
 
-	dodir "${GAMES_PREFIX_OPT}"
-	tar -xzf "${DISTDIR}/Counter-Strike-Source.tar.gz" -C "${D}/${GAMES_PREFIX_OPT}"
+	dodir "opt"
+	tar -xzf "${DISTDIR}/Counter-Strike-Source.tar.gz" -C "${D}/opt"
 
 	find "${D}/${dir}" -name "*.so" | xargs chmod 750
 	chmod 750 "${D}/${dir}/hl2_linux"
 	chmod 750 "${D}/${dir}/hl2.sh"
 	chmod 750 "${D}/${dir}/css.sh"
 
-	newicon "${D}/${GAMES_PREFIX_OPT}/Counter-Strike-Source/cstrike/resource/game.ico" "${PN}.ico"
+	newicon "${D}/opt/Counter-Strike-Source/cstrike/resource/game.ico" "${PN}.ico"
 
-	games_make_wrapper "${PN}" "./css.sh" "${dir}"
+	make_wrapper "${PN}" "./css.sh" "${dir}"
 	make_desktop_entry "${PN}" "Counter Strike: Source" "${PN}"
-
-	prepgamesdirs
 }
