@@ -43,10 +43,9 @@ src_prepare() {
 	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" "${FILESDIR}/${PN}" > "${WORKDIR}/${PN}"
 }
 
-
 src_install() {
 	dodir "opt/${PN}"
-	cp -r "default-config"    "${D}/opt/${PN}"
+	cp -r "default-config" "${D}/opt/${PN}"
 	cp -r "Home Sheep Home 2" "${D}/opt/${PN}"
 
 	dobin "${PN}"

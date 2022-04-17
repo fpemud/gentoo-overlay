@@ -30,7 +30,7 @@ create_link ()
     srcdir=${1:?} ; shift			# only accept absolute path without trailing slash
     dstdir=${1:?} ; shift			# same as above
     dstdir_in="$dstdir/$(basename $srcdir)"
-    
+
     # make dstdir in srcdir
     if [ ! -e "$dstdir_in" ] ; then
         mkdir -p "$dstdir_in"
