@@ -2,15 +2,12 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils games
+EAPI=7
+inherit eutils desktop
 
 DESCRIPTION="Home Sheep Home 2 - A Little Epic"
 HOMEPAGE="http://homesheephome2.com"
-SRC_URI="ftp://fpemud-workstation/distfiles-private/${PN}
-         ftp://fpemud-workstation/distfiles-private/${PN}.desktop
-         ftp://fpemud-workstation/distfiles-private/${PN}.png
-         ftp://fpemud-workstation/distfiles-private/${PN}.zip"
+SRC_URI="http://fpemud-distfiles.local/pub/${PN}.zip"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -39,22 +36,20 @@ src_unpack() {
 src_prepare() {
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
-	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" "${DISTDIR}/${PN}" > "${WORKDIR}/${PN}"
+	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" "${FILESDIR}/${PN}" > "${WORKDIR}/${PN}"
 }
 
 
 src_install() {
-	dodir "${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "default-config"    "${D}/${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "Home Sheep Home 2" "${D}/${GAMES_PREFIX_OPT}/${PN}"
+	dodir "opt/${PN}"
+	cp -r "default-config"    "${D}/opt/${PN}"
+	cp -r "Home Sheep Home 2" "${D}/opt/${PN}"
 
 	dogamesbin "${PN}"
-	doicon "${DISTDIR}/${PN}.png"
-	domenu "${DISTDIR}/${PN}.desktop"
-
-	prepgamesdirs
+	doicon "${FILESDIR}/${PN}.png"
+	domenu "${FILESDIR}/${PN}.desktop"
 }
 
 pkg_extra_files() {
-	echo "~/.local/share/home-sheep-home2/***"
+	echo "~/.cache/home-sheep-home2/***"
 }

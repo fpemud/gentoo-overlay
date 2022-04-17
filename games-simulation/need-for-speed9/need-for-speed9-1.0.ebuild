@@ -107,5 +107,5 @@ src_install() {
 
 pkg_extra_files() {
 	echo ".config/need-for-speed9/***"
-	echo ".local/share/need-for-speed9/***"
+	echo ".cache/need-for-speed9/***"
 }

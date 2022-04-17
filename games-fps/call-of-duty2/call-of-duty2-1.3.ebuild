@@ -23,6 +23,7 @@ DEPEND="app-arch/unzip
         app-arch/p7zip"
 RDEPEND="virtual/wine[abi_x86_32]"
 
+S="${WORKDIR}"
 
 CHECKREQS_DISK_BUILD=5G
 
