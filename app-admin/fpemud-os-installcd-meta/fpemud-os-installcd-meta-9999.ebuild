@@ -8,7 +8,7 @@ inherit git-r3
 
 DESCRIPTION="Meta ebuild for Fpemud OS Install CD"
 SRC_URI=""
-EGIT_REPO_URI="https://github.com/fpemud-os/installcd-scripts"
+EGIT_REPO_URI="https://gitee.com/fpemud/installcd-scripts"
 
 KEYWORDS="x86 amd64"
 LICENSE="GPL-3"
