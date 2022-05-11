@@ -89,6 +89,7 @@ src_install() {
 
 	dodir "opt/${PN}"
 	cp -r "Need For Speed Most Wanted" "${D}/opt/${PN}"
+	cp -r "${FILESDIR}/main.reg" "${D}/opt/${PN}"
 
 	dodir "opt/${PN}/language-pack"
 	for f in en_US ${LINGUAS}; do
