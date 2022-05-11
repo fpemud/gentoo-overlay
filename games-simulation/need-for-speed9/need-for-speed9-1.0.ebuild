@@ -93,11 +93,7 @@ src_install() {
 	dodir "opt/${PN}/language-pack"
 	for f in en_US ${LINGUAS}; do
 		cp -r "language-pack/${f}" "${D}/opt/${PN}/language-pack"
-	done
-
-	dodir "opt/${PN}/registry-patch"
-	for f in en_US ${LINGUAS}; do
-		cp -L "${DISTDIR}/${PN}_${f}.reg" "${D}/opt/${PN}/registry-patch/${f}.reg"
+		cp -L "${DISTDIR}/${PN}_${f}.reg" "${D}/opt/${PN}/language-pack/${f}.reg"
 	done
 
 	dobin "${PN}"
