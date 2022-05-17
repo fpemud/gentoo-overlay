@@ -19,8 +19,6 @@ DEPEND="games-emulation/libretro-bnes
         games-emulation/libretro-dosbox-pure
         games-emulation/mame-libretro
         games-util/retro-gtk"
-DEPEND="${RDEPEND}
-        virtual/pkgconfig"
 
 src_install() {
 	# leave empty
