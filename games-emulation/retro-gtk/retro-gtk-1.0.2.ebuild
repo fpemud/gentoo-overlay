@@ -31,6 +31,13 @@ DEPEND="
 RDEPEND="${DEPEND}"
 BDEPEND="vala? ( $(vala_depend) )"
 
+src_prepare() {
+	eapply_user
+
+	# delete the matched line and previous line
+	sed -i -n "/export_packages: 'retro-gtk',/{n;x;d;};x;1d;p;\${x;p;}" retro-gtk/meson.build
+}
+
 src_configure() {
 	use vala && vala_setup
 
