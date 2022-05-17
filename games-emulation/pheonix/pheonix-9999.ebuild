@@ -16,8 +16,9 @@ SLOT="0"
 IUSE=""
 
 DEPEND="games-emulation/libretro-bnes
-         games-emulation/libretro-dosbox-pure
-         games-util/retro-gtk"
+        games-emulation/libretro-dosbox-pure
+        games-emulation/mame-libretro
+        games-util/retro-gtk"
 DEPEND="${RDEPEND}
         virtual/pkgconfig"
 
