@@ -48,6 +48,7 @@ RDEPEND="sys-apps/systemd
          dev-python/strict_hdds[btrfs]
          dev-python/strict_pgs
          dev-python/pyparted
+         dev-python/python-linux-procfs
          dev-python/requests
          dev-python/robust_layer
          dev-python/wstage4
