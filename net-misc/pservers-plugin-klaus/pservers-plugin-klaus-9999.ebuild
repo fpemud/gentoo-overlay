@@ -2,15 +2,15 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI="5"
+EAPI=8
 
 inherit git-r3
 
-EGIT_REPO_URI="https://github.com/pservers/pservers-plugin-klaus.git"
+EGIT_REPO_URI="https://gitee.com/pservers/pservers-plugin-klaus.git"
 SRC_URI=""
 KEYWORDS="-* amd64 x86"
 
-DESCRIPTION="--fixme"
+DESCRIPTION="pservers plugin: publish git repositories through git protocol, http protocol and klaus web interface"
 LICENSE="GPL-3"
 SLOT="0"
 IUSE=""

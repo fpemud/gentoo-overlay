@@ -2,16 +2,16 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
+EAPI=8
 
-PYTHON_COMPAT=( python{3_6,3_7,3_8,3_9} )
+PYTHON_COMPAT=( python{3_8,3_9,3_10} )
 
 inherit distutils-r1 git-r3
 
-EGIT_REPO_URI="https://github.com/fpemud/pservers.git"
+EGIT_REPO_URI="https://gitee.com/pservers/pservers.git"
 SRC_URI=""
 
-DESCRIPTION="--fixme"
+DESCRIPTION="Conveniently hosting your private services."
 KEYWORDS="-* amd64 x86"
 
 LICENSE="GPL-3"

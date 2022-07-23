@@ -2,15 +2,15 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI="5"
+EAPI=8
 
 inherit git-r3
 
-EGIT_REPO_URI="https://github.com/pservers/pservers-plugin-keeley.git"
+EGIT_REPO_URI="https://gitee.com/pservers/pservers-plugin-keeley.git"
 SRC_URI=""
 KEYWORDS="-* amd64 x86"
 
-DESCRIPTION="--fixme"
+DESCRIPTION="pservers plugin: publish files through webdav, httpdir and kleey web interface"
 LICENSE="GPL-3"
 SLOT="0"
 IUSE=""
