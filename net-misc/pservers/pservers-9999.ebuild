@@ -27,26 +27,23 @@ RDEPEND="acct-user/pservers
 DEPEND=""
 
 
-# install pservers program by make
-# install pservers python module by distutils
+# install program by make
+# install python module by distutils
 
 src_compile() {
-        emake || die "emake failed"
-        distutils-r1_src_compile
+	emake || die "emake failed"
+	distutils-r1_src_compile
 }
 
 src_install() {
-        emake DESTDIR="${D}" install
-        distutils-r1_src_install
+	emake DESTDIR="${D}" install
+	distutils-r1_src_install
 }
 
 pkg_extra_files() {
 	echo "/etc/pservers/***"
 
-	echo "/var/lib/pservers"
+	echo "/var/lib/pservers/***"
 
-	echo "/var/log/pservers"
-	echo "/var/log/pservers/httpd-access.log"
-	echo "/var/log/pservers/httpd-error.log"
-	echo "/var/log/pservers/pservers.out"
+	echo "/var/log/pservers/***"
 }
