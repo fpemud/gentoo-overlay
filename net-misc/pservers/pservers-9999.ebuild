@@ -43,7 +43,7 @@ src_install() {
 pkg_extra_files() {
 	echo "/etc/pservers/***"
 
-	echo "/var/lib/pservers/***"
+	echo "/var/lib/pservers"
 
 	echo "/var/log/pservers/***"
 }
