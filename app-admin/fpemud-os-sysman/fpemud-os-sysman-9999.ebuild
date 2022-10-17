@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
+EAPI=8
 
 inherit git-r3
 
@@ -10,7 +10,7 @@ DESCRIPTION="System manager for Fpemud OS"
 SRC_URI=""
 EGIT_REPO_URI="https://gitee.com/fpemud/sysman"
 
-KEYWORDS="x86 amd64"
+KEYWORDS="amd64"
 LICENSE="GPL-3"
 SLOT="0"
 IUSE="os-prober"
@@ -37,6 +37,7 @@ RDEPEND="sys-apps/systemd
          dev-python/bbki[btrfs]
          dev-python/blessed
          dev-python/gstage4
+         dev-python/in_focus
          dev-python/lxml
          dev-python/mrget
          dev-python/ntplib
