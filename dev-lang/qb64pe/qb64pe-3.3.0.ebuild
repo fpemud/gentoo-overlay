@@ -26,27 +26,34 @@ DEPEND="media-libs/libsdl[X,joystick,video]
 	midi? ( media-sound/timidity++ )"
 RDEPEND="${DEPEND}"
 
-S="${WORKDIR}/${PN}"
+S=${WORKDIR}/QB64pe-${PV}
 
 src_prepare() {
-	epatch_user
-
-	cp "internal/source/"* "internal/temp" || die 'sources preparation failed'
+	eapply_user
+#
+#	cp "internal/source/"* "internal/temp" || die 'sources preparation failed'
 }
 
 src_compile() {
-	my_compile() {
-		echo "$(tc-getCXX) $*"
-		$(tc-getCXX) $*
-	}
-	pushd "internal/c" &>/dev/null || die "can not change directory to ${S}/internal/c"
-	my_compile "${CFLAGS}" "${LDFLAGS}" libqbx.cpp qbx.cpp -lSDL_mixer -lSDL_ttf -lSDL_net -lSDL_image -lX11 `sdl-config --libs --cflags` -o ${PN} || die "creating executable failed"
-	popd &>/dev/null
+	emake OS=lnx BUILD_QB64=y
+
+#	my_compile() {
+#		echo "$(tc-getCXX) $*"
+#		$(tc-getCXX) $*
+#	}
+#	pushd "internal/c" &>/dev/null || die "can not change directory to ${S}/internal/c"
+#	my_compile "${CFLAGS}" "${LDFLAGS}" libqbx.cpp qbx.cpp -lSDL_mixer -lSDL_ttf -lSDL_net -lSDL_image -lX11 `sdl-config --libs --cflags` -o ${PN} || die "creating executable failed"
+#	popd &>/dev/null
 }
 
 src_install() {
-	doexe "internal/c/${PN}"
-	insinto "/usr/share/${PN}"
-	doins readme.txt audio.txt
-	doins -r samples
+	dobin "${PN}"
+
+	doicon "source/${PN}.png"
+	domenu "${FILESDIR}/${PN}.desktop"
+
+	doman "${PN}.1"
+
+#	doins readme.txt audio.txt
+#	doins -r samples
 }
