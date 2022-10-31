@@ -4,10 +4,6 @@
 
 EAPI=8
 
-inherit toolchain-funcs
-
-MY_P="${PN}v${PV/\./}"
-
 DESCRIPTION="Compiler (C++ emitter) with an editor (IDE) that strives for 100% Qbasic and QuickBasic 4.5 compatibility"
 HOMEPAGE="https://qb64phoenix.com/"
 SRC_URI="https://github.com/QB64-Phoenix-Edition/QB64pe/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
@@ -36,14 +32,6 @@ src_prepare() {
 
 src_compile() {
 	emake OS=lnx BUILD_QB64=y
-
-#	my_compile() {
-#		echo "$(tc-getCXX) $*"
-#		$(tc-getCXX) $*
-#	}
-#	pushd "internal/c" &>/dev/null || die "can not change directory to ${S}/internal/c"
-#	my_compile "${CFLAGS}" "${LDFLAGS}" libqbx.cpp qbx.cpp -lSDL_mixer -lSDL_ttf -lSDL_net -lSDL_image -lX11 `sdl-config --libs --cflags` -o ${PN} || die "creating executable failed"
-#	popd &>/dev/null
 }
 
 src_install() {
@@ -53,6 +41,8 @@ src_install() {
 	domenu "${FILESDIR}/${PN}.desktop"
 
 	doman "${PN}.1"
+
+	xxxxxx
 
 #	doins readme.txt audio.txt
 #	doins -r samples
