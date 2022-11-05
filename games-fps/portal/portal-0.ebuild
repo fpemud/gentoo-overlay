@@ -8,7 +8,7 @@ inherit desktop
 
 DESCRIPTION="Portal"
 HOMEPAGE="http://www.valvesoftware.com/games/portal.html"
-SRC_URI="http://fpemud-distfiles.local/pub/Portal.tar.gz"
+SRC_URI="http://fpemud-distfiles.local/httpdir/Portal.tar.gz"
 
 LICENSE="unknown"
 SLOT="0"
