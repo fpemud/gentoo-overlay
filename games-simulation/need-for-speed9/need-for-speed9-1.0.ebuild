@@ -2,20 +2,19 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
-inherit eutils check-reqs desktop
+EAPI=8
+inherit check-reqs desktop
 
 DESCRIPTION="Need For Speed 9 - Most Wanted Black Edition"
 HOMEPAGE="http://www.ea.com/need-for-speed-most-wanted"
-SRC_URI="http://fpemud-distfiles.local/pub/${PN}.png
-         http://fpemud-distfiles.local/pub/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD1.iso
-         http://fpemud-distfiles.local/pub/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD2.iso
-         http://fpemud-distfiles.local/pub/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD3.iso
-         http://fpemud-distfiles.local/pub/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD4.iso
-         http://fpemud-distfiles.local/pub/${PN}_update_zh_1.3.zip
-         http://fpemud-distfiles.local/pub/${PN}_en_US.reg
-         http://fpemud-distfiles.local/pub/${PN}_zh_TW.reg
-         http://fpemud-distfiles.local/pub/nfs9_cd1.zip"
+SRC_URI="http://fpemud-distfiles.local/httpdir/${PN}.png
+         http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD1.iso
+         http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD2.iso
+         http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD3.iso
+         http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD4.iso
+         http://fpemud-distfiles.local/httpdir/${PN}_update_zh_1.3.zip
+         http://fpemud-distfiles.local/httpdir/${PN}_en_US.reg
+         http://fpemud-distfiles.local/httpdir/${PN}_zh_TW.reg"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -37,16 +36,12 @@ done
 S="${WORKDIR}"
 
 src_unpack() {
-
-#	7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.CD1.iso" -o"${WORKDIR}/nfs9_cd1"
-	mkdir "${WORKDIR}/nfs9_cd1"
-	unzip "${DISTDIR}/nfs9_cd1.zip" -d "${WORKDIR}/nfs9_cd1"
-
+	7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD1.iso" -o"${WORKDIR}/nfs9_cd1"
 	7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD2.iso" -o"${WORKDIR}/nfs9_cd2"
 	7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD3.iso" -o"${WORKDIR}/nfs9_cd3"
 	7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD4.iso" -o"${WORKDIR}/nfs9_cd4"
 
-	# Restruct the directory.
+	# Restruct the game directory
 	mkdir "${WORKDIR}/Need For Speed Most Wanted"
 
 	unzip "${WORKDIR}/nfs9_cd1/0compressed.zip" -d "${WORKDIR}/Need For Speed Most Wanted"
