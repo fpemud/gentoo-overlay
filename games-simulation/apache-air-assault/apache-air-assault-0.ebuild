@@ -2,12 +2,12 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
-inherit eutils desktop
+EAPI=8
+inherit desktop
 
 DESCRIPTION="Apache Air Assault"
 HOMEPAGE=""
-SRC_URI="http://fpemud-distfiles.local/pub/${PN}.zip"
+SRC_URI="http://fpemud-distfiles.local/httpdir/${PN}.zip"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -33,7 +33,9 @@ src_prepare() {
 }
 
 src_install() {
-	unzip -q "${DISTDIR}/${PN}.zip" -d "${D}"
+	unzip "${DISTDIR}/${PN}.zip" -d "${D}"
+	find ${D} -type d -print0 | xargs -0 chmod 755
+	find ${D} -type f -print0 | xargs -0 chmod 644
 
 	# FIXME
 	if [ -e "Apache Air Assault/Apache.exe" ] ; then
@@ -47,5 +49,5 @@ src_install() {
 
 pkg_extra_files() {
 	echo ".config/apache-air-assault/***"
-	echo ".local/share/apache-air-assault/***"
+	echo ".cache/apache-air-assault/***"
 }
