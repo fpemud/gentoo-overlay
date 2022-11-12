@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=8
-inherit check-reqs desktop
+inherit strip-linguas check-reqs desktop
 
 DESCRIPTION="Need For Speed 9 - Most Wanted Black Edition"
 HOMEPAGE="http://www.ea.com/need-for-speed-most-wanted"
@@ -36,18 +36,17 @@ done
 S="${WORKDIR}"
 
 src_unpack() {
-	7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD1.iso" -o"${WORKDIR}/nfs9_cd1"
-	7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD2.iso" -o"${WORKDIR}/nfs9_cd2"
-	7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD3.iso" -o"${WORKDIR}/nfs9_cd3"
-	7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD4.iso" -o"${WORKDIR}/nfs9_cd4"
+	for i in 1 2 3 4; do
+		7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD${i}.iso" -o"${WORKDIR}/nfs9_cd${i}"
+	done
+	find "${WORKDIR}" -type d -print0 | xargs -0 chmod 755	# FIXME: why 7z create directory with mode 700 when extracting
 
 	# Restruct the game directory
 	mkdir "${WORKDIR}/Need For Speed Most Wanted"
 
-	unzip "${WORKDIR}/nfs9_cd1/0compressed.zip" -d "${WORKDIR}/Need For Speed Most Wanted"
-	unzip "${WORKDIR}/nfs9_cd2/1compressed.zip" -d "${WORKDIR}/Need For Speed Most Wanted"
-	unzip "${WORKDIR}/nfs9_cd3/2compressed.zip" -d "${WORKDIR}/Need For Speed Most Wanted"
-	unzip "${WORKDIR}/nfs9_cd4/3compressed.zip" -d "${WORKDIR}/Need For Speed Most Wanted"
+	for i in 1 2 3 4; do
+		unzip "${WORKDIR}/nfs9_cd${i}/$((i-1))compressed.zip" -d "${WORKDIR}/Need For Speed Most Wanted"
+	done
 
 	mkdir -p "${WORKDIR}/language-pack/en_US"
 	mkdir -p "${WORKDIR}/language-pack/zh_TW"
@@ -64,10 +63,9 @@ src_unpack() {
 	cp "${WORKDIR}/nfs9_cd1/readme.txt"   "${WORKDIR}/Need For Speed Most Wanted"
 	cp "${WORKDIR}/nfs9_cd1/server.cfg"   "${WORKDIR}/Need For Speed Most Wanted"
 
-	rm -rf "${WORKDIR}/nfs9_cd1"
-	rm -rf "${WORKDIR}/nfs9_cd2"
-	rm -rf "${WORKDIR}/nfs9_cd3"
-	rm -rf "${WORKDIR}/nfs9_cd4"
+	for i in 1 2 3 4; do
+		rm -rf "${WORKDIR}/nfs9_cd${i}"
+	done
 }
 
 src_prepare() {
