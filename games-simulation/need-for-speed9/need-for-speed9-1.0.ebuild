@@ -7,8 +7,7 @@ inherit strip-linguas check-reqs desktop
 
 DESCRIPTION="Need For Speed 9 - Most Wanted Black Edition"
 HOMEPAGE="http://www.ea.com/need-for-speed-most-wanted"
-SRC_URI="http://fpemud-distfiles.local/httpdir/${PN}.png
-         http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD1.iso
+SRC_URI="http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD1.iso
          http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD2.iso
          http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD3.iso
          http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD4.iso
@@ -90,7 +89,7 @@ src_install() {
 	done
 
 	dobin "${PN}"
-	doicon "${DISTDIR}/${PN}.png"
+	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
 }
 

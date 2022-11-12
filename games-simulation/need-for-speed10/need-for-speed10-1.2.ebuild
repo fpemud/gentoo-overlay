@@ -7,7 +7,7 @@ inherit strip-linguas check-reqs desktop
 
 DESCRIPTION="Need For Speed - Carbon"
 HOMEPAGE="http://www.ea.com/need-for-speed-carbon"
-SRC_URI="http://fpemud-distfiles.local/pub/Need.for.Speed.Carbon.iso"
+SRC_URI="http://fpemud-distfiles.local/httpdir/Need.for.Speed.Carbon.iso"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
