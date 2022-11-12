@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
-inherit eutils check-reqs desktop
+EAPI=8
+inherit strip-linguas check-reqs desktop
 
 DESCRIPTION="Need For Speed - Carbon"
 HOMEPAGE="http://www.ea.com/need-for-speed-carbon"
@@ -67,5 +67,5 @@ src_install() {
 
 pkg_extra_files() {
 	echo ".config/need-for-speed10/***"
-	echo ".local/share/need-for-speed10/***"
+	echo ".cache/need-for-speed10/***"
 }
