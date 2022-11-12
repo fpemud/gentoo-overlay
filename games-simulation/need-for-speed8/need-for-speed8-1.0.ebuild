@@ -2,13 +2,13 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
-inherit eutils check-reqs
+EAPI=8
+inherit check-reqs desktop
 
 DESCRIPTION="Need For Speed 8 - Underground 2"
 HOMEPAGE=""
-SRC_URI="http://fpemud-distfiles.local/pub/Need.for.Speed.Underground.2.CD1.iso
-         http://fpemud-distfiles.local/pub/Need.for.Speed.Underground.2.CD2.iso"
+SRC_URI="http://fpemud-distfiles.local/httpdir/Need.for.Speed.Underground.2.CD1.iso
+         http://fpemud-distfiles.local/httpdir/Need.for.Speed.Underground.2.CD2.iso"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -18,7 +18,7 @@ RESTRICT="mirror"
 DEPEND="app-arch/unzip
         app-arch/p7zip"
 RDEPEND="virtual/wine[abi_x86_32]
-         app-emulation/dxvk-bin[abi_x86_32]"
+         app-emulation/dxvk[abi_x86_32]"
 
 CHECKREQS_DISK_BUILD=2G
 
@@ -62,4 +62,9 @@ src_install() {
 	dobin "${PN}"
 	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
+}
+
+pkg_extra_files() {
+	echo ".config/need-for-speed8/***"
+	echo ".cache/need-for-speed8/***"
 }
