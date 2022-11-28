@@ -52,6 +52,7 @@ RDEPEND="sys-apps/systemd
          dev-python/python-linux-procfs
          dev-python/requests
          dev-python/robust_layer
+         dev-python/windown
          dev-python/wstage4
          dev-perl/Digest-SHA1
          dev-perl/Proc-ProcessTable"
