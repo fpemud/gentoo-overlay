@@ -18,6 +18,8 @@ RESTRICT="mirror"
 DEPEND="app-arch/unzip"
 RDEPEND="virtual/wine[abi_x86_32]"
 
+S=${WORKDIR}
+
 LANGS="zh_TW"
 for X in ${LANGS};
 	do IUSE="${IUSE} linguas_${X}"
