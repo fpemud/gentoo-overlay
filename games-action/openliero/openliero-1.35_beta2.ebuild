@@ -2,19 +2,15 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=4
-
-inherit eutils games
+EAPI=8
+inherit desktop
 
 DESCRIPTION="Almost exact clone of Liero"
 HOMEPAGE="http://open.liero.be/"
-SRC_URI="ftp://fpemud-workstation/distfiles-private/${PN}
-         ftp://fpemud-workstation/distfiles-private/${PN}.desktop
-         ftp://fpemud-workstation/distfiles-private/${PN}.bin
-         ftp://fpemud-workstation/distfiles-private/liero-1.35b2-bundle.zip"
+SRC_URI="http://fpemud-distfiles.local/httpdir/liero-1.35b2-bundle.zip"
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="amd64 x86"
+KEYWORDS="-* amd64 x86"
 IUSE=""
 RESTRICT="mirror"
 
@@ -38,23 +34,22 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
+
         # Prepare the wrapper script
         sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
-            -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" "${DISTDIR}/${PN}" > "${WORKDIR}/${PN}"
+            -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" "${FILESDIR}/${PN}" > "${WORKDIR}/${PN}"
 }
 
 src_install() {
-	dodir "${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "default-config" "${D}/${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "liero" "${D}/${GAMES_PREFIX_OPT}/${PN}"
+	dodir "opt/${PN}"
+	cp -r "default-config" "${D}/opt/${PN}"
+	cp -r "liero" "${D}/opt/${PN}"
 
-	dogamesbin "${PN}"
-#       doicon "${DISTDIR}/${PN}.png"
-        domenu "${DISTDIR}/${PN}.desktop"
-
-        prepgamesdirs
+	dobin "${PN}"
+#       doicon "${FILESDIR}/${PN}.png"
+        domenu "${FILESDIR}/${PN}.desktop"
 }
-
 
 pkg_extra_files() {
 	echo "~/.local/share/openliero/***"

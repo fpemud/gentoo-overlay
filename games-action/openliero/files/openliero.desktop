@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Open Liero
+Type=Application
+Comment=Open Liero
+Exec=openliero
+TryExec=openliero
+#Icon=openliero
+Categories=Game;
