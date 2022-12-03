@@ -2,16 +2,13 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils games
+EAPI=8
+inherit desktop
 
 DESCRIPTION="Neighbours from Hell"
 HOMEPAGE="http://www.neighbours-from-hell.com"
-SRC_URI="ftp://fpemud-workstation/distfiles-private/${PN}
-         ftp://fpemud-workstation/distfiles-private/${PN}.desktop
-         ftp://fpemud-workstation/distfiles-private/${PN}.png
-         ftp://fpemud-workstation/distfiles-private/${PN}.zip
-         ftp://fpemud-workstation/distfiles-private/${PN}-language-pack-zh_TW.zip"
+SRC_URI="http://fpemud-distfiles.local/httpdir/${PN}.zip
+         http://fpemud-distfiles.local/httpdir/${PN}-language-pack-zh_TW.zip"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -19,7 +16,7 @@ IUSE=""
 RESTRICT="mirror"
 
 DEPEND="app-arch/unzip"
-RDEPEND="virutal/wine[abi_x86_32]"
+RDEPEND="virtual/wine[abi_x86_32]"
 
 LANGS="zh_TW"
 for X in ${LANGS};
@@ -27,10 +24,6 @@ for X in ${LANGS};
 done
 
 src_unpack() {
-	return
-}
-
-src_prepare() {
 	return
 }
 
@@ -42,11 +35,9 @@ src_install() {
 		unzip -q "${DISTDIR}/${PN}-language-pack-${f}.zip" -d "${D}"
         done
 
-	dogamesbin "${DISTDIR}/${PN}"
-	doicon "${DISTDIR}/${PN}.png"
-	domenu "${DISTDIR}/${PN}.desktop"
-
-	prepgamesdirs
+	dobin "${FILESDIR}/${PN}"
+	doicon "${FILESDIR}/${PN}.png"
+	domenu "${FILESDIR}/${PN}.desktop"
 }
 
 pkg_extra_files() {

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Neighbours From Hell
+Type=Application
+Comment=The game Neighbours From Hell
+Exec=neighbours-from-hell
+TryExec=neighbours-from-hell
+Icon=neighbours-from-hell
+Categories=Game;
