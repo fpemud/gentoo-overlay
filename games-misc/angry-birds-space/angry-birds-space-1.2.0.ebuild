@@ -2,13 +2,13 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils gnome2-utils games
+EAPI=8
+inherit desktop
 
 DESCRIPTION="Angry Birds Space"
 HOMEPAGE="http://www.angrybirds.com"
-SRC_URI="ftp://fpemud-workstation/distfiles-private/${PN}.zip
-         ftp://fpemud-workstation/distfiles-private/${PN}-register-data.zip"
+SRC_URI="http://fpemud-distfiles.local/httpdir/${PN}.zip
+         http://fpemud-distfiles.local/httpdir/${PN}-register-data.zip"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -16,21 +16,18 @@ IUSE=""
 RESTRICT="mirror"
 
 DEPEND="app-arch/unzip"
-RDEPEND="virtual/wine[abi_x86_32]
-         media-libs/libtxc_dxtn[abi_x86_32]"
+RDEPEND="virtual/wine[abi_x86_32]"
+
+S=${WORKDIR}
 
 src_unpack() {
-	return
-}
-
-src_prepare() {
 	return
 }
 
 src_install() {
 	unzip "${DISTDIR}/${PN}.zip" -d "${D}"
 
-	dogamesbin "${FILESDIR}/${PN}"
+	dobin "${FILESDIR}/${PN}"
 
 	local res
 	for res in 16 24 32 48 64 128 256; do
@@ -38,22 +35,7 @@ src_install() {
 	done
 
 	domenu "${FILESDIR}/${PN}.desktop"
-
-	prepgamesdirs
 }
-
-pkg_preinst() {
-	gnome2_icon_savelist
-}
-
-pkg_postinst() {
-	gnome2_icon_cache_update
-}
-
-pkg_postrm() {
-	gnome2_icon_cache_update
-}
-
 
 pkg_extra_files() {
 	echo "~/.local/share/angry-birds-space/***"
