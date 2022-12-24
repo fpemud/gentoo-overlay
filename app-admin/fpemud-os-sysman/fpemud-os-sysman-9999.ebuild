@@ -37,7 +37,6 @@ RDEPEND="sys-apps/systemd
          dev-python/bbki[btrfs]
          dev-python/blessed
          dev-python/gstage4
-         dev-python/in_focus
          dev-python/lxml
          dev-python/mrget
          dev-python/ntplib
