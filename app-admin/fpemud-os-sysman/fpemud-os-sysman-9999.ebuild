@@ -67,6 +67,10 @@ RDEPEND="${RDEPEND}
 DEPEND="${RDEPEND}
         virtual/pkgconfig"
 
+# don't install README doc
+DOCS=()
+HTML_DOCS=()
+
 src_prepare() {
 	eapply_user
 	if ! use os-prober ; then

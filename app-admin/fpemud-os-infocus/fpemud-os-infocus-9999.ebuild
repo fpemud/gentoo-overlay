@@ -16,3 +16,7 @@ SLOT="0"
 IUSE=""
 
 RDEPEND="dev-python/in_focus"
+
+# don't install README doc
+DOCS=()
+HTML_DOCS=()
