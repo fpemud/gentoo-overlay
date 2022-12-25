@@ -2,9 +2,9 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
+EAPI=8
 
-inherit games qmake-utils git-r3
+inherit qmake-utils git-r3
 
 DESCRIPTION="A Qt-based version of the game 2048"
 HOMEPAGE="https://github.com/fpemud/2048-Qt"
@@ -33,7 +33,7 @@ src_configure(){
 }
 
 src_install(){
-	dogamesbin ${PN}
+	dobin ${PN}
 	insinto /usr/share/icons/hicolor
 	doins -r res/icons/*
 	insinto /usr/share/applications
