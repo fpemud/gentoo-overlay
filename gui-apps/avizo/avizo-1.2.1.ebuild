@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit meson vala
+inherit meson vala systemd
 
 DESCRIPTION="A neat notification daemon"
 HOMEPAGE="https://github.com/misterdanb/avizo"
@@ -21,6 +21,11 @@ BDEPEND="${RDEPEND}
          $(vala_depend)"
 
 src_configure() {
-        vala_setup
-        meson_src_configure
+	vala_setup
+	meson_src_configure
+}
+
+src_install() {
+	default
+	systemd_douserunit "${FILESDIR}"/${PN}.service
 }
