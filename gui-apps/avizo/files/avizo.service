@@ -1,8 +1,7 @@
 [Unit]
 Description=Notification daemon for brightness and volume
-PartOf=wayland-session.target
-Requires=wayland-session.target
-After=wayland-session.target
+PartOf=graphical-session.target
+After=graphical-session.target
 
 [Service]
 Type=simple
@@ -10,4 +9,4 @@ ExecStart=/usr/bin/avizo-service
 Restart=always
 
 [Install]
-WantedBy=wayland-session.target
+WantedBy=graphical-session.target
