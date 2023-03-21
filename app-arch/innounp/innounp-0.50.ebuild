@@ -31,5 +31,5 @@ src_install() {
 	rm -f "${PN}"
 
 	dodir "opt/${PN}"
-	cp * "${D}/opt/${PN}"
+	cp ${DISTDIR}/${PN}.exe "${D}/opt/${PN}"
 }

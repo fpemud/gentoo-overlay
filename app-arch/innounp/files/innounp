@@ -65,9 +65,9 @@ DATADIR=		# fill by ebuild
 create_wine_dir "$DATADIR"
 
 # Make links of "$OPTDIR" to "$DATADIR"
-if [ ! -e "$DATADIR/drive_c/uharc" ] ; then
+if [ ! -e "$DATADIR/drive_c/innounp" ] ; then
     create_link "$OPTDIR" "$DATADIR/drive_c"
 fi
 
 # run the program
-WINEPREFIX="${DATADIR}" wine "${DATADIR}/drive_c/uharc/UHARC.EXE" ${@}
+WINEPREFIX="${DATADIR}" wine "${DATADIR}/drive_c/innounp/innounp.exe" ${@}
