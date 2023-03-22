@@ -1,0 +1,10 @@
+#!/bin/sh
+
+OPTDIR=			# fill by ebuild
+DATADIR=		# fill by ebuild
+
+if [ ! -e "${DATADIR}" ] ; then
+    mkdir -p "${DATADIR}"
+fi
+WINEPREFIX="${DATADIR}" wineboot
+WINEPREFIX="${DATADIR}" wine "${OPTDIR}/ISCC.exe" ${@}
