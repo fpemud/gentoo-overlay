@@ -6,5 +6,5 @@ DATADIR=		# fill by ebuild
 if [ ! -e "${DATADIR}" ] ; then
     mkdir -p "${DATADIR}"
 fi
-WINEPREFIX="${DATADIR}" wineboot
-WINEPREFIX="${DATADIR}" wine "${OPTDIR}/ISCC.exe" ${@}
+DISPLAY= WAYLAND_DISPLAY= WINEPREFIX="${DATADIR}" wineboot
+DISPLAY= WAYLAND_DISPLAY= WINEPREFIX="${DATADIR}" wine "${OPTDIR}/ISCC.exe" ${@}
