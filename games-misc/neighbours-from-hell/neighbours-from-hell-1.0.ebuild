@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=8
-inherit desktop
+inherit desktop strip-linguas
 
 DESCRIPTION="Neighbours from Hell"
 HOMEPAGE="http://www.neighbours-from-hell.com"
@@ -36,6 +36,8 @@ src_install() {
         for f in ${LINGUAS}; do
 		unzip -q "${DISTDIR}/${PN}-language-pack-${f}.zip" -d "${D}"
         done
+	find "${D}" -type f -print0 | xargs -0 chmod 644
+	find "${D}" -type d -print0 | xargs -0 chmod 755
 
 	dobin "${FILESDIR}/${PN}"
 	doicon "${FILESDIR}/${PN}.png"
