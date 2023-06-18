@@ -2,27 +2,27 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils games
+EAPI=8
+inherit desktop strip-linguas xdg-utils
 
 DESCRIPTION="Command & Conquer - Redalert"
 HOMEPAGE="http://www.commandandconquer.com/en/games/bygameid/ra"
-SRC_URI="http://fpemud-distfiles.local/pub/${PN}
-         http://fpemud-distfiles.local/pub/${PN}.desktop
-         http://fpemud-distfiles.local/pub/Command.And.Conquer.Red.Alert.CD1.iso
-         http://fpemud-distfiles.local/pub/Command.And.Conquer.Red.Alert.CD2.iso
-         http://fpemud-distfiles.local/pub/Command.And.Conquer.Red.Alert.Counterstrike.ccd
-         http://fpemud-distfiles.local/pub/Command.And.Conquer.Red.Alert.Counterstrike.img
-         http://fpemud-distfiles.local/pub/Command.And.Conquer.Red.Alert.Counterstrike.sub
-         http://fpemud-distfiles.local/pub/Command.And.Conquer.Red.Alert.The.Aftermath.iso
-         http://fpemud-distfiles.local/pub/${PN}_patch_antvqa.zip
-         http://fpemud-distfiles.local/pub/${PN}_patch_TLF.zip
-         http://fpemud-distfiles.local/pub/ra303eng.zip
-         http://fpemud-distfiles.local/pub/ra303fra.zip
-         http://fpemud-distfiles.local/pub/ra303ger.zip
-         http://fpemud-distfiles.local/pub/${PN}_main.reg
-         http://fpemud-distfiles.local/pub/${PN}_counterstrike.reg
-         http://fpemud-distfiles.local/pub/${PN}_aftermath.reg"
+SRC_URI="http://fpemud-distfiles.local/httpdir/${PN}
+         http://fpemud-distfiles.local/httpdir/${PN}.desktop
+         http://fpemud-distfiles.local/httpdir/Command.And.Conquer.Red.Alert.CD1.iso
+         http://fpemud-distfiles.local/httpdir/Command.And.Conquer.Red.Alert.CD2.iso
+         http://fpemud-distfiles.local/httpdir/Command.And.Conquer.Red.Alert.Counterstrike.ccd
+         http://fpemud-distfiles.local/httpdir/Command.And.Conquer.Red.Alert.Counterstrike.img
+         http://fpemud-distfiles.local/httpdir/Command.And.Conquer.Red.Alert.Counterstrike.sub
+         http://fpemud-distfiles.local/httpdir/Command.And.Conquer.Red.Alert.The.Aftermath.iso
+         http://fpemud-distfiles.local/httpdir/${PN}_patch_antvqa.zip
+         http://fpemud-distfiles.local/httpdir/${PN}_patch_TLF.zip
+         http://fpemud-distfiles.local/httpdir/ra303eng.zip
+         http://fpemud-distfiles.local/httpdir/ra303fra.zip
+         http://fpemud-distfiles.local/httpdir/ra303ger.zip
+         http://fpemud-distfiles.local/httpdir/${PN}_main.reg
+         http://fpemud-distfiles.local/httpdir/${PN}_counterstrike.reg
+         http://fpemud-distfiles.local/httpdir/${PN}_aftermath.reg"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -34,8 +34,9 @@ DEPEND="app-arch/unzip
 RDEPEND="virtual/wine[abi_x86_32]
          sys-process/schedtool"
 
-src_unpack() {
+S=${WORKDIR}
 
+src_unpack() {
 	7z x "${DISTDIR}/Command.And.Conquer.Red.Alert.CD1.iso" -o"${WORKDIR}/ra_cd1"
 
 	unzip "${DISTDIR}/ra303eng.zip" -d "${WORKDIR}/ra303eng"
@@ -73,6 +74,7 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
 
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
@@ -81,25 +83,31 @@ src_prepare() {
 
 src_install() {
 
-	dodir "${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "default-config" "${D}/${GAMES_PREFIX_OPT}/${PN}"
+	dodir "opt/${PN}"
+	cp -r "default-config" "${D}/opt/${PN}"
 
-	dodir "${GAMES_PREFIX_OPT}/${PN}/registry-patch"
-	cp -r "${DISTDIR}/${PN}_main.reg" "${D}/${GAMES_PREFIX_OPT}/${PN}/registry-patch/10-main.reg"
+	dodir "opt/${PN}/registry-patch"
+	cp -r "${DISTDIR}/${PN}_main.reg" "${D}/opt/${PN}/registry-patch/10-main.reg"
 	if use counterstrike ; then
-		cp -r "${DISTDIR}/${PN}_counterstrike.reg" "${D}/${GAMES_PREFIX_OPT}/${PN}/registry-patch/20-counterstrike.reg"
+		cp -r "${DISTDIR}/${PN}_counterstrike.reg" "${D}/opt/${PN}/registry-patch/20-counterstrike.reg"
 	fi
 	if use aftermath ; then
-		cp -r "${DISTDIR}/${PN}_aftermath.reg" "${D}/${GAMES_PREFIX_OPT}/${PN}/registry-patch/30-aftermath.reg"
+		cp -r "${DISTDIR}/${PN}_aftermath.reg" "${D}/opt/${PN}/registry-patch/30-aftermath.reg"
 	fi
 
-	cp -r "Redalert" "${D}/${GAMES_PREFIX_OPT}/${PN}"
+	cp -r "Redalert" "${D}/opt/${PN}"
 
-	dogamesbin "${PN}"
+	dobin "${PN}"
 	#doicon "${DISTDIR}/${PN}.png"
 	domenu "${DISTDIR}/${PN}.desktop"
+}
 
-	prepgamesdirs
+pkg_postinst() {
+	xdg_icon_cache_update
+}
+
+pkg_postrm() {
+	xdg_icon_cache_update
 }
 
 pkg_extra_files() {
