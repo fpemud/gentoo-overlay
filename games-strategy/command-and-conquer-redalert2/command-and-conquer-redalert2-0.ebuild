@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=8
-inherit strip-linguas
+inherit desktop strip-linguas xdg-utils
 
 DESCRIPTION="Command & Conquer - Redalert 2 with YURI's Revenge"
 HOMEPAGE=""
@@ -33,6 +33,8 @@ for X in ${LANGS};
 	do IUSE="${IUSE} linguas_${X}"
 done
 
+S=${WORKDIR}
+
 src_unpack() {
 	strip-linguas ${LANGS}
 
@@ -48,6 +50,8 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
+
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
 	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" "${DISTDIR}/${PN}" > "${WORKDIR}/${PN}"
@@ -74,6 +78,14 @@ src_install() {
 
 	domenu "${DISTDIR}/${PN}.desktop"
 	domenu "${DISTDIR}/${PN}-yuri.desktop"
+}
+
+pkg_postinst() {
+	xdg_icon_cache_update
+}
+
+pkg_postrm() {
+	xdg_icon_cache_update
 }
 
 pkg_extra_files() {
