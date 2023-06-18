@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=8
-inherit desktop strip-linguas xdg-utils
+inherit desktop xdg-utils
 
 DESCRIPTION="Command & Conquer - Redalert"
 HOMEPAGE="http://www.commandandconquer.com/en/games/bygameid/ra"

@@ -2,29 +2,29 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils gnome2-utils games
+EAPI=8
+inherit desktop strip-linguas xdg-utils
 
 DESCRIPTION="Total Annihilation"
 HOMEPAGE=""
-SRC_URI="http://fpemud-distfiles.local/pub/${PN}
-         http://fpemud-distfiles.local/pub/${PN}.desktop
-         http://fpemud-distfiles.local/pub/${PN}_16x16x4.png
-         http://fpemud-distfiles.local/pub/${PN}_32x32x4.png
-         http://fpemud-distfiles.local/pub/Total.Annihilation.CD1.ccd
-         http://fpemud-distfiles.local/pub/Total.Annihilation.CD1.img
-         http://fpemud-distfiles.local/pub/Total.Annihilation.CD1.sub
-         http://fpemud-distfiles.local/pub/Total.Annihilation.CD1.iso
-         http://fpemud-distfiles.local/pub/Total.Annihilation.CD2.ccd
-         http://fpemud-distfiles.local/pub/Total.Annihilation.CD2.img
-         http://fpemud-distfiles.local/pub/Total.Annihilation.CD2.sub
-         http://fpemud-distfiles.local/pub/Total.Annihilation.CD2.iso
-         http://fpemud-distfiles.local/pub/Total.Annihilation.The.Core.Contingency.iso
-         http://fpemud-distfiles.local/pub/Total.Annihilation.Battle.Tactics.iso
-         http://fpemud-distfiles.local/pub/ta1x-31c.zip
-         http://fpemud-distfiles.local/pub/Cavedog_units.ufo
-         http://fpemud-distfiles.local/pub/Total.Annihilation.CD1.zip
-         http://fpemud-distfiles.local/pub/installed-ta.zip"
+SRC_URI="http://fpemud-distfiles.local/httpdir/${PN}
+         http://fpemud-distfiles.local/httpdir/${PN}.desktop
+         http://fpemud-distfiles.local/httpdir/${PN}_16x16x4.png
+         http://fpemud-distfiles.local/httpdir/${PN}_32x32x4.png
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.CD1.ccd
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.CD1.img
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.CD1.sub
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.CD1.iso
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.CD2.ccd
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.CD2.img
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.CD2.sub
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.CD2.iso
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.The.Core.Contingency.iso
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.Battle.Tactics.iso
+         http://fpemud-distfiles.local/httpdir/ta1x-31c.zip
+         http://fpemud-distfiles.local/httpdir/Cavedog_units.ufo
+         http://fpemud-distfiles.local/httpdir/Total.Annihilation.CD1.zip
+         http://fpemud-distfiles.local/httpdir/installed-ta.zip"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -92,6 +92,7 @@ src_unpack() {
 }
 
 src_prepare() {
+	eapply_user
 
 	# Prepare the wrapper script
 	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
@@ -100,10 +101,10 @@ src_prepare() {
 
 src_install() {
 
-	dodir "${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "TOTALA" "${D}/${GAMES_PREFIX_OPT}/${PN}"
+	dodir "opt/${PN}"
+	cp -r "TOTALA" "${D}/opt/${PN}"
 
-	dogamesbin "${PN}"
+	dobin "${PN}"
 
         local res
         for res in 16 32; do
@@ -111,22 +112,15 @@ src_install() {
         done
 
 	domenu "${DISTDIR}/${PN}.desktop"
-
-	prepgamesdirs
-}
-
-pkg_preinst() {
-        gnome2_icon_savelist
 }
 
 pkg_postinst() {
-        gnome2_icon_cache_update
+	xdg_icon_cache_update
 }
 
 pkg_postrm() {
-        gnome2_icon_cache_update
+	xdg_icon_cache_update
 }
-
 
 pkg_extra_files() {
 	echo "~/.local/share/total-annihilation/***"
