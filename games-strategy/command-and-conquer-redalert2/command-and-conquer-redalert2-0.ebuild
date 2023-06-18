@@ -7,18 +7,18 @@ inherit strip-linguas
 
 DESCRIPTION="Command & Conquer - Redalert 2 with YURI's Revenge"
 HOMEPAGE=""
-SRC_URI="http://fpemud-distfiles.local/pub/${PN}
-         http://fpemud-distfiles.local/pub/${PN}.desktop
-         http://fpemud-distfiles.local/pub/${PN}_16x16x8.png
-         http://fpemud-distfiles.local/pub/${PN}_32x32x8.png
-         http://fpemud-distfiles.local/pub/${PN}-yuri
-         http://fpemud-distfiles.local/pub/${PN}-yuri.desktop
-         http://fpemud-distfiles.local/pub/${PN}-yuri_16x16x8.png
-         http://fpemud-distfiles.local/pub/${PN}-yuri_32x32x8.png
-         http://fpemud-distfiles.local/pub/RA2_YURI.zip
-         http://fpemud-distfiles.local/pub/RA2_YURI-language-pack-zh_TW.zip
-         http://fpemud-distfiles.local/pub/RA2_YURI-default-config.zip
-         http://fpemud-distfiles.local/pub/RA2_YURI-extra-icon.zip"
+SRC_URI="http://fpemud-distfiles.local/httpdir/${PN}
+         http://fpemud-distfiles.local/httpdir/${PN}.desktop
+         http://fpemud-distfiles.local/httpdir/${PN}_16x16x8.png
+         http://fpemud-distfiles.local/httpdir/${PN}_32x32x8.png
+         http://fpemud-distfiles.local/httpdir/${PN}-yuri
+         http://fpemud-distfiles.local/httpdir/${PN}-yuri.desktop
+         http://fpemud-distfiles.local/httpdir/${PN}-yuri_16x16x8.png
+         http://fpemud-distfiles.local/httpdir/${PN}-yuri_32x32x8.png
+         http://fpemud-distfiles.local/httpdir/RA2_YURI.zip
+         http://fpemud-distfiles.local/httpdir/RA2_YURI-language-pack-zh_TW.zip
+         http://fpemud-distfiles.local/httpdir/RA2_YURI-default-config.zip
+         http://fpemud-distfiles.local/httpdir/RA2_YURI-extra-icon.zip"
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
