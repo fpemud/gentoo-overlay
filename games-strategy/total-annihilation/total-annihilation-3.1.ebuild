@@ -23,7 +23,6 @@ SRC_URI="http://fpemud-distfiles.local/httpdir/${PN}
          http://fpemud-distfiles.local/httpdir/Total.Annihilation.Battle.Tactics.iso
          http://fpemud-distfiles.local/httpdir/ta1x-31c.zip
          http://fpemud-distfiles.local/httpdir/Cavedog_units.ufo
-         http://fpemud-distfiles.local/httpdir/Total.Annihilation.CD1.zip
          http://fpemud-distfiles.local/httpdir/installed-ta.zip"
 LICENSE="unknown"
 SLOT="0"
@@ -37,9 +36,7 @@ RDEPEND="virtual/wine[abi_x86_32]"
 
 src_unpack() {
 
-#	7z x "${DISTDIR}/Total.Annihilation.CD1.iso" -o"${WORKDIR}/ta_cd1"
-	unzip "${DISTDIR}/Total.Annihilation.CD1.zip" -d "${WORKDIR}/ta_cd1"		# cd1.iso can't be decompressed by p7zip
-
+	7z x "${DISTDIR}/Total.Annihilation.CD1.iso" -o"${WORKDIR}/ta_cd1"
 	7z x "${DISTDIR}/Total.Annihilation.CD2.iso" -o"${WORKDIR}/ta_cd2"
 	7z x "${DISTDIR}/Total.Annihilation.The.Core.Contingency.iso" -o"${WORKDIR}/ta_cd3"
 	7z x "${DISTDIR}/Total.Annihilation.Battle.Tactics.iso" -o"${WORKDIR}/ta_cd4"
