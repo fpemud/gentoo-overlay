@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils games
+EAPI=8
+inherit strip-linguas
 
 DESCRIPTION="Command & Conquer - Redalert 2 with YURI's Revenge"
 HOMEPAGE=""
@@ -57,14 +57,14 @@ src_prepare() {
 
 src_install() {
 
-	dodir "${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "default-config" "${D}/${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "extra-icon"     "${D}/${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "language-pack"  "${D}/${GAMES_PREFIX_OPT}/${PN}"
-	cp -r "Ra2"            "${D}/${GAMES_PREFIX_OPT}/${PN}"
+	dodir "opt/${PN}"
+	cp -r "default-config" "${D}/opt/${PN}"
+	cp -r "extra-icon"     "${D}/opt/${PN}"
+	cp -r "language-pack"  "${D}/opt/${PN}"
+	cp -r "Ra2"            "${D}/opt/${PN}"
 
-	dogamesbin "${PN}"
-	dogamesbin "${PN}-yuri"
+	dobin "${PN}"
+	dobin "${PN}-yuri"
 
 	local res
 	for res in 16 32; do
@@ -74,8 +74,6 @@ src_install() {
 
 	domenu "${DISTDIR}/${PN}.desktop"
 	domenu "${DISTDIR}/${PN}-yuri.desktop"
-
-	prepgamesdirs
 }
 
 pkg_extra_files() {
