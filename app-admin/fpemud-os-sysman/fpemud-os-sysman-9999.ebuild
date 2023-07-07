@@ -4,7 +4,7 @@
 
 EAPI=8
 
-inherit git-r3
+inherit git-r3 udev
 
 DESCRIPTION="System manager for Fpemud OS"
 SRC_URI=""
@@ -77,6 +77,14 @@ src_prepare() {
 	if ! use os-prober ; then
 		sed -i -e "s/supportOsProber = .*/supportOsProber = False/g" "${WORKDIR}/${P}/lib/fm_param.py"
 	fi
+}
+
+pkg_postinst() {
+	udev_reload
+}
+
+pkg_postrm() {
+	udev_reload
 }
 
 pkg_extra_files() {
