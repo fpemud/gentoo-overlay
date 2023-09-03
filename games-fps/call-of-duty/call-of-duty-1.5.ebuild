@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
-inherit eutils gnome2-utils desktop
+EAPI=8
+inherit gnome2-utils desktop
 
 DESCRIPTION="Call of Duty"
 HOMEPAGE=""

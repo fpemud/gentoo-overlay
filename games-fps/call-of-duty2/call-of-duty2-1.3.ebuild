@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
-inherit eutils gnome2-utils desktop check-reqs
+EAPI=8
+inherit gnome2-utils desktop check-reqs
 
 DESCRIPTION="Call of Duty 2"
 HOMEPAGE=""

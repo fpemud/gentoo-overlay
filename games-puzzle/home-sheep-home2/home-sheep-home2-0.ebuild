@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
-inherit eutils desktop
+EAPI=8
+inherit desktop
 
 DESCRIPTION="Home Sheep Home 2 - A Little Epic"
 HOMEPAGE="http://homesheephome2.com"
