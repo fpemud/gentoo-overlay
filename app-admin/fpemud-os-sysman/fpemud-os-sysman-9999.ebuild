@@ -18,6 +18,7 @@ IUSE="os-prober"
 RDEPEND="sys-apps/systemd
          app-admin/gentoo-bashrc
          app-admin/load-modules-with-static-node
+         app-admin/windown
          app-portage/gentoolkit
          net-misc/stunnel
          net-misc/wget
@@ -53,7 +54,6 @@ RDEPEND="sys-apps/systemd
          dev-python/python-linux-procfs
          dev-python/requests
          dev-python/robust_layer
-         dev-python/windown
          dev-python/wstage4
          dev-perl/Digest-SHA1
          dev-perl/Proc-ProcessTable"
