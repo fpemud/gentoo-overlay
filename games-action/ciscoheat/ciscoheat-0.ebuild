@@ -17,6 +17,8 @@ DEPEND=""
 RDEPEND="games-action/ciscoheat-data
          games-emulation/dosbox-staging"
 
+S=${WORKDIR}
+
 src_install() {
 	dobin "${FILESDIR}/${PN}"
 }
