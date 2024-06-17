@@ -16,10 +16,12 @@ RESTRICT="mirror"
 
 DEPEND=""
 RDEPEND="games-simulation/f22-lightning2-data
-         games-emulation/dosbox-staging"
+         dev-python/librungame"
+
+S=${WORKDIR}
 
 src_install() {
-	dobin "${PN}"
+	dobin "${FILESDIR}/${PN}"
 }
 
 pkg_extra_files() {

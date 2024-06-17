@@ -9,5 +9,5 @@ if __name__ == "__main__":
     selfDir = os.path.dirname(os.path.realpath(__file__))
     sysInfo = librungame.util.SysInfo()
     game = librungame.game.dos.F22Lightning2("/opt/f22-lightning2")
-    runner = librungame.runner.DosBox("f22-lightnint2", game, sysInfo)
+    runner = librungame.runner.DosBox("f22-lightning2", game, sysInfo)
     runner.run()
