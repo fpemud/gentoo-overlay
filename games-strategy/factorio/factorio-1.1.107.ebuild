@@ -21,7 +21,7 @@ S=${WORKDIR}
 
 src_install() {
 	dobin "${FILESDIR}/${PN}"
-	dosym /usr/share/pixmaps/${PN}.png ../../../opt/factorio/data/core/graphics/factorio.png
+	dosym ../../../opt/factorio/data/core/graphics/factorio.png /usr/share/pixmaps/${PN}.png
 	domenu "${FILESDIR}/${PN}.desktop"
 	# make_desktop_entry "${PN}" "${PN}" "${PN}" "Games;"	# complains Games is not a standard category?
 }
