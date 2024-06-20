@@ -13,7 +13,7 @@ KEYWORDS="-* amd64"
 RESTRICT="mirror"
 
 DEPEND=""
-RDEPEND="games-puzzle/truberbrook-data"
+RDEPEND="=games-puzzle/truberbrook-data-${PV}"
 
 S=${WORKDIR}
 
