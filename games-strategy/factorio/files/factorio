@@ -10,4 +10,4 @@ if __name__ == "__main__":
     sysInfo = librungame.util.SysInfo()
     game = librungame.game.linux.Factorio("/opt/factorio")
     runner = librungame.runner.Direct("factorio", game, sysInfo)
-    runner.run()
+    runner.run("main")

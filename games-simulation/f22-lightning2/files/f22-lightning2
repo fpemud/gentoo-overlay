@@ -10,4 +10,4 @@ if __name__ == "__main__":
     sysInfo = librungame.util.SysInfo()
     game = librungame.game.dos.F22Lightning2("/opt/f22-lightning2")
     runner = librungame.runner.DosBox("f22-lightning2", game, sysInfo)
-    runner.run()
+    runner.run("main")
