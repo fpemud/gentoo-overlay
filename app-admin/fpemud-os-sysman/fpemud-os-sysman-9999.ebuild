@@ -18,7 +18,6 @@ IUSE="os-prober"
 RDEPEND="sys-apps/systemd
          app-admin/gentoo-bashrc
          app-admin/load-modules-with-static-node
-         app-admin/windown
          app-portage/gentoolkit
          net-misc/stunnel
          net-misc/wget
