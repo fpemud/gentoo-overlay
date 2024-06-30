@@ -22,9 +22,11 @@ S=${WORKDIR}
 
 src_install() {
 	dobin "${FILESDIR}/sc2000"
+	dobin "${FILESDIR}/sc2000tool"
 	dobin "${FILESDIR}/scurk"
 }
 
 pkg_extra_files() {
+	echo "~/.config/${PN}/***"
 	echo "~/.cache/${PN}/***"
 }
