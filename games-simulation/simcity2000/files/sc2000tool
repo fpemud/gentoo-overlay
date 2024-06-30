@@ -196,12 +196,12 @@ if __name__ == "__main__":
             else:
                 print("No saved city found.")
         elif op == "inspect":
-            cf = game.load_saved_city_file(args.city_filename)
-            print("City name: " + cf.get_city_name())
-            print("Mayor name: " + cf.get_mayor_name())
-            print("Year founded: %i" % (cf.get_city_founded_year()))
-            print("Current Date: %s" % (cf.get_current_date().strftime("%Y-%m%d")))
-            print("Money: $%s" % "{:,}".format(cf.get_money()))
+            with game.open_saved_city_file(args.city_filename) as cf:
+                print("City name: " + cf.get_city_name())
+                print("Mayor name: " + cf.get_mayor_name())
+                print("Year founded: %i" % (cf.get_city_founded_year()))
+                print("Current Date: %s" % (cf.get_current_date().strftime("%Y-%m%d")))
+                print("Money: $%s" % "{:,}".format(cf.get_money()))
         elif op == "modify":
             cf = game.load_saved_city_file(args.city_filename)
             if args.new_city_name is not None:
