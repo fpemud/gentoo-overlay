@@ -90,6 +90,7 @@ class ArgParser:
         ret.new_mayor_name = None
         ret.new_money = None
         ret.new_team_info = {}
+        ret.city_filename = None
 
         i = 1
         bFound = False
@@ -135,7 +136,7 @@ class ArgParser:
                 i += 3
                 bFound = True
                 continue
-            if ret.citye_filename is None:
+            if ret.city_filename is None:
                 ret.city_filename = sys.argv[i]
                 i += 1
                 continue
@@ -199,17 +200,18 @@ if __name__ == "__main__":
             with game.open_saved_city_file(args.city_filename) as cf:
                 print("City name: " + cf.get_city_name())
                 print("Mayor name: " + cf.get_mayor_name())
-                print("Year founded: %i" % (cf.get_city_founded_year()))
-                print("Current Date: %s" % (cf.get_current_date().strftime("%Y-%m%d")))
+                print("Year founded: %i" % (cf.get_year_founded()))
+                print("Current Date: %s" % (cf.get_current_date().strftime("%Y-%m-%d")))
                 print("Money: $%s" % "{:,}".format(cf.get_money()))
         elif op == "modify":
-            cf = game.load_saved_city_file(args.city_filename)
-            if args.new_city_name is not None:
-                cf.set_city_name(args.new_city_name)
-            if args.new_mayor_name is not None:
-                cf.set_mayor_name(args.new_mayor_name)
-            if args.new_money is not None:
-                cf.set_money(args.new_money)
-            for teamType, teamName in args.new_team_info.items():
-                teamType = teamType.capitalize()
-                cf.set_sports_team_name(teamType, teamName)
+            with game.open_saved_city_file(args.city_filename) as cf:
+                if args.new_city_name is not None:
+                    cf.set_city_name(args.new_city_name)
+                if args.new_mayor_name is not None:
+                    cf.set_mayor_name(args.new_mayor_name)
+                if args.new_money is not None:
+                    cf.set_money(args.new_money)
+                for teamType, teamName in args.new_team_info.items():
+                    teamType = teamType.capitalize()
+                    cf.set_sports_team_name(teamType, teamName)
+                cf.save()
