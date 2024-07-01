@@ -187,7 +187,7 @@ if __name__ == "__main__":
     sysInfo = librungame.util.SysInfo()
     game = librungame.game.dos.SimCity2000("/opt/simcity2000")
     runner = librungame.runner.DosBox("simcity2000", game, sysInfo)
-    with runner.edit() as context:
+    with runner.edit():
         if op == "list":
             cityList = runner.list_saved_city_files()
             if len(cityList) > 0:
