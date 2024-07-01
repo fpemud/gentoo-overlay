@@ -15,7 +15,7 @@ IUSE=""
 RESTRICT="mirror"
 
 DEPEND=""
-RDEPEND="games-puzzle/locl-mania-data
+RDEPEND="games-puzzle/loco-mania-data
          dev-python/librungame"
 
 S=${WORKDIR}

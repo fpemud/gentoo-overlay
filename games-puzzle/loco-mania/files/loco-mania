@@ -1,100 +1,13 @@
-#!/bin/sh
+#!/usr/bin/python3
 
-create_wine_dir ()
-{
-    # get params
-    winedir=${1:?} ; shift			# only accept absolute path without trailing slash
+import os
+import librungame.util
+import librungame.runner
+import librungame.game.windows
 
-    # exec wine command
-    if [ ! -e "$winedir" ] ; then
-        mkdir -p "$winedir"
-    fi
-    WINEPREFIX="$winedir" wineboot
-
-    # change softlink to real directory in user directory
-    userdir="$winedir/drive_c/users/$(id -un)"
-    SAVEIFS=$IFS
-    IFS=$'\n'
-    for f in `find "$userdir" -print`
-    do
-        if [ ! -L "$f" ] ; then continue ; fi
-
-        unlink $f
-        mkdir $f
-    done
-}
-
-create_link ()
-{
-    # get params
-    srcdir=${1:?} ; shift			# only accept absolute path without trailing slash
-    dstdir=${1:?} ; shift			# same as above
-    dstdir_in="$dstdir/$(basename $srcdir)"
-
-    # make dstdir in srcdir
-    if [ ! -e "$dstdir_in" ] ; then
-        mkdir -p "$dstdir_in"
-    fi
-
-    # do the job
-    SAVEIFS=$IFS
-    IFS=$'\n'
-    for srcf in `find "$srcdir" -print`
-    do
-        # get inner filename
-        f=${srcf:((${#srcdir}+1))}
-        if [ "$f" == "" ] ; then continue ; fi
-
-        # do the job
-        if [[ -d "$srcf" && ! -L "$srcf" ]] ; then
-            # create directory structure
-            mkdir -p "$dstdir_in/$f"
-        else
-            # create softlink
-            ln -s -t `dirname "$dstdir_in/$f"` $srcf
-        fi
-    done
-    IFS=$SAVEIFS
-}
-
-file_to_symlink () {
-    # get params
-    fn=${1:?} ; shift
-    linkto=${1:?} ; shift
-
-    # do the job
-    if [[ -e "$fn" && ! -L "$fn" ]] ; then
-        cp "$fn" "$linkto"
-        ln -sf "$linkto" "$fn"
-    fi
-}
-
-# Variables
-GAMEDIR=		# fill by ebuild
-DATADIR=		# fill by ebuild
-CFGDIR=			# fill by ebuild
-
-# Create wine directory
-create_wine_dir "$DATADIR"
-
-# Make links of "$GAMEDIR/*" to "$DATADIR"
-if [ ! -e "$DATADIR/drive_c/Loco Mania" ] ; then
-    create_link "$GAMEDIR/Loco Mania" "$DATADIR/drive_c"
-fi
-
-# create or flush user settings file
-if [ ! -e "$CFGDIR/Save" ] ; then
-    mkdir -p "$CFGDIR/Save"
-fi
-"${GAMEDIR}/cfg2settings" "$(id -un)" "$CFGDIR"
-ln -sf "$CFGDIR/Save/settings.dat" "$DATADIR/drive_c/Loco Mania/lm/data/$(id -un)_settings.dat"
-
-# run the game
-cd "$DATADIR/drive_c/Loco Mania"
-WINEPREFIX="$DATADIR" wine GO.EXE -module lm -lang en
-
-# modify user settings file
-file_to_symlink "$DATADIR/drive_c/Loco Mania/lm/data/$(id -un)_settings.dat" "$CFGDIR/Save/settings.dat"
-file_to_symlink "$DATADIR/drive_c/Loco Mania/lm/data/$(id -un)_scores.dat" "$CFGDIR/Save/scores.dat"
-file_to_symlink "$DATADIR/drive_c/Loco Mania/lm/data/config.sc" "$CFGDIR/Save/config.sc"
-file_to_symlink "$DATADIR/drive_c/Loco Mania/lm/data/tutorial.save" "$CFGDIR/Save/tutorial.save"
+if __name__ == "__main__":
+    selfDir = os.path.dirname(os.path.realpath(__file__))
+    sysInfo = librungame.util.SysInfo()
+    game = librungame.game.windows.LocoMania("/opt/loco-mania")
+    runner = librungame.runner.Wine("loco-mania", game, sysInfo)
+    runner.run("main")
