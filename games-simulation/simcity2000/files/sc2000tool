@@ -189,7 +189,7 @@ if __name__ == "__main__":
     runner = librungame.runner.DosBox("simcity2000", game, sysInfo)
     with runner.edit() as context:
         if op == "list":
-            cityList = game.list_saved_city_files()
+            cityList = runner.list_saved_city_files()
             if len(cityList) > 0:
                 print("Saved cities:")
                 for c in cityList:
@@ -197,14 +197,14 @@ if __name__ == "__main__":
             else:
                 print("No saved city found.")
         elif op == "inspect":
-            with game.open_saved_city_file(args.city_filename) as cf:
+            with runner.open_saved_city_file(args.city_filename) as cf:
                 print("City name: " + cf.get_city_name())
                 print("Mayor name: " + cf.get_mayor_name())
                 print("Year founded: %i" % (cf.get_year_founded()))
                 print("Current Date: %s" % (cf.get_current_date().strftime("%Y-%m-%d")))
                 print("Money: $%s" % "{:,}".format(cf.get_money()))
         elif op == "modify":
-            with game.open_saved_city_file(args.city_filename) as cf:
+            with runner.open_saved_city_file(args.city_filename) as cf:
                 if args.new_city_name is not None:
                     cf.set_city_name(args.new_city_name)
                 if args.new_mayor_name is not None:
