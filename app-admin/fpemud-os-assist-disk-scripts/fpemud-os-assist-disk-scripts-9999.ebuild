@@ -19,5 +19,6 @@ RDEPEND="${RDEPEND}
          dev-python/strict_hdds[btrfs,bcachefs]"
 
 src_install() {
-    dobin rescue-*
+    dobin rc-agent
+    dobin system-shell
 }
