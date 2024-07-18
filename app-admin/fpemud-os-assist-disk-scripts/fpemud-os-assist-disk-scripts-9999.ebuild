@@ -2,20 +2,19 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
+EAPI=8
 
 inherit git-r3
 
-DESCRIPTION="Meta ebuild for Fpemud OS Rescue CD"
+DESCRIPTION="Scripts for Fpemud OS Assistant Disk"
 SRC_URI=""
-EGIT_REPO_URI="https://gitee.com/fpemud/rescuecd-scripts"
+EGIT_REPO_URI="https://gitee.com/fpemud/assist-disk-scripts"
 
 KEYWORDS="x86 amd64"
 LICENSE="GPL-3"
 SLOT="0"
 IUSE=""
 
-# for rescuecd-scripts
 RDEPEND="${RDEPEND}
          dev-python/strict_hdds[btrfs,bcachefs]"
 
