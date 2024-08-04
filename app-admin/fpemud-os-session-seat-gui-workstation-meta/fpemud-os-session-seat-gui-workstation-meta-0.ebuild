@@ -16,5 +16,8 @@ RDEPEND="
 	media-video/wireplumber
 	gui-wm/wayfire
 	gui-apps/wf-shell
+        app-i18n/fcitx[-autostart]
+        app-i18n/fcitx-gtk
+        app-i18n/fcitx-qt
 	x11-terms/kitty
 "
