@@ -16,6 +16,7 @@ RDEPEND="
 	media-video/wireplumber
 	gui-wm/wayfire
 	gui-apps/wf-shell
+        gui-apps/wl-clipboard
         gui-apps/grim
         gui-apps/slurp
 	app-i18n/fcitx[-autostart]
