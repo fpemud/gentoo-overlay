@@ -18,7 +18,7 @@ IUSE=""
 RDEPEND="${RDEPEND}
          dev-python/blessed
          dev-python/gstage4
-         dev-python/strict_hdds[btrfs,bcachefs]"
+         dev-python/strict_hdds[bcachefs,btrfs,ntfs]"
 
 src_install() {
     rm -f LICENSE
