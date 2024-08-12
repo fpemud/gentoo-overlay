@@ -16,6 +16,9 @@ SLOT="0"
 IUSE=""
 
 RDEPEND="${RDEPEND}
+         app-arch/p7zip
+         app-arch/tar
+         app-arch/xz-utils
          dev-python/blessed
          dev-python/gstage4
          dev-python/strict_hdds[bcachefs,btrfs,ntfs]"
