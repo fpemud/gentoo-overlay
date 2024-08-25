@@ -15,7 +15,7 @@ LICENSE="GPL-3"
 SLOT="0"
 IUSE=""
 
-RDEPEND=""
+RDEPEND="dev-python/asyncio-glib"
 DEPEND="${RDEPEND}"
 
 # don't install README doc
