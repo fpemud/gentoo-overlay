@@ -1,13 +1,12 @@
 #!/usr/bin/python3
 
-import os
 import librungame.util
 import librungame.runner
 import librungame.game.dos
 
 if __name__ == "__main__":
-    selfDir = os.path.dirname(os.path.realpath(__file__))
     sysInfo = librungame.util.SysInfo()
     game = librungame.game.dos.F22Lightning2("/opt/f22-lightning2")
-    runner = librungame.runner.DosBox("f22-lightning2", game, sysInfo)
-    runner.run("main")
+    runner = librungame.runner.DosBox()
+    with librungame.RunGame(sysInfo, "f22-lightning2", game, runner).context(edit_or_run=False) as rg:
+        rg.run("main")
