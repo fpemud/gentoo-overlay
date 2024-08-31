@@ -3,92 +3,28 @@
 # $Header: $
 
 EAPI=8
-inherit strip-linguas check-reqs desktop
+
+inherit desktop
 
 DESCRIPTION="Need For Speed 9 - Most Wanted Black Edition"
 HOMEPAGE="http://www.ea.com/need-for-speed-most-wanted"
-SRC_URI="http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD1.iso
-         http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD2.iso
-         http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD3.iso
-         http://fpemud-distfiles.local/httpdir/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD4.iso
-         http://fpemud-distfiles.local/httpdir/${PN}_update_zh_1.3.zip
-         http://fpemud-distfiles.local/httpdir/${PN}_en_US.reg
-         http://fpemud-distfiles.local/httpdir/${PN}_zh_TW.reg"
+SRC_URI=""
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
 IUSE=""
 RESTRICT="mirror"
 
-DEPEND="app-arch/unzip
-        app-arch/p7zip"
-RDEPEND="virtual/wine[abi_x86_32]
+DEPEND=""
+RDEPEND="games-simulation/need-for-speed9-data
+         dev-python/librungame
+         virtual/wine[abi_x86_32]
          app-emulation/dxvk[abi_x86_32]"
-
-CHECKREQS_DISK_BUILD=5G
-
-LANGS="zh_TW"
-for X in ${LANGS};
-	do IUSE="${IUSE} linguas_${X}"
-done
 
 S="${WORKDIR}"
 
-src_unpack() {
-	for i in 1 2 3 4; do
-		7z x "${DISTDIR}/Need.for.Speed.Most.Wanted.Black.Edition.zh_TW.CD${i}.iso" -o"${WORKDIR}/nfs9_cd${i}"
-	done
-	find "${WORKDIR}" -type d -print0 | xargs -0 chmod 755	# FIXME: why 7z create directory with mode 700 when extracting
-
-	# Restruct the game directory
-	mkdir "${WORKDIR}/Need For Speed Most Wanted"
-
-	for i in 1 2 3 4; do
-		unzip "${WORKDIR}/nfs9_cd${i}/$((i-1))compressed.zip" -d "${WORKDIR}/Need For Speed Most Wanted"
-	done
-
-	mkdir -p "${WORKDIR}/language-pack/en_US"
-	mkdir -p "${WORKDIR}/language-pack/zh_TW"
-	unzip "${WORKDIR}/nfs9_cd4/0en-us_compressed.zip" -d "${WORKDIR}/language-pack/en_US"
-	unzip "${WORKDIR}/nfs9_cd4/0zh-tw_compressed.zip" -d "${WORKDIR}/language-pack/zh_TW"
-	mkdir "${WORKDIR}/language-pack/en_US/Support"
-	mv "${WORKDIR}/nfs9_cd1/Support/en-us" "${WORKDIR}/language-pack/en_US/Support"
-	mkdir "${WORKDIR}/language-pack/zh_TW/Support"
-	mv "${WORKDIR}/nfs9_cd1/Support/zh-tw" "${WORKDIR}/language-pack/zh_TW/Support"
-
-	cp -r "${WORKDIR}/nfs9_cd1/Support"   "${WORKDIR}/Need For Speed Most Wanted"
-	cp "${WORKDIR}/nfs9_cd1/00000000.256" "${WORKDIR}/Need For Speed Most Wanted"
-	cp "${WORKDIR}/nfs9_cd1/nfsMW.exe"    "${WORKDIR}/Need For Speed Most Wanted"
-	cp "${WORKDIR}/nfs9_cd1/readme.txt"   "${WORKDIR}/Need For Speed Most Wanted"
-	cp "${WORKDIR}/nfs9_cd1/server.cfg"   "${WORKDIR}/Need For Speed Most Wanted"
-
-	for i in 1 2 3 4; do
-		rm -rf "${WORKDIR}/nfs9_cd${i}"
-	done
-}
-
-src_prepare() {
-	eapply_user
-
-	# Prepare the wrapper script
-	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
-	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" \
-	    -e "s/^CFGDIR=.*$/CFGDIR=~\/.config\/${PN}/g" "${FILESDIR}/${PN}" > "${WORKDIR}/${PN}"
-}
-
 src_install() {
-	strip-linguas ${LANGS}
-
-	dodir "opt/${PN}"
-	cp -r "Need For Speed Most Wanted" "${D}/opt/${PN}"
-
-	dodir "opt/${PN}/language-pack"
-	for f in en_US ${LINGUAS}; do
-		cp -r "language-pack/${f}" "${D}/opt/${PN}/language-pack"
-		cp -L "${DISTDIR}/${PN}_${f}.reg" "${D}/opt/${PN}/language-pack/${f}.reg"
-	done
-
-	dobin "${PN}"
+	dobin "${FILESDIR}/${PN}"
 	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
 }
