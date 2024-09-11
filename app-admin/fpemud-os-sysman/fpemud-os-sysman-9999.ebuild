@@ -58,10 +58,6 @@ RDEPEND="sys-apps/systemd
          dev-perl/Digest-SHA1
          dev-perl/Proc-ProcessTable"
 
-# dependencies for building linux kernel
-RDEPEND="${RDEPEND}
-         sys-devel/bc"
-
 # dependencies for auxillary os detection
 RDEPEND="${RDEPEND}
          os-prober? ( sys-boot/os-prober )"
