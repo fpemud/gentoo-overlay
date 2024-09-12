@@ -3,7 +3,7 @@
 
 EAPI=8
 
-DESCRIPTION="Metapackage for Fpemud OS session seat-gui-workstation"
+DESCRIPTION="Metapackage for Fpemud OS session physical-gui-workstation"
 
 LICENSE="metapackage"
 SLOT="0"
@@ -14,11 +14,12 @@ RDEPEND="
 	gui-libs/greetd
 	media-video/pipewire
 	media-video/wireplumber
+	app-misc/brightnessctl
 	gui-wm/wayfire
 	gui-apps/wf-shell
-        gui-apps/wl-clipboard
-        gui-apps/grim
-        gui-apps/slurp
+	gui-apps/wl-clipboard
+	gui-apps/grim
+	gui-apps/slurp
 	app-i18n/fcitx[-autostart]
 	app-i18n/fcitx-gtk
 	app-i18n/fcitx-qt
