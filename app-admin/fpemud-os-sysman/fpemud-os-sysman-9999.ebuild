@@ -42,6 +42,7 @@ RDEPEND="sys-apps/systemd
          dev-python/mrget
          dev-python/ntplib
          dev-python/passlib
+         dev-python/portage_cfg
          dev-python/pygobject
          dev-python/pyopenssl
          dev-python/pyudev
