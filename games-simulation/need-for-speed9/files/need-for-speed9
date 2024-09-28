@@ -43,8 +43,8 @@ def edit(op, args):
                 print("Bounty: %i" % (cf.get_car_bounty(0)))
         elif op == "modify":
             with game.open_profile(args.profile_name) as cf:
-                if args.new_name is not None:
-                    cf.set_name(args.new_name)
+                if args.new_profile_name is not None:
+                    cf.set_name(args.new_profile_name)
                 if args.new_money is not None:
                     cf.set_money(args.new_money)
                 if args.new_bounty is not None:
