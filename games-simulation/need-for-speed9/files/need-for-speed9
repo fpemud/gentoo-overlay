@@ -42,16 +42,13 @@ def edit(op, args):
                 print("Cars: %i" % (cf.get_car_count()))
                 print("Bounty: %i" % (cf.get_car_bounty(0)))
         elif op == "modify":
-            with game.open_saved_city_file(args.city_filename) as cf:
-                if args.new_city_name is not None:
-                    cf.set_city_name(args.new_city_name)
-                if args.new_mayor_name is not None:
-                    cf.set_mayor_name(args.new_mayor_name)
+            with game.open_profile(args.profile_name) as cf:
+                if args.new_name is not None:
+                    cf.set_name(args.new_name)
                 if args.new_money is not None:
                     cf.set_money(args.new_money)
-                for teamType, teamName in args.new_team_info.items():
-                    teamType = teamType.capitalize()
-                    cf.set_sports_team_name(teamType, teamName)
+                if args.new_bounty is not None:
+                    cf.set_car_bounty(args.car_index, args.new_bounty)
                 cf.save()
 
 
@@ -65,17 +62,16 @@ class ArgParser:
     @classmethod
     def print_help(cls):
         print('%s is the main entrance of game Need For Speed Most Wanted.' % (cls.progName))
-        print('   To run the game:')
+        print('   Run the game:')
         print('       %s' % (cls.progName))
-        print('   To list profiles:')
+        print('   List profiles:')
         print('       %s -l' % (cls.progName))
-        print('   To inspect a profile:')
+        print('   Inspect a profile:')
         print('       %s -i <profile>' % (cls.progName))
-        print('   To modify a profile:')
-        print("       %s -N <new-city-name> <profile>                  # Change city name" % (cls.progName))
-        print("       %s -Y <new-mayor-name> <saved-city>                 # Change mayor name" % (cls.progName))
-        print("       %s -M <int> <saved-city>                            # Set city's amount of money" % (cls.progName))
-        print("       %s -T <sports-team> <new-team-name> <saved-city>     # Set name of sports team (sports: football, baseball, soccer, cricket, rugby)" % (cls.progName))
+        print('   Modify a profile:')
+        print("       %s -N <new-name> <profile>                      # Change profile name" % (cls.progName))
+        print("       %s -M <new-money> <profile>                     # Set money" % (cls.progName))
+        print("       %s -B <new-bounty> -C <car-index> <profile>     # Set bounty" % (cls.progName))
         print('')
 
     @staticmethod
@@ -126,15 +122,15 @@ class ArgParser:
 
     @classmethod
     def parseModify(cls):
-        if sys.argv[1] not in ["-N", "-Y", "-M", "-T"]:
+        if sys.argv[1] not in ["-N", "-M", "-C", "-B"]:
             return None
 
         ret = DynObject()
-        ret.new_city_name = None
-        ret.new_mayor_name = None
+        ret.new_profile_name = None
         ret.new_money = None
-        ret.new_team_info = {}
-        ret.city_filename = None
+        ret.car_index = None
+        ret.new_bounty = None
+        ret.profile_name = None
 
         i = 1
         bFound = False
@@ -143,17 +139,8 @@ class ArgParser:
                 if ret.new_city_name is not None:
                     raise cls.ParseError('Error: Multiple "-N" arguments found.')
                 if i + 1 >= len(sys.argv):
-                    raise cls.ParseError('Error: New city name must be specified after "-N" argument.')
-                ret.new_city_name = sys.argv[i + 1]
-                i += 2
-                bFound = True
-                continue
-            if sys.argv[i] == "-Y":
-                if ret.new_mayor_name is not None:
-                    raise cls.ParseError('Error: Multiple "-Y" arguments found.')
-                if i + 1 >= len(sys.argv):
-                    raise cls.ParseError('Error: New city name must be specified after "-Y" argument.')
-                ret.new_mayor_name = sys.argv[i + 1]
+                    raise cls.ParseError('Error: New profile name must be specified after "-N" argument.')
+                ret.new_profile_name = sys.argv[i + 1]
                 i += 2
                 bFound = True
                 continue
@@ -169,19 +156,29 @@ class ArgParser:
                 i += 2
                 bFound = True
                 continue
-            if sys.argv[i] == "-T":
-                if i + 2 >= len(sys.argv):
-                    raise cls.ParseError('Error: Sports team and new team name must be specified after "-T" argument.')
-                team_type = sys.argv[i + 1]
-                team_name = sys.argv[i + 2]
-                if team_type in ret.new_team_info:
-                    raise cls.ParseError('Error: Team "%s" specified multiple times.')
-                ret.new_team_info[team_type] = team_name
-                i += 3
+            if sys.argv[i] == "-C":
+                if ret.car_index is not None:
+                    raise cls.ParseError('Error: Multiple "-C" arguments found.')
+                if i + 1 >= len(sys.argv):
+                    raise cls.ParseError('Error: Car index must be specified after "-C" argument.')
+                ret.car_index = sys.argv[i + 1]
+                i += 2
                 bFound = True
                 continue
-            if ret.city_filename is None:
-                ret.city_filename = sys.argv[i]
+            if sys.argv[i] == "-B":
+                if ret.new_bounty is not None:
+                    raise cls.ParseError('Error: Multiple "-B" arguments found.')
+                if i + 1 >= len(sys.argv):
+                    raise cls.ParseError('Error: New bounty value must be specified after "-B" argument.')
+                try:
+                    ret.new_bounty = int(sys.argv[i + 1])
+                except ValueError:
+                    raise cls.ParseError('Error: New bounty value must be integer.')
+                i += 2
+                bFound = True
+                continue
+            if ret.profile_name is None:
+                ret.profile_name = sys.argv[i]
                 i += 1
                 continue
             break
@@ -189,8 +186,14 @@ class ArgParser:
             raise cls.ParseError("Error: Redundant argument(s) found.")
         if not bFound:
             raise cls.ParseError("Error: No modify operation specified.")
-        if ret.city_filename is None:
+        if ret.profile_name is None:
             raise cls.ParseError("Error: No profile specified.")
+        if ret.new_bounty is not None:
+            if ret.car_index is None:
+                raise cls.ParseError("Error: No car index specified.")
+        if ret.car_index is not None:
+            if ret.new_bounty is None:
+                raise cls.ParseError("Error: Car index is redundant.")
         return ret
 
 
