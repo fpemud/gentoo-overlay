@@ -39,7 +39,8 @@ def edit(op, args):
             with game.open_profile(args.profile_name) as cf:
                 print("Name: " + cf.get_name())
                 print("Money: %i" % (cf.get_money()))
-                print("Bounty: %i" % (cf.get_bounty(0)))
+                print("Cars: %i" % (cf.get_car_count()))
+                print("Bounty: %i" % (cf.get_car_bounty(0)))
         elif op == "modify":
             with game.open_saved_city_file(args.city_filename) as cf:
                 if args.new_city_name is not None:
