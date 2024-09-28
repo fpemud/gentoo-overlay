@@ -21,7 +21,7 @@ class ArgParser:
 
     @classmethod
     def print_help(cls):
-        print('%s is a tool for inspecting and modifying Sim City 2000 saved cities.')
+        print('%s is a tool for inspecting and modifying Sim City 2000 saved cities.' % (cls.progName))
         print('   To list saved cities:')
         print('       %s -l' % (cls.progName))
         print('   To inspect a saved city:')
@@ -32,7 +32,6 @@ class ArgParser:
         print("       %s -M <int> <saved-city>                            # Set city's amount of money" % (cls.progName))
         print("       %s -T <sports-team> <new-team-name> <saved-city>     # Set name of sports team (sports: football, baseball, soccer, cricket, rugby)" % (cls.progName))
         print('')
-
 
     @staticmethod
     def parseHelp():
