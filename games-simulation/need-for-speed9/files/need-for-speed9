@@ -27,7 +27,16 @@ def edit(op, args):
     game = librungame.game.windows.NeedForSpeed9("/opt/need-for-speed9")
     runner = librungame.runner.Wine(verbose=0)
     with librungame.RunGame(sysInfo, "need-for-speed9", game, runner).context(edit_or_run=True):
-        if op == "list":
+        if op == "show":
+            print("Initial animation: %s" % ("on" if game.is_initial_animation_enabled("*") else "off"))
+        elif op == "config":
+            if args.cg == "on":
+                game.set_initial_animation_enable("*", True)
+            elif args.cg == "off":
+                game.set_initial_animation_enable("*", False)
+            else:
+                assert False
+        elif op == "list":
             profileList = game.list_profiles()
             if len(profileList) > 0:
                 print("Profiles:")
@@ -64,6 +73,9 @@ class ArgParser:
         print('%s is the main entrance of game Need For Speed Most Wanted.' % (cls.progName))
         print('   Run the game:')
         print('       %s' % (cls.progName))
+        print('   Config the game:')
+        print('       %s -s                                           # Show game config' % (cls.progName))
+        print('       %s -cg <on|off>                                 # Enable/disable initial anmiation' % (cls.progName))
         print('   List profiles:')
         print('       %s -l' % (cls.progName))
         print('   Inspect a profile:')
@@ -80,6 +92,48 @@ class ArgParser:
             return DynObject()
         else:
             return None
+
+    @classmethod
+    def parseShow(cls):
+        if sys.argv[1] != "-s":
+            return None
+
+        i = 1
+        while i < len(sys.argv):
+            if sys.argv[i] == "-s":
+                i += 1
+                continue
+            break
+        if i < len(sys.argv):
+            raise cls.ParseError("Error: Redundant argument(s) found.")
+        return DynObject()
+
+    @classmethod
+    def parseConfig(cls):
+        if sys.argv[1] not in ["-cg"]:
+            return None
+
+        ret = DynObject()
+        ret.cg = None
+
+        i = 1
+        bFound = False
+        while i < len(sys.argv):
+            if sys.argv[i] == "-cg":
+                if ret.cg is not None:
+                    raise cls.ParseError('Error: Multiple "-cg" arguments found.')
+                if i + 1 >= len(sys.argv) or sys.argv[i + 1] not in ["on", "off"]:
+                    raise cls.ParseError('Error: "on" or "off" must be specified after "-cg" argument.')
+                ret.cg = sys.argv[i + 1]
+                i += 2
+                bFound = True
+                continue
+            break
+        if i < len(sys.argv):
+            raise cls.ParseError("Error: Redundant argument(s) found.")
+        if not bFound:
+            raise cls.ParseError("Error: No modify operation specified.")
+        return ret
 
     @classmethod
     def parseList(cls):
@@ -213,6 +267,14 @@ if __name__ == "__main__":
             ArgParser.print_help()
             sys.exit(0)
 
+        if op is None:
+            args = ArgParser.parseShow()
+            if args is not None:
+                op = "show"
+        if op is None:
+            args = ArgParser.parseConfig()
+            if args is not None:
+                op = "config"
         if op is None:
             args = ArgParser.parseList()
             if args is not None:
