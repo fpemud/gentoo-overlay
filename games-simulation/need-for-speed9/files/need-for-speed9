@@ -31,9 +31,9 @@ def edit(op, args):
             print("Initial animation: %s" % ("on" if game.is_initial_animation_enabled("*") else "off"))
         elif op == "config":
             if args.cg == "on":
-                game.set_initial_animation_enable("*", True)
+                game.set_initial_animation_enabled("*", True)
             elif args.cg == "off":
-                game.set_initial_animation_enable("*", False)
+                game.set_initial_animation_enabled("*", False)
             else:
                 assert False
         elif op == "list":
