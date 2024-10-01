@@ -16,7 +16,8 @@ RESTRICT="mirror"
 
 DEPEND=""
 RDEPEND="games-simulation/f22-lightning2-data
-         dev-python/librungame[dosbox]"
+         dev-python/librungame
+         games-emulation/dosbox-staging"
 
 S=${WORKDIR}
 
