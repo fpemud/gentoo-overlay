@@ -16,7 +16,7 @@ RESTRICT="mirror"
 
 DEPEND=""
 RDEPEND="games-simulation/simcity2000-data
-         dev-python/librungame"
+         dev-python/librungame[dosbox]"
 
 S=${WORKDIR}
 
