@@ -1,10 +1,14 @@
 #!/usr/bin/python3
 
 import sys
-import strict_hwcfg
 import librungame.util
 import librungame.runner
 import librungame.game.windows
+
+
+def die(msg):
+    print(msg, file=sys.stderr)
+    sys.exit(1)
 
 
 def run():
@@ -15,41 +19,6 @@ def run():
         game.apply_fullscreen_or_windowed(False)
         game.apply_resolution("1600x1200")
         game.apply_level_of_detail(game.LevelOfDetail.max())
-
-        cList = Util.hwcfgGeJoystickComponent(strict_hwcfg.probe())
-        if len(cList) > 0:
-            c = cList[0]
-            if c.get_vendor() == "microsoft" and c.get_model() == "xone-controller":
-                for profile_name in game.list_profiles():
-                    with game.open_profile(profile_name) as cf:
-                        km = cf.use_key_mapping()
-                        if True:
-                            km["joystick"]["primary"]["accelerate"] = (0x04, 0x02)            # right trigger
-                            km["joystick"]["primary"]["brake_reverse"] = (0x05, 0x02)         # left trigger
-                            km["joystick"]["primary"]["steer_left"] = (0x04, 0x00)            # left stick - left
-                            km["joystick"]["primary"]["steer_right"] = (0x05, 0x00)           # left stick - right
-                            km["joystick"]["primary"]["handbrake"] = (0x02, 0x01)             # B button
-                            km["joystick"]["primary"]["speedbreaker"] = None
-                            km["joystick"]["primary"]["n20"] = (0x02, 0x03)                   # Y button
-                            km["joystick"]["primary"]["shift_down"] = None
-                            km["joystick"]["primary"]["shift_up"] = None
-                            km["joystick"]["primary"]["reset_car_position"] = (0x02, 0x05)    # right bumper
-                            km["joystick"]["primary"]["engage_event"] = (0x03, 0x00)          # D-pad up
-                            km["joystick"]["primary"]["view_blacklist"] = (0x03, 0x02)        # D-pad left
-                            km["joystick"]["primary"]["view_world_map"] = (0x03, 0x03)        # D-pad down
-                            km["joystick"]["primary"]["view_sms_message"] = (0x03, 0x01)      # D-pad right
-                            km["joystick"]["primary"]["play_next_song"] = None
-                            km["joystick"]["primary"]["change_camera_view"] = None
-                            km["joystick"]["primary"]["look_behind"] = (0x02, 0x04)           # left bumper
-                            km["joystick"]["primary"]["pull_camera_back"] = None
-                            km["joystick"]["primary"]["pause"] = (0x02, 0x07)                 # menu button
-                            # the following does not map any function:
-                            #   view button
-                            #   left stick click
-                            #   whole right stick
-                        for key in km["joystick"]["secondary"].keys():
-                            km["joystick"]["secondary"][key] = None
-                        cf.save()
         rg.run("main")
 
 
@@ -286,22 +255,6 @@ class DynObject:
     pass
 
 
-class Util:
-
-    @staticmethod
-    def die(msg):
-        print(msg, file=sys.stderr)
-        sys.exit(1)
-
-    @staticmethod
-    def hwcfgGeJoystickComponent(machine):
-        ret = []
-        for c in machine.get_components():
-            if c.get_type() == strict_hwcfg.ComponentType.JOYSTICK:
-                ret.append(c)
-        return ret
-
-
 if __name__ == "__main__":
     op = None
     try:
@@ -338,4 +291,5 @@ if __name__ == "__main__":
             raise ArgParser.ParseError('Argument(s) invalid.')
         edit(op, args)
     except ArgParser.ParseError as e:
-        Util.die(str(e) + ' Use "%s -h" to see usage information.' % (ArgParser.progName), file=sys.stderr)
+        print(str(e) + ' Use "%s -h" to see usage information.' % (ArgParser.progName), file=sys.stderr)
+        sys.exit(1)
