@@ -50,6 +50,9 @@ def edit(op, args):
                 print("Money: %i" % (cf.get_money()))
                 print("Cars: %i" % (cf.get_car_count()))
                 print("Bounty: %i" % (cf.get_car_bounty(0)))
+        elif op == "export-key-mapping":
+            game.export_joystick_key_mapping(args.profile_name)
+            print("Joystick key mapping has been exported to %s" % (game.get_joystick_key_mapping_filepath()))
         elif op == "modify":
             with game.open_profile(args.profile_name) as cf:
                 if args.new_profile_name is not None:
@@ -80,6 +83,8 @@ class ArgParser:
         print('       %s -l' % (cls.progName))
         print('   Inspect a profile:')
         print('       %s -i <profile>' % (cls.progName))
+        print('   Export key mapping:')
+        print('       %s -e <profile>' % (cls.progName))
         print('   Modify a profile:')
         print("       %s -N <new-name> <profile>                      # Change profile name" % (cls.progName))
         print("       %s -M <new-money> <profile>                     # Set money" % (cls.progName))
@@ -161,6 +166,30 @@ class ArgParser:
         i = 1
         while i < len(sys.argv):
             if sys.argv[i] == "-i":
+                i += 1
+                continue
+            if ret.profile_name is None:
+                ret.profile_name = sys.argv[i]
+                i += 1
+                continue
+            break
+        if i < len(sys.argv):
+            raise cls.ParseError("Error: Redundant argument(s) found.")
+        if ret.profile_name is None:
+            raise cls.ParseError("Error: No profile specified.")
+        return ret
+
+    @classmethod
+    def parseExportKeyMapping(cls):
+        if sys.argv[1] != "-e":
+            return None
+
+        ret = DynObject()
+        ret.profile_name = None
+
+        i = 1
+        while i < len(sys.argv):
+            if sys.argv[i] == "-e":
                 i += 1
                 continue
             if ret.profile_name is None:
@@ -283,6 +312,10 @@ if __name__ == "__main__":
             args = ArgParser.parseInspect()
             if args is not None:
                 op = "inspect"
+        if op is None:
+            args = ArgParser.parseExportKeyMapping()
+            if args is not None:
+                op = "export-key-mapping"
         if op is None:
             args = ArgParser.parseModify()
             if args is not None:
