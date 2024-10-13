@@ -49,6 +49,7 @@ RDEPEND="sys-apps/systemd
          dev-python/strict_fsh
          dev-python/strict_hdds[btrfs]
          dev-python/strict_hwcfg
+         dev-python/strict_nsswitch
          dev-python/strict_pam
          dev-python/strict_pgs
          dev-python/pyparted
