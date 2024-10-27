@@ -14,45 +14,19 @@ KEYWORDS="-* amd64 x86"
 IUSE=""
 RESTRICT="mirror"
 
-DEPEND="app-arch/p7zip"
-RDEPEND="virtual/wine[abi_x86_32]"
+DEPEND=""
+RDEPEND="games-puzzle/home-sheep-home2-data
+         dev-python/librungame
+         virtual/wine[abi_x86_32]"
 
-S="${WORKDIR}"
-
-#src_unpack() {
-#	7z x "${FILESDIR}/Home Sheep Home 2 A Little Epic Setup.exe" -o"${WORKDIR}"
-#
-#	# Restruct the directory.
-#	rm -rf "${WORKDIR}/Home Sheep Home 2 A Little Epic Setup/src"
-#	rm -rf "${WORKDIR}/Home Sheep Home 2 A Little Epic Setup/GDFShell.dll"
-#	mkdir "${WORKDIR}/default-config"
-#	mkdir "${WORKDIR}/Home Sheep Home 2"
-#	mv "${WORKDIR}/Home Sheep Home 2 A Little Epic Setup/*" "${WORKDIR}/Home Sheep Home 2"
-#	rmdir "${WORKDIR}/Home Sheep Home 2 A Little Epic Setup"
-#}
-
-src_unpack() {
-	7z x "${DISTDIR}/${PN}.zip" -o"${WORKDIR}"
-}
-
-src_prepare() {
-	eapply_user
-
-	# Prepare the wrapper script
-	sed -e "s/^GAMEDIR=.*$/GAMEDIR=\/opt\/${PN}/g" \
-	    -e "s/^DATADIR=.*$/DATADIR=~\/.cache\/${PN}/g" "${FILESDIR}/${PN}" > "${WORKDIR}/${PN}"
-}
+S=${WORKDIR}
 
 src_install() {
-	dodir "opt/${PN}"
-	cp -r "default-config" "${D}/opt/${PN}"
-	cp -r "Home Sheep Home 2" "${D}/opt/${PN}"
-
-	dobin "${PN}"
+	dobin "${FILESDIR}/${PN}"
 	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
 }
 
 pkg_extra_files() {
-	echo "~/.cache/home-sheep-home2/***"
+	echo "~/.cache/${PN}/***"
 }
