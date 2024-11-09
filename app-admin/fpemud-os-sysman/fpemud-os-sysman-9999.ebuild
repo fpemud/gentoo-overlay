@@ -46,6 +46,7 @@ RDEPEND="sys-apps/systemd
          dev-python/pygobject
          dev-python/pyopenssl
          dev-python/pyudev
+         dev-python/setproctitle
          dev-python/strict_fsh
          dev-python/strict_hdds[btrfs]
          dev-python/strict_hwcfg
