@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Digital Combat Simulator World
+Type=Application
+Comment=Digital Combat Simulator World
+Exec=digital-combat-simulator-world
+TryExec=digital-combat-simulator-world
+Icon=digital-combat-simulator-world
+Categories=Game;
