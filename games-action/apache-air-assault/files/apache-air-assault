@@ -13,7 +13,7 @@ def die(msg):
 
 def run():
     sysInfo = librungame.util.SysInfo()
-    game = librungame.game.windows.ApacheAirAssault("/opt/apache-air-assault")
+    game = librungame.game.windows.ApacheAirAssault2003("/opt/apache-air-assault")
     runner = librungame.runner.Wine(verbose=2)
     with librungame.RunGame(sysInfo, "apache-air-assault", game, runner).context(edit_or_run=False) as rg:
         game.apply_fullscreen_or_windowed(False)
@@ -23,7 +23,7 @@ def run():
 
 def edit(op, args):
     sysInfo = librungame.util.SysInfo()
-    game = librungame.game.windows.NeedForSpeed9("/opt/need-for-speed9")
+    game = librungame.game.windows.ApacheAirAssault2003("/opt/apache-air-assault")
     runner = librungame.runner.Wine(verbose=0)
     with librungame.RunGame(sysInfo, "need-for-speed9", game, runner).context(edit_or_run=True):
         if op == "show":
