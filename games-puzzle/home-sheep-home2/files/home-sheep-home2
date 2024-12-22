@@ -9,4 +9,5 @@ if __name__ == "__main__":
     game = librungame.game.windows.HomeSheepHome2("/opt/home-sheep-home2")
     runner = librungame.runner.Wine()
     with librungame.RunGame(sysInfo, "home-sheep-home2", game, runner).context(edit_or_run=False) as rg:
+        game.apply_fullscreen_or_windowed(False)
         rg.run("main")
