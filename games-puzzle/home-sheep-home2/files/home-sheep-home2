@@ -13,4 +13,5 @@ if __name__ == "__main__":
     with librungame.RunGame(sysInfo, "home-sheep-home2", game, runner).context(edit_or_run=False) as rg:
         game.apply_fullscreen_or_windowed(False)
         game.apply_resolution(tuner.get_resolution())
+        game.apply_graphics_level(tuner.get_graphics_level())
         rg.run("main")
