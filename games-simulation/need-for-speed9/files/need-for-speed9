@@ -2,9 +2,9 @@
 
 import sys
 import librungame.util
-import librungame.runner
 import librungame.game.windows
-import librungame.game_tuner
+import librungame.runner
+import librungame.tuner
 
 
 def die(msg):

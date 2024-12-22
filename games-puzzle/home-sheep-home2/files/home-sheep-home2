@@ -1,9 +1,9 @@
 #!/usr/bin/python3
 
 import librungame.util
-import librungame.runner
 import librungame.game.windows
-import librungame.game_tuner
+import librungame.runner
+import librungame.tuner
 
 if __name__ == "__main__":
     sysInfo = librungame.util.SysInfo()
