@@ -4,6 +4,7 @@ import sys
 import librungame.util
 import librungame.runner
 import librungame.game.windows
+import librungame.game_tuner
 
 
 def die(msg):
@@ -14,11 +15,12 @@ def die(msg):
 def run():
     sysInfo = librungame.util.SysInfo()
     game = librungame.game.windows.NeedForSpeed9("/opt/need-for-speed9")
+    tuner = librungame.game_tuner.NeedForSpeed9(game, False, False)
     runner = librungame.runner.Wine(verbose=2)
     with librungame.RunGame(sysInfo, "need-for-speed9", game, runner).context(edit_or_run=False) as rg:
         game.apply_fullscreen_or_windowed(False)
-        game.apply_resolution("1600x1200")
-        game.apply_level_of_detail(game.LevelOfDetail.max())
+        game.apply_resolution(tuner.get_resolution())
+        game.apply_level_of_detail(tuner.get_level_of_detail())
         rg.run("main")
 
 

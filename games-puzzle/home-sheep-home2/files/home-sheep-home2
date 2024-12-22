@@ -8,9 +8,9 @@ import librungame.game_tuner
 if __name__ == "__main__":
     sysInfo = librungame.util.SysInfo()
     game = librungame.game.windows.HomeSheepHome2("/opt/home-sheep-home2")
-    game_tuner = librungame.game_tuner.HomeSheepHome2(game, False, True)
+    tuner = librungame.game_tuner.HomeSheepHome2(game, False, True)
     runner = librungame.runner.Wine()
     with librungame.RunGame(sysInfo, "home-sheep-home2", game, runner).context(edit_or_run=False) as rg:
         game.apply_fullscreen_or_windowed(False)
-        game.apply_resolution(game_tuner.get_resolution())
+        game.apply_resolution(tuner.get_resolution())
         rg.run("main")
