@@ -1,8 +1,7 @@
-
 [Desktop Entry]
-Name=Limbo
+Name=LIMBO
 Type=Application
-Comment=The game Limbo
+Comment=LIMBO
 Exec=limbo
 TryExec=limbo
 Icon=limbo

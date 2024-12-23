@@ -1,110 +1,284 @@
-#!/bin/sh
+#!/usr/bin/python3
 
-create_wine_dir ()
-{
-    # get params
-    winedir=${1:?} ; shift			# only accept absolute path without trailing slash
+import sys
+import librungame.util
+import librungame.game.windows
+import librungame.runner
 
-    # exec wine command
-    if [ ! -e "$winedir" ] ; then
-        mkdir -p "$winedir"
-    fi
-    WINEPREFIX="$winedir" wineboot
 
-    # change softlink to real directory in user directory
-    userdir="$winedir/drive_c/users/$(id -un)"
-    SAVEIFS=$IFS
-    IFS=$'\n'
-    for f in `find "$userdir" -print`
-    do
-        if [ ! -L "$f" ] ; then continue ; fi
+def die(msg):
+    print(msg, file=sys.stderr)
+    sys.exit(1)
 
-        unlink $f
-        mkdir $f
-    done
-}
 
-create_link ()
-{
-    # get params
-    srcdir=${1:?} ; shift			# only accept absolute path without trailing slash
-    dstdir=${1:?} ; shift			# same as above
-    dstdir_in="$dstdir/$(basename $srcdir)"
-    
-    # make dstdir in srcdir
-    if [ ! -e "$dstdir_in" ] ; then
-        mkdir -p "$dstdir_in"
-    fi
+def run():
+    sysInfo = librungame.util.SysInfo()
+    game = librungame.game.windows.Limbo("/opt/limbo")
+    runner = librungame.runner.Wine(verbose=2)
+    with librungame.RunGame(sysInfo, "limbo", game, runner).context(edit_or_run=False) as rg:
+        game.apply_fullscreen_or_windowed(False)
+        rg.run("main")
 
-    # do the job
-    SAVEIFS=$IFS
-    IFS=$'\n'
-    for srcf in `find "$srcdir" -print`
-    do
-        # get inner filename
-        f=${srcf:((${#srcdir}+1))}
-        if [ "$f" == "" ] ; then continue ; fi
 
-        # do the job
-        if [[ -d "$srcf" && ! -L "$srcf" ]] ; then
-            # create directory structure
-            mkdir -p "$dstdir_in/$f"
-        else
-            # create softlink
-            ln -s -t `dirname "$dstdir_in/$f"` $srcf
-        fi
-    done
-    IFS=$SAVEIFS
-}
+class ArgParser:
 
-get_cur_lang ()
-{
-    if [ ${LC_ALL:-x} != "x" ] ; then echo "$LC_ALL"
-    elif [ ${LANG:-x} != "x" ] ; then echo "$LANG"
-    elif [ ${LC_LANG:-x} != "x" ] ; then echo "$LC_LANG"
-    else echo ""
-    fi
+    progName = "limbo"
 
-    return 0
-}
+    class ParseError(Exception):
+        pass
 
-# Variables
-GAMEDIR=		# fill by ebuild
-DATADIR=		# fill by ebuild
+    @classmethod
+    def print_help(cls):
+        print('%s is the main entrance of game Need For Speed Most Wanted.' % (cls.progName))
+        print('   Run the game:')
+        print('       %s' % (cls.progName))
+        print('   Config the game:')
+        print('       %s -s                                           # Show game config' % (cls.progName))
+        print('       %s -cg <on|off>                                 # Enable/disable initial anmiation' % (cls.progName))
+        print('   List profiles:')
+        print('       %s -l' % (cls.progName))
+        print('   Inspect a profile:')
+        print('       %s -i <profile>' % (cls.progName))
+        print('   Export key mapping:')
+        print('       %s -e <profile>' % (cls.progName))
+        print('   Modify a profile:')
+        print("       %s -N <new-name> <profile>                      # Change profile name" % (cls.progName))
+        print("       %s -M <new-money> <profile>                     # Set money" % (cls.progName))
+        print("       %s -B <new-bounty> -C <car-index> <profile>     # Set bounty" % (cls.progName))
+        print('')
 
-# Create wine directory
-create_wine_dir "$DATADIR"
-WINEPREFIX="$DATADIR" winetricks d3dx9_43
-WINEPREFIX="$DATADIR" winetricks d3dcompiler_43
+    @staticmethod
+    def parseHelp():
+        if sys.argv[1] == "-h" or sys.argv[1] == "--help":
+            return DynObject()
+        else:
+            return None
 
-# Make links of "$GAMEDIR/*" to "$DATADIR"
-if [ ! -e "$DATADIR/drive_c/Limbo" ] ; then
-    create_link "$GAMEDIR/Limbo" "$DATADIR/drive_c"
+    @classmethod
+    def parseShow(cls):
+        if sys.argv[1] != "-s":
+            return None
 
-    # Copy default config file
-    cp "$GAMEDIR/default-config/settings.txt" "$DATADIR/drive_c/Limbo/"
-    chmod 664 "$DATADIR/drive_c/Limbo/settings.txt"
-fi
+        i = 1
+        while i < len(sys.argv):
+            if sys.argv[i] == "-s":
+                i += 1
+                continue
+            break
+        if i < len(sys.argv):
+            raise cls.ParseError("Error: Redundant argument(s) found.")
+        return DynObject()
 
-# Change language setting
-langu=$(get_cur_lang)
-langu=${langu%%.*}
-case "$langu" in
-    fr)                         dstlang="fr" ;;
-    zh_CN|zh_HK|zh_TW)          dstlang="zh" ;;
-    pt|pt_BR|pt_PT)             dstlang="pt" ;;
-    de)                         dstlang="de" ;;
-    ko)                         dstlang="ko" ;;
-    it)                         dstlang="it" ;;
-    es|es_AR|es_CL|es_ES|es_MX) dstlang="es" ;;
-    ja)                         dstlang="ja" ;;
-    *)                          dstlang="uk" ;;
-esac
-cp "$DATADIR/drive_c/Limbo/settings.txt" "$DATADIR/drive_c/Limbo/settings.txt.last"
-sed -e "s/^language.*$/language = \"$dstlang\"/g" "$DATADIR/drive_c/Limbo/settings.txt.last" > "$DATADIR/drive_c/Limbo/settings.txt"
-rm -f "$DATADIR/drive_c/Limbo/settings.txt.last"
+    @classmethod
+    def parseConfig(cls):
+        if sys.argv[1] not in ["-cg"]:
+            return None
 
-# run the game
-cd "$DATADIR/drive_c/Limbo"
-WINEPREFIX="$DATADIR" wine limbo.exe
+        ret = DynObject()
+        ret.cg = None
 
+        i = 1
+        bFound = False
+        while i < len(sys.argv):
+            if sys.argv[i] == "-cg":
+                if ret.cg is not None:
+                    raise cls.ParseError('Error: Multiple "-cg" arguments found.')
+                if i + 1 >= len(sys.argv) or sys.argv[i + 1] not in ["on", "off"]:
+                    raise cls.ParseError('Error: "on" or "off" must be specified after "-cg" argument.')
+                ret.cg = sys.argv[i + 1]
+                i += 2
+                bFound = True
+                continue
+            break
+        if i < len(sys.argv):
+            raise cls.ParseError("Error: Redundant argument(s) found.")
+        if not bFound:
+            raise cls.ParseError("Error: No modify operation specified.")
+        return ret
+
+    @classmethod
+    def parseList(cls):
+        if sys.argv[1] != "-l":
+            return None
+
+        i = 1
+        while i < len(sys.argv):
+            if sys.argv[i] == "-l":
+                i += 1
+                continue
+            break
+        if i < len(sys.argv):
+            raise cls.ParseError("Error: Redundant argument(s) found.")
+        return DynObject()
+
+    @classmethod
+    def parseInspect(cls):
+        if sys.argv[1] != "-i":
+            return None
+
+        ret = DynObject()
+        ret.profile_name = None
+
+        i = 1
+        while i < len(sys.argv):
+            if sys.argv[i] == "-i":
+                i += 1
+                continue
+            if ret.profile_name is None:
+                ret.profile_name = sys.argv[i]
+                i += 1
+                continue
+            break
+        if i < len(sys.argv):
+            raise cls.ParseError("Error: Redundant argument(s) found.")
+        if ret.profile_name is None:
+            raise cls.ParseError("Error: No profile specified.")
+        return ret
+
+    @classmethod
+    def parseExportKeyMapping(cls):
+        if sys.argv[1] != "-e":
+            return None
+
+        ret = DynObject()
+        ret.profile_name = None
+
+        i = 1
+        while i < len(sys.argv):
+            if sys.argv[i] == "-e":
+                i += 1
+                continue
+            if ret.profile_name is None:
+                ret.profile_name = sys.argv[i]
+                i += 1
+                continue
+            break
+        if i < len(sys.argv):
+            raise cls.ParseError("Error: Redundant argument(s) found.")
+        if ret.profile_name is None:
+            raise cls.ParseError("Error: No profile specified.")
+        return ret
+
+    @classmethod
+    def parseModify(cls):
+        if sys.argv[1] not in ["-N", "-M", "-C", "-B"]:
+            return None
+
+        ret = DynObject()
+        ret.new_profile_name = None
+        ret.new_money = None
+        ret.car_index = None
+        ret.new_bounty = None
+        ret.profile_name = None
+
+        i = 1
+        bFound = False
+        while i < len(sys.argv):
+            if sys.argv[i] == "-N":
+                if ret.new_city_name is not None:
+                    raise cls.ParseError('Error: Multiple "-N" arguments found.')
+                if i + 1 >= len(sys.argv):
+                    raise cls.ParseError('Error: New profile name must be specified after "-N" argument.')
+                ret.new_profile_name = sys.argv[i + 1]
+                i += 2
+                bFound = True
+                continue
+            if sys.argv[i] == "-M":
+                if ret.new_money is not None:
+                    raise cls.ParseError('Error: Multiple "-M" arguments found.')
+                if i + 1 >= len(sys.argv):
+                    raise cls.ParseError('Error: New money value must be specified after "-M" argument.')
+                try:
+                    ret.new_money = int(sys.argv[i + 1])
+                except ValueError:
+                    raise cls.ParseError('Error: New money value must be integer.')
+                i += 2
+                bFound = True
+                continue
+            if sys.argv[i] == "-C":
+                if ret.car_index is not None:
+                    raise cls.ParseError('Error: Multiple "-C" arguments found.')
+                if i + 1 >= len(sys.argv):
+                    raise cls.ParseError('Error: Car index must be specified after "-C" argument.')
+                ret.car_index = sys.argv[i + 1]
+                i += 2
+                bFound = True
+                continue
+            if sys.argv[i] == "-B":
+                if ret.new_bounty is not None:
+                    raise cls.ParseError('Error: Multiple "-B" arguments found.')
+                if i + 1 >= len(sys.argv):
+                    raise cls.ParseError('Error: New bounty value must be specified after "-B" argument.')
+                try:
+                    ret.new_bounty = int(sys.argv[i + 1])
+                except ValueError:
+                    raise cls.ParseError('Error: New bounty value must be integer.')
+                i += 2
+                bFound = True
+                continue
+            if ret.profile_name is None:
+                ret.profile_name = sys.argv[i]
+                i += 1
+                continue
+            break
+        if i < len(sys.argv):
+            raise cls.ParseError("Error: Redundant argument(s) found.")
+        if not bFound:
+            raise cls.ParseError("Error: No modify operation specified.")
+        if ret.profile_name is None:
+            raise cls.ParseError("Error: No profile specified.")
+        if ret.new_bounty is not None:
+            if ret.car_index is None:
+                raise cls.ParseError("Error: No car index specified.")
+        if ret.car_index is not None:
+            if ret.new_bounty is None:
+                raise cls.ParseError("Error: Car index is redundant.")
+        return ret
+
+
+class DynObject:
+    pass
+
+
+if __name__ == "__main__":
+    op = None
+    try:
+        if len(sys.argv) <= 1:
+            run()
+            sys.exit(0)
+
+        args = ArgParser.parseHelp()
+        if args is not None:
+            ArgParser.print_help()
+            sys.exit(0)
+
+        if op is None:
+            args = ArgParser.parseShow()
+            if args is not None:
+                op = "show"
+        if op is None:
+            args = ArgParser.parseConfig()
+            if args is not None:
+                op = "config"
+        if op is None:
+            args = ArgParser.parseList()
+            if args is not None:
+                op = "list"
+        if op is None:
+            args = ArgParser.parseInspect()
+            if args is not None:
+                op = "inspect"
+        if op is None:
+            args = ArgParser.parseExportKeyMapping()
+            if args is not None:
+                op = "export-key-mapping"
+        if op is None:
+            args = ArgParser.parseModify()
+            if args is not None:
+                op = "modify"
+        if op is None:
+            raise ArgParser.ParseError('Argument(s) invalid.')
+        edit(op, args)
+    except ArgParser.ParseError as e:
+        print(str(e) + ' Use "%s -h" to see usage information.' % (ArgParser.progName), file=sys.stderr)
+        sys.exit(1)
