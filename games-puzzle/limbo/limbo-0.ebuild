@@ -15,7 +15,7 @@ KEYWORDS="-* amd64 x86"
 IUSE=""
 
 DEPEND=""
-RDEPEND="games-simulation/limbo-data-gog
+RDEPEND="games-puzzle/limbo-data-gog
          dev-python/librungame
          virtual/wine[abi_x86_32]"
 

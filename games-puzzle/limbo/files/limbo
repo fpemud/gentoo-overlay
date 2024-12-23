@@ -16,7 +16,7 @@ def run():
     game = librungame.game.windows.Limbo("/opt/limbo")
     runner = librungame.runner.Wine(verbose=2)
     with librungame.RunGame(sysInfo, "limbo", game, runner).context(edit_or_run=False) as rg:
-        game.apply_fullscreen_or_windowed(False)
+        game.apply_fullscreen_or_windowed(True)
         rg.run("main")
 
 
