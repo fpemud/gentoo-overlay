@@ -15,13 +15,14 @@ RDEPEND="
 	media-video/pipewire
 	media-video/wireplumber
         media-plugins/gst-plugins-pulse
-	app-misc/brightnessctl
 	gui-wm/wayfire
 	gui-apps/wf-shell
-	gui-apps/wl-clipboard
-	gui-apps/grim
-	gui-apps/slurp
 	app-i18n/fcitx[-autostart]
 	app-i18n/fcitx-gtk
 	app-i18n/fcitx-qt
-	app-i18n/fcitx-chinese-addons"
+	app-i18n/fcitx-chinese-addons
+	app-misc/brightnessctl
+	gui-apps/wl-clipboard
+	gui-apps/grim
+	gui-apps/slurp
+        media-video/uxplay"
