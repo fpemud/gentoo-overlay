@@ -14,6 +14,7 @@ RDEPEND="
 	gui-libs/greetd
 	media-video/pipewire
 	media-video/wireplumber
+        media-plugins/gst-plugins-pulse
 	app-misc/brightnessctl
 	gui-wm/wayfire
 	gui-apps/wf-shell
@@ -23,5 +24,4 @@ RDEPEND="
 	app-i18n/fcitx[-autostart]
 	app-i18n/fcitx-gtk
 	app-i18n/fcitx-qt
-	app-i18n/fcitx-chinese-addons
-"
+	app-i18n/fcitx-chinese-addons"
