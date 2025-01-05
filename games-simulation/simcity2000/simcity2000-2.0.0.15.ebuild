@@ -3,11 +3,12 @@
 # $Header: $
 
 EAPI=8
-inherit desktop
+inherit desktop git-r3
 
 DESCRIPTION="SimCity 2000"
 HOMEPAGE=""
-SRC_URI=""
+EGIT_REPO_URI="https://gitee.com/your-own-os/librungame.git"
+
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -15,19 +16,12 @@ IUSE=""
 RESTRICT="mirror"
 
 DEPEND=""
-RDEPEND="games-simulation/simcity2000-data
+RDEPEND="games-simulation/simcity2000-prog
          dev-python/librungame
          games-emulation/dosbox-staging"
 
-S=${WORKDIR}
-
 src_install() {
-	dobin "${FILESDIR}/sc2000"
-	dobin "${FILESDIR}/sc2000tool"
-	dobin "${FILESDIR}/scurk"
-}
-
-pkg_extra_files() {
-	echo "~/.config/${PN}/***"
-	echo "~/.cache/${PN}/***"
+	dobin "examples/dos/${PN}/sc2000"
+	dobin "examples/dos/${PN}/sc2000tool"
+	dobin "examples/dos/${PN}/scurk"
 }
