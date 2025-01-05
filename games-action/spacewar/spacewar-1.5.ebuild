@@ -14,7 +14,7 @@ IUSE=""
 RESTRICT="mirror"
 
 DEPEND=""
-RDEPEND="games-action/spacewar-data
+RDEPEND="games-action/spacewar-prog
          games-emulation/dosbox-staging"
 
 S=${WORKDIR}
