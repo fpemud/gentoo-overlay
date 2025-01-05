@@ -20,8 +20,6 @@ RDEPEND="games-puzzle/limbo-prog-gog
          dev-python/librungame
          virtual/wine[abi_x86_32]"
 
-S="${WORKDIR}"
-
 src_install() {
 	dobin "examples/windows/${PN}/${PN}"
 	doicon "${FILESDIR}/${PN}.png"
