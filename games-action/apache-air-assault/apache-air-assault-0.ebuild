@@ -4,11 +4,12 @@
 
 EAPI=8
 
-inherit desktop
+inherit desktop git-r3
 
 DESCRIPTION="Apache Air Assault"
 HOMEPAGE=""
-SRC_URI=""
+EGIT_REPO_URI="https://gitee.com/your-own-os/librungame.git"
+
 LICENSE="unknown"
 SLOT="0"
 KEYWORDS="-* amd64 x86"
@@ -16,20 +17,13 @@ IUSE=""
 RESTRICT="mirror"
 
 DEPEND=""
-RDEPEND="games-action/apache-air-assault-data
+RDEPEND="games-action/apache-air-assault-prog
          dev-python/librungame
          virtual/wine[abi_x86_32]
          app-emulation/dxvk[abi_x86_32]"
 
-S="${WORKDIR}"
-
 src_install() {
-	dobin "${FILESDIR}/${PN}"
+	dobin "examples/windows/${PN}/${PN}"
 	doicon "${FILESDIR}/${PN}.png"
 	domenu "${FILESDIR}/${PN}.desktop"
-}
-
-pkg_extra_files() {
-	echo ".config/apache-air-assault/***"
-	echo ".cache/apache-air-assault/***"
 }
