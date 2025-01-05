@@ -21,5 +21,5 @@ RDEPEND="games-simulation/f22-lightning2-prog
          games-emulation/dosbox-staging"
 
 src_install() {
-	dobin "examples/windows/${PN}/${PN}"
+	dobin "examples/dos/${PN}/${PN}"
 }
