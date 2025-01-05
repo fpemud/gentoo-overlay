@@ -14,7 +14,7 @@ IUSE=""
 RESTRICT="mirror"
 
 DEPEND=""
-RDEPEND="games-action/ciscoheat-data
+RDEPEND="games-action/ciscoheat-prog
          games-emulation/dosbox-staging"
 
 S=${WORKDIR}
