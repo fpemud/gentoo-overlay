@@ -21,5 +21,5 @@ RDEPEND="
 S=${WORKDIR}
 
 src_install() {
-	dobin ${FILESDIR}/${PN}
+	dobin ${FILESDIR}/doom1
 }
