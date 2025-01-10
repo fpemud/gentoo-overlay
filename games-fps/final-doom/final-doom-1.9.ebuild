@@ -15,7 +15,7 @@ RDEPEND="
 		~games-fps/final-doom-data-${PV}
 		~games-fps/final-doom-data-gog-${PV}
 	)
-	games-fps/gzdoom[nonfree(+)]
+	games-fps/odamex
 "
 
 S=${WORKDIR}

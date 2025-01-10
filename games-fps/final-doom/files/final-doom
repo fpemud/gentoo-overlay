@@ -1,2 +1,2 @@
 #!/bin/bash -
-gzdoom -iwad /usr/share/doom/tnt.wad
+odamex -iwad /usr/share/doom/tnt.wad

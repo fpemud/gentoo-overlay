@@ -1,2 +1,2 @@
 #!/bin/bash -
-gzdoom -iwad /usr/share/doom/doom2.wad
+odamex -iwad /usr/share/doom/doom2.wad
