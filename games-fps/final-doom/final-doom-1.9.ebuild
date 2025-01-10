@@ -15,11 +15,11 @@ RDEPEND="
 		~games-fps/final-doom-data-${PV}
 		~games-fps/final-doom-data-gog-${PV}
 	)
-	|| (
-		games-fps/gzdoom[nonfree(+)]
-		games-engines/odamex
-		games-fps/chocolate-doom
-		games-fps/doomsday
-		games-fps/prboom-plus
-	)
+	games-fps/gzdoom[nonfree(+)]
 "
+
+S=${WORKDIR}
+
+src_install() {
+	dobin ${FILESDIR}/${PN}
+}

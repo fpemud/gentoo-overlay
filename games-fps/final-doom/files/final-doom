@@ -1,0 +1,2 @@
+#!/bin/bash -
+gzdoom -iwad /usr/share/doom/tnt.wad
