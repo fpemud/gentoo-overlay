@@ -1,0 +1,2 @@
+#!/bin/bash -
+vkquake -basedir /usr/share/quake1
