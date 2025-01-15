@@ -2,20 +2,25 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils games
+EAPI=8
 
-DESCRIPTION="Plants vs Zombies the game"
-HOMEPAGE=""
-SRC_URI="http://fpemud-distfiles.local/pub/${P}.zip"
+inherit desktop git-r3
+
+DESCRIPTION="Plants vs Zombies"
+HOMEPAGE="https://www.ea.com/games/plants-vs-zombies"
+EGIT_REPO_URI="https://gitee.com/your-own-os/librungame.git"
+
 LICENSE="unknown"
 SLOT="2010"
 KEYWORDS="-* amd64 x86"
 IUSE=""
 RESTRICT="mirror"
 
-DEPEND="app-arch/unzip"
-RDEPEND="virtual/wine[abi_x86_32]"
+DEPEND=""
+RDEPEND="games-simulation/plants-vs-zombies-prog
+         dev-python/librungame
+         virtual/wine[abi_x86_32]
+         app-emulation/dxvk[abi_x86_32]"
 
 src_prepare() {
 	return
@@ -26,15 +31,7 @@ src_unpack() {
 }
 
 src_install() {
-	unzip -q "${DISTDIR}/${P}.zip" -d "${D}"
-
-	dogamesbin "${FILESDIR}/${P}"
+	dobin "examples/windows/${PN}/${PN}"
 	doicon "${FILESDIR}/${P}.png"
 	domenu "${FILESDIR}/${P}.desktop"
-
-	prepgamesdirs
-}
-
-pkg_extra_files() {
-	echo "~/.local/share/plants-vs-zombies-${PV}/***"
 }
