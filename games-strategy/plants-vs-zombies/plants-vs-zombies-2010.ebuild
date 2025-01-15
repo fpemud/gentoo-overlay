@@ -23,7 +23,7 @@ RDEPEND="games-strategy/plants-vs-zombies-prog
          app-emulation/dxvk[abi_x86_32]"
 
 src_install() {
-	dobin "examples/windows/${PN}/${PN}"
+	newbin "examples/windows/${PN}/${PN}" "${P}"
 	doicon "${FILESDIR}/${P}.png"
 	domenu "${FILESDIR}/${P}.desktop"
 }
