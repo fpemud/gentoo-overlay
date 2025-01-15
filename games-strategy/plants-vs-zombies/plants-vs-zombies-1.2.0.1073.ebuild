@@ -11,19 +11,19 @@ HOMEPAGE="https://www.ea.com/games/plants-vs-zombies"
 EGIT_REPO_URI="https://gitee.com/your-own-os/librungame.git"
 
 LICENSE="unknown"
-SLOT="2010"
+SLOT="0"
 KEYWORDS="-* amd64 x86"
 IUSE=""
 RESTRICT="mirror"
 
 DEPEND=""
-RDEPEND="games-strategy/plants-vs-zombies-prog
+RDEPEND="=games-strategy/plants-vs-zombies-prog-${PV}
          dev-python/librungame
          virtual/wine[abi_x86_32]
          app-emulation/dxvk[abi_x86_32]"
 
 src_install() {
-	newbin "examples/windows/${PN}/${PN}" "${P}"
-	doicon "${FILESDIR}/${P}.png"
-	domenu "${FILESDIR}/${P}.desktop"
+	dobin "examples/windows/${PN}/${PN}"
+	doicon "${FILESDIR}/${PN}.png"
+	domenu "${FILESDIR}/${PN}.desktop"
 }

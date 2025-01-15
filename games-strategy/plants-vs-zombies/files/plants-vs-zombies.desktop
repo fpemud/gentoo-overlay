@@ -3,7 +3,7 @@
 Name=Plants vs Zombies
 Type=Application
 Comment=The game Plants vs Zombies
-Exec=plants-vs-zombies-2009
-TryExec=plants-vs-zombies-2009
-Icon=plants-vs-zombies-2009
+Exec=plants-vs-zombies
+TryExec=plants-vs-zombies
+Icon=plants-vs-zombies
 Categories=Game;
