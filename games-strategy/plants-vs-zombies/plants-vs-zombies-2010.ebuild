@@ -17,18 +17,10 @@ IUSE=""
 RESTRICT="mirror"
 
 DEPEND=""
-RDEPEND="games-simulation/plants-vs-zombies-prog
+RDEPEND="games-strategy/plants-vs-zombies-prog
          dev-python/librungame
          virtual/wine[abi_x86_32]
          app-emulation/dxvk[abi_x86_32]"
-
-src_prepare() {
-	return
-}
-
-src_unpack() {
-	return
-}
 
 src_install() {
 	dobin "examples/windows/${PN}/${PN}"
