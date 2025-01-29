@@ -37,6 +37,7 @@ RDEPEND="sys-apps/systemd
          dev-python/asyncio-pool
          dev-python/bbki[btrfs]
          dev-python/blessed
+         dev-python/elemlib
          dev-python/gstage4
          dev-python/lxml
          dev-python/mrget
