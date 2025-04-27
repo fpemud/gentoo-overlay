@@ -46,6 +46,7 @@ RDEPEND="sys-apps/systemd
          dev-python/portage_cfg
          dev-python/pygobject
          dev-python/pyopenssl
+         dev-python/python-magic
          dev-python/pyudev
          dev-python/setproctitle
          dev-python/strict_fsh
