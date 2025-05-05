@@ -10,7 +10,7 @@ MY_P="${PN}_${MY_PV}"
 
 DESCRIPTION="C bindings to the Linux Power Capping Framework in sysfs"
 HOMEPAGE="https://github.com/powercap/powercap"
-SRC_URI="https://github.com/powercap/powercap/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/powercap/powercap/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="BSD"
 SLOT="0"

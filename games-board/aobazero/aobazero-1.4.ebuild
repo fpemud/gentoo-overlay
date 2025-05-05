@@ -7,7 +7,7 @@ EAPI=7
 
 DESCRIPTION="AobaZero is a Shogi AI project that aims to replicate AlphaZero Shogi experiment."
 HOMEPAGE="https://github.com/kobanium/aobazero"
-SRC_URI="https://github.com/kobanium/aobazero/archive/v${PV}.tar.gz"
+SRC_URI="mirror://github/kobanium/aobazero/archive/v${PV}.tar.gz"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~ia64 ~mips ~ppc ~ppc64 ~s390 ~sparc ~x86 ~amd64-linux ~x86-linux ~sparc-solaris ~x64-solaris ~x86-solaris"
 
 LICENSE="GPL-3"

@@ -13,7 +13,7 @@ if [[ ${PV} == 9999 ]]; then
 	EGIT_SUBMODULES=( '*' )
 	inherit git-r3
 else
-	SRC_URI="https://github.com/leela-zero/leela-zero/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+	SRC_URI="mirror://github/leela-zero/leela-zero/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 	KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~ia64 ~mips ~ppc ~ppc64 ~s390 ~sparc ~x86 ~amd64-linux ~x86-linux ~sparc-solaris ~x64-solaris ~x86-solaris"
 fi
 

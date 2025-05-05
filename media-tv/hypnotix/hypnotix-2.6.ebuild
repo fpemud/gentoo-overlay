@@ -7,7 +7,7 @@ inherit xdg-utils gnome2-utils
 
 DESCRIPTION="An IPTV streaming application"
 HOMEPAGE="https://github.com/linuxmint/hypnotix"
-SRC_URI="https://github.com/linuxmint/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/linuxmint/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="GPL-3"
 SLOT="0"

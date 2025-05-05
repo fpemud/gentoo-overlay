@@ -6,7 +6,7 @@ EAPI=8
 
 DESCRIPTION="Compiler (C++ emitter) with an editor (IDE) that strives for 100% Qbasic and QuickBasic 4.5 compatibility"
 HOMEPAGE="https://qb64phoenix.com/"
-SRC_URI="https://github.com/QB64-Phoenix-Edition/QB64pe/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/QB64-Phoenix-Edition/QB64pe/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="freedist"
 SLOT="0"

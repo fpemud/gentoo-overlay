@@ -12,7 +12,7 @@ SLOT="0"
 LICENSE="GPL-3"
 IUSE=""
 
-SRC_URI="https://github.com/stuntrally/tracks/archive/${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/stuntrally/tracks/archive/${PV}.tar.gz -> ${P}.tar.gz"
 KEYWORDS="~amd64 ~x86"
 
 S="${WORKDIR}/tracks-${PV}"

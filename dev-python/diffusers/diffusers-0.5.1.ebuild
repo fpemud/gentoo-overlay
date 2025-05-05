@@ -9,7 +9,7 @@ inherit distutils-r1
 
 DESCRIPTION="State-of-the-art diffusion models for image and audio generation in PyTorch"
 HOMEPAGE="https://huggingface.co/docs/diffusers"
-SRC_URI="https://github.com/huggingface/diffusers/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/huggingface/diffusers/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="Apache-2.0"
 SLOT="0"

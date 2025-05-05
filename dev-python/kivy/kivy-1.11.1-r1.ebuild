@@ -11,7 +11,7 @@ DISTUTILS_IN_SOURCE_BUILD=1
 
 DESCRIPTION="Library for rapid development of hardware-accelerated multitouch applications"
 HOMEPAGE="https://kivy.org/"
-SRC_URI="https://github.com/kivy/Kivy/archive/${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/kivy/Kivy/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"

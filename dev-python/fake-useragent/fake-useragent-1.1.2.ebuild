@@ -12,7 +12,7 @@ HOMEPAGE="
 	https://github.com/fake-useragent/fake-useragent
 	https://pypi.org/project/fake-useragent/
 "
-SRC_URI="https://github.com/${PN}/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz"
+SRC_URI="mirror://github/${PN}/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 LICENSE="Apache-2.0"
 SLOT="0"

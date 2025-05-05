@@ -6,7 +6,7 @@ inherit multilib-minimal meson
 
 DESCRIPTION="IPv4 Address Conflict Detection"
 HOMEPAGE="https://github.com/nettools/n-acd"
-SRC_URI="https://github.com/nettools/${PN}/releases/download/v${PV}/${P}.tar.xz"
+SRC_URI="mirror://github/nettools/${PN}/releases/download/v${PV}/${P}.tar.xz"
 
 LICENSE="LGPL-2.1+"
 SLOT="0"

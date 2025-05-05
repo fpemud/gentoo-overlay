@@ -8,7 +8,7 @@ inherit eutils unpacker versionator
 
 DESCRIPTION="Modern Modal Editing - powered by Neovim"
 HOMEPAGE="http://onivim.io"
-SRC_URI="https://github.com/onivim/${PN}/releases/download/v${PV}/Oni-${PV}-amd64-linux.deb"
+SRC_URI="mirror://github/onivim/${PN}/releases/download/v${PV}/Oni-${PV}-amd64-linux.deb"
 
 LICENSE="GitHub"
 SLOT="0"

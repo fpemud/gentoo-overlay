@@ -4,7 +4,7 @@
 
 EAPI=6
 
-SRC_URI="https://github.com/cloudflare/${PN}/archive/v${PV}.tar.gz"
+SRC_URI="mirror://github/cloudflare/${PN}/archive/v${PV}.tar.gz"
 
 DESCRIPTION="--fixme"
 KEYWORDS="-* amd64 x86"

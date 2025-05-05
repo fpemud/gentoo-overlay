@@ -7,7 +7,7 @@ inherit meson vala systemd
 
 DESCRIPTION="A neat notification daemon"
 HOMEPAGE="https://github.com/misterdanb/avizo"
-SRC_URI="https://github.com/misterdanb/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/misterdanb/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="GPL-3"
 SLOT="0"

@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python{3_6,3_7,3_8,3_9} )
 inherit distutils-r1
 
 DESCRIPTION="Improve your Baduk skills by training with KataGo!"
-SRC_URI="https://github.com/sanderland/katrain/archive/v${PV}.tar.gz"
+SRC_URI="mirror://github/sanderland/katrain/archive/v${PV}.tar.gz"
 
 HOMEPAGE="https://github.com/sanderland/katrain"
 LICENSE="unknown"

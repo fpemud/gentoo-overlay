@@ -6,7 +6,7 @@ inherit eutils
 
 DESCRIPTION="Easily and securely share files from the command line. A fully featured Firefox Send client."
 HOMEPAGE="https://gitlab.com/timvisee/ffsend"
-SRC_URI="https://github.com/timvisee/ffsend/releases/download/v${PV}/ffsend-v${PV}-linux-x64"
+SRC_URI="mirror://github/timvisee/ffsend/releases/download/v${PV}/ffsend-v${PV}-linux-x64"
 RESTRICT=""
 LICENSE="GPL-3.0" # Update to proper Gentoo format
 SLOT="0"

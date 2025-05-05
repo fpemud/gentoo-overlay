@@ -7,7 +7,7 @@ inherit cmake
 
 DESCRIPTION="Monero (XMR) Stratum protocol proxy"
 HOMEPAGE="https://xmrig.com/proxy https://github.com/xmrig/xmrig-proxy"
-SRC_URI="https://github.com/xmrig/xmrig-proxy/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/xmrig/xmrig-proxy/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="GPL-3+"
 SLOT="0"

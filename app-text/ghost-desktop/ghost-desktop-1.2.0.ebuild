@@ -8,7 +8,7 @@ inherit eutils unpacker versionator
 
 DESCRIPTION="Ghost Desktop is a beautiful desktop application that allows you to easily manage multiple Ghost blogs and work without distractions."
 HOMEPAGE="https://github.com/TryGhost/Ghost-Desktop"
-SRC_URI="https://github.com/TryGhost/Ghost-Desktop/releases/download/v${PV}/${P}-debian.deb"
+SRC_URI="mirror://github/TryGhost/Ghost-Desktop/releases/download/v${PV}/${P}-debian.deb"
 
 LICENSE="GitHub"
 SLOT="0"

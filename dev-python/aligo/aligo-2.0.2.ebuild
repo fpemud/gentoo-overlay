@@ -7,7 +7,7 @@ DISTUTILS_USE_SETUPTOOLS=pyproject.toml
 inherit distutils-r1
 
 DESCRIPTION="aliyunpan apis."
-SRC_URI="https://github.com/foyoux/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/foyoux/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 HOMEPAGE="http://github.com/foyoux/aligo"
 LICENSE="GPL-3.0"
 

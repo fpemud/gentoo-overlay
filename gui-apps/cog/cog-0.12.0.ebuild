@@ -7,7 +7,7 @@ inherit cmake
 
 DESCRIPTION="Single Window Launcher for WPE WebKit"
 HOMEPAGE="https://github.com/Igalia/cog"
-SRC_URI="https://github.com/Igalia/${PN}/releases/download/${PV}/${P}.tar.xz"
+SRC_URI="mirror://github/Igalia/${PN}/releases/download/${PV}/${P}.tar.xz"
 KEYWORDS="~amd64"
 LICENSE="MIT"
 SLOT="0"

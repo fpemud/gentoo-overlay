@@ -21,7 +21,7 @@ if [[ ${PV} = 9999* ]]; then
 	LIVE_PDEPEND="=${CATEGORY}/${PN}-tracks-${PV}"
 else
 	KEYWORDS="~amd64 ~x86"
-	SRC_URI="https://github.com/${PN}/${PN}/archive/${PV}.tar.gz -> ${P}.tgz"
+	SRC_URI="mirror://github/${PN}/${PN}/archive/${PV}.tar.gz -> ${P}.tgz"
 fi
 
 DEPEND="

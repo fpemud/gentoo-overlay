@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python{3_6,3_7,3_8,3_9} )
 inherit distutils-r1
 
 DESCRIPTION="Draughts Game for Linux"
-SRC_URI="https://github.com/johncheetham/samuel/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/johncheetham/samuel/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 
 HOMEPAGE="http://johncheetham.com/projects/samuel"
 LICENSE="GPL-3"

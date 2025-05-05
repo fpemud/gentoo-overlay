@@ -9,7 +9,7 @@ inherit distutils-r1
 
 DESCRIPTION="A generic and extendable WebDAV server written in Python and based on WSGI"
 HOMEPAGE="https://pypi.org/project/WsgiDAV"
-SRC_URI="https://github.com/mar10/wsgidav/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/mar10/wsgidav/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"

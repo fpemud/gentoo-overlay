@@ -6,7 +6,7 @@ EAPI=8
 
 DESCRIPTION="the Inno Setup Unpacker"
 HOMEPAGE="https://innounp.sourceforge.net"
-SRC_URI="https://github.com/WhatTheBlock/${PN}/releases/download/v${PV}/${PN}.exe"
+SRC_URI="mirror://github/WhatTheBlock/${PN}/releases/download/v${PV}/${PN}.exe"
 LICENSE="GPL"
 SLOT="0"
 KEYWORDS="-* amd64 x86"

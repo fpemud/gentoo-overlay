@@ -10,7 +10,7 @@ inherit distutils-r1
 
 DESCRIPTION="A free, cross-platform emulator for the GW-BASIC family of interpreters"
 HOMEPAGE="https://pc-basic.org"
-SRC_URI="https://github.com/robhagemans/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/robhagemans/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="GPL3"
 SLOT="0"

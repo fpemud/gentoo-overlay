@@ -8,7 +8,7 @@ inherit autotools bash-completion-r1 db-use systemd flag-o-matic
 
 DESCRIPTION="Dogecoin is a community-driven cryptocurrency that was inspired by a Shiba Inu meme."
 HOMEPAGE="https://dogecoin.com"
-SRC_URI="https://github.com/dogecoin/dogecoin/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="mirror://github/dogecoin/dogecoin/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"
