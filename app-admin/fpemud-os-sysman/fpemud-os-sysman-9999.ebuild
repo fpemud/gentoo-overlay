@@ -21,6 +21,7 @@ RDEPEND="sys-apps/systemd
          app-portage/gentoolkit
          net-misc/stunnel
          net-misc/wget
+         sys-apps/nvme-cli
          sys-apps/portage
          dev-util/patchutils
          dev-vcs/git
