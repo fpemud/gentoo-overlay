@@ -28,6 +28,7 @@ RDEPEND="sys-apps/systemd
          dev-vcs/subversion
          sys-boot/grub[grub_platforms_pc,grub_platforms_efi-64,nls,fonts,themes]
          sys-fs/squashfs-tools
+         sys-fs/squashfs-tools-ng
          net-fs/httpdirfs
          >=sys-fs/dosfstools-4.0-r1
          sys-apps/smartmontools
