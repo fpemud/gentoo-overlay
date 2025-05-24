@@ -50,8 +50,12 @@ RDEPEND="sys-apps/systemd
          dev-python/pygit2
          dev-python/pygobject
          dev-python/pyopenssl
+         dev-python/pyparted
+         dev-python/python-linux-procfs
          dev-python/python-magic
          dev-python/pyudev
+         dev-python/requests
+         dev-python/robust_layer
          dev-python/setproctitle
          dev-python/strict_fsh
          dev-python/strict_hdds[btrfs]
@@ -59,10 +63,7 @@ RDEPEND="sys-apps/systemd
          dev-python/strict_nsswitch
          dev-python/strict_pam
          dev-python/strict_pgs
-         dev-python/pyparted
-         dev-python/python-linux-procfs
-         dev-python/requests
-         dev-python/robust_layer
+         dev-python/tenacity
          dev-python/wstage4
          dev-perl/Digest-SHA1
          dev-perl/Proc-ProcessTable"
