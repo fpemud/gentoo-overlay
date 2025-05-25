@@ -55,7 +55,6 @@ RDEPEND="sys-apps/systemd
          dev-python/python-magic
          dev-python/pyudev
          dev-python/requests
-         dev-python/robust_layer
          dev-python/setproctitle
          dev-python/strict_fsh
          dev-python/strict_hdds[btrfs]
