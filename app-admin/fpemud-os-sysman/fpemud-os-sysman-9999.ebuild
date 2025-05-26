@@ -46,7 +46,6 @@ RDEPEND="sys-apps/systemd
          dev-python/mrget
          dev-python/ntplib
          dev-python/passlib
-         dev-python/portage_cfg
          dev-python/pygit2
          dev-python/pygobject
          dev-python/pyopenssl
@@ -62,6 +61,7 @@ RDEPEND="sys-apps/systemd
          dev-python/strict_nsswitch
          dev-python/strict_pam
          dev-python/strict_pgs
+         dev-python/strict_portage_cfg
          dev-python/tenacity
          dev-python/wstage4
          dev-perl/Digest-SHA1
