@@ -62,6 +62,7 @@ RDEPEND="sys-apps/systemd
          dev-python/strict_pam
          dev-python/strict_pgs
          dev-python/strict_portage_cfg
+         dev-python/strict_systemd
          dev-python/tenacity
          dev-python/wstage4
          dev-perl/Digest-SHA1
