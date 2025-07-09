@@ -6,9 +6,9 @@ EAPI=8
 
 inherit git-r3 udev
 
-DESCRIPTION="System manager for Fpemud OS"
+DESCRIPTION="Gentoo scripts for Fpemud OS"
 SRC_URI=""
-EGIT_REPO_URI="https://gitee.com/fpemud/sysman"
+EGIT_REPO_URI="https://gitee.com/fpemud/gentoo-scripts"
 
 KEYWORDS="amd64"
 LICENSE="GPL-3"
