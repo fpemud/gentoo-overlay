@@ -23,9 +23,9 @@ else
 	CLI11_VER="1.9.1"
 
 	SRC_URI="
-		https://github.com/RavenCommunity/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz
-                https://github.com/ethereum/cable/archive/v${CABLE_VER}.tar.gz -> cable-${CABLE_VER}.tar.gz
-                https://github.com/CLIUtils/CLI11/archive/v${CLI11_VER}.tar.gz -> CLI11-${CLI11_VER}.tar.gz
+                mirror://github/RavenCommunity/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz
+                mirror://github/ethereum/cable/archive/v${CABLE_VER}.tar.gz -> cable-${CABLE_VER}.tar.gz
+                mirror://github/CLIUtils/CLI11/archive/v${CLI11_VER}.tar.gz -> CLI11-${CLI11_VER}.tar.gz
 	"
 
 	KEYWORDS="~amd64 ~x86"
