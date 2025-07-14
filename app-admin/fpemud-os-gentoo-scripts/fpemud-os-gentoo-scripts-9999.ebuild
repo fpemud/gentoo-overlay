@@ -46,7 +46,6 @@ RDEPEND="sys-apps/systemd
          dev-python/mrget
          dev-python/ntplib
          dev-python/passlib
-         dev-python/pycups
          dev-python/pygit2
          dev-python/pygobject
          dev-python/pyopenssl
@@ -56,6 +55,7 @@ RDEPEND="sys-apps/systemd
          dev-python/pyudev
          dev-python/requests
          dev-python/setproctitle
+         dev-python/strict_cups_cfg
          dev-python/strict_fsh
          dev-python/strict_hdds[btrfs]
          dev-python/strict_hwcfg
