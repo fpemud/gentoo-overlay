@@ -9,7 +9,7 @@ inherit cmake-utils git-r3
 DESCRIPTION="Corsair AXi Series PSU monitoring application "
 HOMEPAGE="https://github.com/ka87/cpsumon"
 SRC_URI=""
-EGIT_REPO_URI="https://github.com/Hagbard-Celin/cpsumon.git"
+EGIT_REPO_URI="mirror://github/Hagbard-Celin/cpsumon.git"
 
 LICENSE="GPL-2"
 SLOT="0"

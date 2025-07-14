@@ -7,7 +7,7 @@ inherit cmake-utils git-r3
 
 DESCRIPTION="OpenPose: Real-time multi-person keypoint detection library for body, face, and hands estimation."
 HOMEPAGE="https://github.com/CMU-Perceptual-Computing-Lab/openpose"
-EGIT_REPO_URI="https://github.com/CMU-Perceptual-Computing-Lab/openpose.git"
+EGIT_REPO_URI="mirror://github/CMU-Perceptual-Computing-Lab/openpose.git"
 EGIT_REPO_COMMIT="3e957ba6a10884496583ff5c351622049fbd65a0"
 
 LICENSE="UNKNOWN"

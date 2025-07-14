@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="A chess GUI to play against chess engines"
 HOMEPAGE="http://johncheetham.com/projects/jcchess"
-EGIT_REPO_URI="https://github.com/johncheetham/jcchess.git"
+EGIT_REPO_URI="mirror://github/johncheetham/jcchess.git"
 
 LICENSE="GPL-3"
 SLOT="0"

@@ -8,7 +8,7 @@ inherit git-r3
 
 DESCRIPTION="Victory Icon Theme, A Gtk Icon Theme for Linux"
 HOMEPAGE="https://github.com/newhoa/victory-icon-theme"
-EGIT_REPO_URI="https://github.com/newhoa/victory-icon-theme.git"
+EGIT_REPO_URI="mirror://github/newhoa/victory-icon-theme.git"
 
 LICENSE="GPL"
 SLOT="0"

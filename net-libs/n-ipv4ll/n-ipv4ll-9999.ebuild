@@ -6,7 +6,7 @@ inherit multilib-minimal meson git-r3
 
 DESCRIPTION="IPv4 Link-Local Address Selection"
 HOMEPAGE="https://github.com/nettools/n-ipv4ll"
-EGIT_REPO_URI="https://github.com/nettools/n-ipv4ll"
+EGIT_REPO_URI="mirror://github/nettools/n-ipv4ll"
 
 LICENSE="LGPL-2.1+"
 SLOT="0"

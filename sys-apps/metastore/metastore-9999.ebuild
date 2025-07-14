@@ -7,7 +7,7 @@ inherit git-r3
 DESCRIPTION="Tool to store the metadata of files,directories,links in a file tree"
 HOMEPAGE="http://david.hardeman.nu/software.php"
 #EGIT_REPO_URI="git://git.hardeman.nu/metastore.git"
-EGIT_REPO_URI="https://github.com/przemoc/metastore"
+EGIT_REPO_URI="mirror://github/przemoc/metastore"
 
 LICENSE="GPL-2"
 SLOT="0"

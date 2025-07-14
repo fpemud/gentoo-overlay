@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Message channel based on JSON and GIO"
 HOMEPAGE=""
-EGIT_REPO_URI="https://github.com/fpemud/msghole.git"
+EGIT_REPO_URI="mirror://github/fpemud/msghole.git"
 
 LICENSE="GPLv3"
 SLOT="0"

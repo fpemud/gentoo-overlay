@@ -6,7 +6,7 @@ EAPI=6
 
 inherit git-r3
 
-EGIT_REPO_URI="https://github.com/cloudflare/boringtun.git"
+EGIT_REPO_URI="mirror://github/cloudflare/boringtun.git"
 SRC_URI=""
 
 DESCRIPTION="--fixme"

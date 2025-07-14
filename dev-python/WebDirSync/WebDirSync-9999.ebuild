@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Synchronize web directory (http/https/ftp)"
 HOMEPAGE=""
-EGIT_REPO_URI="https://github.com/mirrorshq/WebDirSync.git"
+EGIT_REPO_URI="mirror://github/mirrorshq/WebDirSync.git"
 
 LICENSE="GPLv3"
 SLOT="0"

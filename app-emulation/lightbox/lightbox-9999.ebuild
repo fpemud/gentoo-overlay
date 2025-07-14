@@ -7,7 +7,7 @@ EAPI="6"
 inherit git-r3
 
 DESCRIPTION="A simple virtual machine player"
-EGIT_REPO_URI="https://github.com/fpemud/lightbox.git"
+EGIT_REPO_URI="mirror://github/fpemud/lightbox.git"
 SRC_URI=""
 KEYWORDS="-* amd64 x86"
 

@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Works with Linux namespaces through glibc with pure python."
 HOMEPAGE="https://github.com/Friz-zy/pyspaces"
-EGIT_REPO_URI="https://github.com/Friz-zy/pyspaces.git"
+EGIT_REPO_URI="mirror://github/Friz-zy/pyspaces.git"
 
 LICENSE="MIT"
 KEYWORDS="~amd64 ~ppc ~x86 ~amd64-linux ~x86-linux"

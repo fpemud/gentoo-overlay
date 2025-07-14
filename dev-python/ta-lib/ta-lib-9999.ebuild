@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Python wrapper for TA-Lib"
 HOMEPAGE="http://mrjbq7.github.io/ta-lib"
-EGIT_REPO_URI="https://github.com/mrjbq7/ta-lib"
+EGIT_REPO_URI="mirror://github/mrjbq7/ta-lib"
 
 LICENSE="BSD"
 SLOT="0"

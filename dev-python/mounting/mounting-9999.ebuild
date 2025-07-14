@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Mounting, unmounting, and querying mounts using system calls and /proc"
 HOMEPAGE="https://github.com/thepaul/mounting"
-EGIT_REPO_URI="https://github.com/thepaul/mounting.git"
+EGIT_REPO_URI="mirror://github/thepaul/mounting.git"
 
 LICENSE="MIT"
 KEYWORDS="~amd64 ~ppc ~x86 ~amd64-linux ~x86-linux"

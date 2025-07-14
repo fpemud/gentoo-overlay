@@ -8,7 +8,7 @@ inherit git-r3 eutils python
 
 DESCRIPTION="An incomplete xcb-util port plus some extras"
 HOMEPAGE="https://github.com/BurntSushi/xpybutil"
-EGIT_REPO_URI="https://github.com/BurntSushi/xpybutil.git"
+EGIT_REPO_URI="mirror://github/BurntSushi/xpybutil.git"
 
 LICENSE="WTFPL"
 SLOT="0"

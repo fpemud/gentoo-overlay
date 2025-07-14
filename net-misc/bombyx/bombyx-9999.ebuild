@@ -6,7 +6,7 @@ EAPI=6
 
 inherit git-r3
 
-EGIT_REPO_URI="https://github.com/flexWRT/bombyx.git"
+EGIT_REPO_URI="mirror://github/flexWRT/bombyx.git"
 SRC_URI=""
 
 DESCRIPTION="--fixme"

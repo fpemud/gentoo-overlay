@@ -6,7 +6,7 @@ EAPI="5"
 
 inherit git-r3
 
-EGIT_REPO_URI="https://github.com/fpemud/rshelld-cli.git"
+EGIT_REPO_URI="mirror://github/fpemud/rshelld-cli.git"
 SRC_URI=""
 KEYWORDS="-* amd64 x86"
 

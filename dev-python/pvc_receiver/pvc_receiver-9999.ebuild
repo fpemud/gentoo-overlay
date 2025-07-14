@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="None"
 HOMEPAGE=""
-EGIT_REPO_URI="https://github.com/fpemud/pvc_receiver.git"
+EGIT_REPO_URI="mirror://github/fpemud/pvc_receiver.git"
 
 LICENSE="GPLv3"
 SLOT="0"

@@ -6,7 +6,7 @@ EAPI="5"
 
 inherit git-r3
 
-EGIT_REPO_URI="https://github.com/fpemud/fpemud-vmake.git"
+EGIT_REPO_URI="mirror://github/fpemud/fpemud-vmake.git"
 SRC_URI=""
 KEYWORDS="-* amd64 x86"
 

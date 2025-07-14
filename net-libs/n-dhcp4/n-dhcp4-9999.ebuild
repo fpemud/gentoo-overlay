@@ -6,7 +6,7 @@ inherit multilib-minimal meson git-r3
 
 DESCRIPTION="Dynamic Host Configuration Protocol for IPv4"
 HOMEPAGE="https://github.com/nettools/n-dhcp4"
-EGIT_REPO_URI="https://github.com/nettools/n-dhcp4"
+EGIT_REPO_URI="mirror://github/nettools/n-dhcp4"
 
 LICENSE="LGPL-2.1+"
 SLOT="0"

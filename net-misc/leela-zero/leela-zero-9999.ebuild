@@ -9,7 +9,7 @@ DESCRIPTION="Go engine with no human-provided knowledge, modeled after the Alpha
 HOMEPAGE="https://github.com/leela-zero/leela-zero"
 
 if [[ ${PV} == 9999 ]]; then
-	EGIT_REPO_URI="https://github.com/leela-zero/leela-zero.git"
+	EGIT_REPO_URI="mirror://github/leela-zero/leela-zero.git"
 	EGIT_SUBMODULES=( '*' )
 	inherit git-r3
 else

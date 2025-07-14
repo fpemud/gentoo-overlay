@@ -9,7 +9,7 @@ inherit distutils-r1 eutils git-r3
 
 DESCRIPTION="Python bindings for Linux's fanotify API"
 HOMEPAGE="https://github.com/google/python-fanotify"
-EGIT_REPO_URI="https://github.com/google/python-fanotify.git"
+EGIT_REPO_URI="mirror://github/google/python-fanotify.git"
 
 
 LICENSE="Apache-2.0"

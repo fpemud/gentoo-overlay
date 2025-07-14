@@ -5,7 +5,7 @@
 EAPI="4"
 
 if [[ ${PV} == "9999" ]] ; then
-	EGIT_REPO_URI="https://github.com/fpemud/selfnetd.git"
+	EGIT_REPO_URI="mirror://github/fpemud/selfnetd.git"
 	inherit git-r3
 	SRC_URI=""
 	KEYWORDS="-* amd64 x86"

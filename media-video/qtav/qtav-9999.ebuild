@@ -8,7 +8,7 @@ inherit eutils git-r3
 
 DESCRIPTION="media playback based on Qt, FFmpeg and Cuda"
 HOMEPAGE="https://github.com/wang-bin/QtAV"
-EGIT_REPO_URI="https://github.com/wang-bin/QtAV.git"
+EGIT_REPO_URI="mirror://github/wang-bin/QtAV.git"
 
 LICENSE="LGPL-2.1"
 SLOT="0"

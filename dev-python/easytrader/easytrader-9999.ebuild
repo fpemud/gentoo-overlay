@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION=""
 HOMEPAGE="https://github.com/shidenggui/easytrader"
-EGIT_REPO_URI="https://github.com/shidenggui/easytrader"
+EGIT_REPO_URI="mirror://github/shidenggui/easytrader"
 
 LICENSE="unknown"
 SLOT="0"

@@ -9,8 +9,8 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Ricequant Algorithm Trading System"
 HOMEPAGE="http://rqalpha.io"
-#EGIT_REPO_URI="https://github.com/ricequant/rqalpha"
-EGIT_REPO_URI="https://github.com/fpemud/rqalpha"
+#EGIT_REPO_URI="mirror://github/ricequant/rqalpha"
+EGIT_REPO_URI="mirror://github/fpemud/rqalpha"
 
 LICENSE="Apache-2.0"
 SLOT="0"

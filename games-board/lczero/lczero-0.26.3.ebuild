@@ -8,7 +8,7 @@ inherit meson
 DESCRIPTION="Go engine with no human-provided knowledge, modeled after the AlphaGo Zero paper."
 HOMEPAGE="https://lczero.org"
 SRC_URI="mirror://github/LeelaChessZero/lc0/archive/v${PV}.tar.gz -> lc0-v${P}.tar.gz
-         https://github.com/LeelaChessZero/lczero-common/archive/00fd892e648160c294346c87449126d9bad80a16.tar.gz -> ${P}-common.tar.gz"
+         mirror://github/LeelaChessZero/lczero-common/archive/00fd892e648160c294346c87449126d9bad80a16.tar.gz -> ${P}-common.tar.gz"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~ia64 ~mips ~ppc ~ppc64 ~s390 ~sparc ~x86 ~amd64-linux ~x86-linux ~sparc-solaris ~x64-solaris ~x86-solaris"
 
 LICENSE="GPL-3"

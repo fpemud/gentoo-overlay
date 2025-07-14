@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Python wrapper around OMDb API (Open Movie Database)"
 HOMEPAGE="https://github.com/dgilland/omdb.py"
-EGIT_REPO_URI="https://github.com/dgilland/omdb.py"
+EGIT_REPO_URI="mirror://github/dgilland/omdb.py"
 
 LICENSE="MIT"
 SLOT="0"

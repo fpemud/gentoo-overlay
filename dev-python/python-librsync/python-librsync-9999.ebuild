@@ -9,7 +9,7 @@ inherit distutils-r1 eutils git-r3
 
 DESCRIPTION="Ctypes wrapper for librsync."
 HOMEPAGE="https://github.com/jaknb/python-librsync"
-EGIT_REPO_URI="https://github.com/jaknb/python-librsync.git"
+EGIT_REPO_URI="mirror://github/jaknb/python-librsync.git"
 
 
 LICENSE="MIT"

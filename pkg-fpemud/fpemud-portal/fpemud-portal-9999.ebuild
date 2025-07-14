@@ -6,7 +6,7 @@ EAPI="5"
 
 inherit user git-r3
 
-EGIT_REPO_URI="https://github.com/fpemud/fpemud-portal.git"
+EGIT_REPO_URI="mirror://github/fpemud/fpemud-portal.git"
 SRC_URI=""
 KEYWORDS="-* amd64 x86"
 

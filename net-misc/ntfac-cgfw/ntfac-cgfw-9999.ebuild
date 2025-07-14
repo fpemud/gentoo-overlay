@@ -6,7 +6,7 @@ EAPI="5"
 
 inherit git-r3
 
-EGIT_REPO_URI="https://github.com/fpemud/ntfac-cgfw.git"
+EGIT_REPO_URI="mirror://github/fpemud/ntfac-cgfw.git"
 SRC_URI=""
 KEYWORDS="-* amd64 x86"
 

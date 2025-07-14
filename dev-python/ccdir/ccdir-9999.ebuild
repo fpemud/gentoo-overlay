@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Checksum & compare directories"
 HOMEPAGE=""
-EGIT_REPO_URI="https://github.com/fpemud/ccdir.git"
+EGIT_REPO_URI="mirror://github/fpemud/ccdir.git"
 
 LICENSE="GPLv3"
 SLOT="0"

@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="A utility for rqalpha history"
 HOMEPAGE="https://github.com/shidenggui/easyhistory"
-EGIT_REPO_URI="https://github.com/shidenggui/easyhistory"
+EGIT_REPO_URI="mirror://github/shidenggui/easyhistory"
 
 LICENSE="unknown"
 SLOT="0"

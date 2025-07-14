@@ -9,7 +9,7 @@ inherit cmake-utils git-r3 linux-info python-single-r1 systemd udev versionator
 
 DESCRIPTION="Run Android applications on any GNU/Linux operating system"
 HOMEPAGE="https://anbox.io/"
-EGIT_REPO_URI="https://github.com/fpemud/${PN}.git"
+EGIT_REPO_URI="mirror://github/fpemud/${PN}.git"
 IMG_PATH="$(get_version_component_range 2)/$(get_version_component_range 3)/$(get_version_component_range 4)"
 IMG_REVISION="$(get_version_component_range 5)"
 SRC_URI="http://build.anbox.io/android-images/${IMG_PATH}/android_${IMG_REVISION}_amd64.img"

@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Python DHCP client library based on pyroute2"
 HOMEPAGE=""
-EGIT_REPO_URI="https://github.com/fpemud/pydhcpc.git"
+EGIT_REPO_URI="mirror://github/fpemud/pydhcpc.git"
 
 LICENSE="GPLv3"
 SLOT="0"

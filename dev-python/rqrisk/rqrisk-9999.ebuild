@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="XXXXXXXXX"
 HOMEPAGE="http://rqalpha.io"
-EGIT_REPO_URI="https://github.com/ricequant/rqrisk"
+EGIT_REPO_URI="mirror://github/ricequant/rqrisk"
 
 LICENSE="Apache-2.0"
 SLOT="0"

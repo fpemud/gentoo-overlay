@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Futu Quantitative Trading API"
 HOMEPAGE=""
-EGIT_REPO_URI="https://github.com/FutunnOpen/py-futu-api"
+EGIT_REPO_URI="mirror://github/FutunnOpen/py-futu-api"
 
 LICENSE="Apache-2.0"
 SLOT="0"

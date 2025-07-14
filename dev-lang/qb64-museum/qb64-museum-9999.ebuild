@@ -9,7 +9,7 @@ inherit git-r3
 DESCRIPTION="Programs tested and fixed for QB64-PE"
 HOMEPAGE="https://github.com/a740g/QB64-Museum"
 SRC_URI=""
-EGIT_REPO_URI="https://github.com/a740g/QB64-Museum.git"
+EGIT_REPO_URI="mirror://github/a740g/QB64-Museum.git"
 
 LICENSE="freedist"
 SLOT="0"

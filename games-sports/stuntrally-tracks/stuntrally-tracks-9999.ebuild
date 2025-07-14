@@ -14,7 +14,7 @@ IUSE=""
 
 SRC_URI=""
 KEYWORDS=""
-EGIT_REPO_URI="https://github.com/stuntrally/tracks"
+EGIT_REPO_URI="mirror://github/stuntrally/tracks"
 EGIT_PROJECT="${PN}"
 # Shallowing, since we don't want to fetch few GB of history
 #EGIT_OPTIONS="--depth 1"

@@ -6,7 +6,7 @@ EAPI=7
 
 PYTHON_COMPAT=( python3_9 )
 
-EGIT_REPO_URI="https://github.com/houtianze/bypy.git"
+EGIT_REPO_URI="mirror://github/houtianze/bypy.git"
 
 inherit git-r3 distutils-r1
 

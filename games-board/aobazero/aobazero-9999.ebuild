@@ -7,7 +7,7 @@ inherit git-r3
 
 DESCRIPTION="AobaZero is a Shogi AI project that aims to replicate AlphaZero Shogi experiment."
 HOMEPAGE="https://github.com/kobanium/aobazero"
-EGIT_REPO_URI="https://github.com/kobanium/aobazero.git"
+EGIT_REPO_URI="mirror://github/kobanium/aobazero.git"
 
 LICENSE="GPL-3"
 SLOT="0"

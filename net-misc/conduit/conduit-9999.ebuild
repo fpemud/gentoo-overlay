@@ -8,7 +8,7 @@ inherit git-r3 multilib
 
 DESCRIPTION="Synchronization for GNOME"
 HOMEPAGE="http://www.conduit-project.org"
-EGIT_REPO_URI="https://github.com/fpemud/conduit"
+EGIT_REPO_URI="mirror://github/fpemud/conduit"
 LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="~amd64 ~x86"

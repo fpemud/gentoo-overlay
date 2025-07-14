@@ -9,7 +9,7 @@ inherit distutils-r1 eutils git-r3
 
 DESCRIPTION="A library for parsing and manipulating Advanced SubStation Alpha subtitle files."
 HOMEPAGE="https://github.com/rfw/python-ass"
-EGIT_REPO_URI="https://github.com/rfw/python-ass.git"
+EGIT_REPO_URI="mirror://github/rfw/python-ass.git"
 
 LICENSE="unknown"
 KEYWORDS="~amd64 ~x86"

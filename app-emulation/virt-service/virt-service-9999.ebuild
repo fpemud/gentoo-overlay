@@ -7,7 +7,7 @@ EAPI="6"
 inherit git-r3
 
 DESCRIPTION="A simple virtual machine dbus service provider"
-EGIT_REPO_URI="https://github.com/fpemud/virt-service.git"
+EGIT_REPO_URI="mirror://github/fpemud/virt-service.git"
 SRC_URI=""
 KEYWORDS="-* amd64 x86"
 

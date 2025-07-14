@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="A utility for China Stock"
 HOMEPAGE="https://github.com/shidenggui/easyutils"
-EGIT_REPO_URI="https://github.com/shidenggui/easyutils"
+EGIT_REPO_URI="mirror://github/shidenggui/easyutils"
 
 LICENSE="unknown"
 SLOT="0"

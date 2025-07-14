@@ -8,7 +8,7 @@ inherit git-r3
 
 DESCRIPTION="Emerge remotely using syncupd"
 SRC_URI=""
-EGIT_REPO_URI="https://github.com/fpemud/remote-emerge"
+EGIT_REPO_URI="mirror://github/fpemud/remote-emerge"
 
 KEYWORDS="x86 amd64"
 LICENSE="GPL-3"

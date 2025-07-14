@@ -9,7 +9,7 @@ inherit distutils-r1 git-r3
 
 DESCRIPTION="Enter kernel namespaces from Python."
 HOMEPAGE="https://github.com/zalando/python-nsenter"
-EGIT_REPO_URI="https://github.com/zalando/python-nsenter.git"
+EGIT_REPO_URI="mirror://github/zalando/python-nsenter.git"
 
 LICENSE="Apache-2.0"
 KEYWORDS="~amd64 ~ppc ~x86 ~amd64-linux ~x86-linux"

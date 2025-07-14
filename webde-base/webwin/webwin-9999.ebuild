@@ -8,7 +8,7 @@ inherit git-r3
 
 DESCRIPTION="Main server for Web Desktop Environment"
 SRC_URI=""
-EGIT_REPO_URI="https://github.com/fpemud/webwin"
+EGIT_REPO_URI="mirror://github/fpemud/webwin"
 
 KEYWORDS="-* amd64 x86"
 LICENSE="GPL-3"

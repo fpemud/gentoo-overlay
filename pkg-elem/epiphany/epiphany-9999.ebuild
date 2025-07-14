@@ -4,7 +4,7 @@
 
 EAPI="4"
 
-#EGIT_REPO_URI="https://github.com/fpemud/fpemud-portage.git"
+#EGIT_REPO_URI="mirror://github/fpemud/fpemud-portage.git"
 #inherit git-r3
 SRC_URI=""
 KEYWORDS="-* amd64 x86"

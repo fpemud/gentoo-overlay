@@ -11,7 +11,7 @@ if [[ ${PV} == "9999" ]]; then
 	SCM="git-r3"
 
 	SRC_URI=""
-	EGIT_REPO_URI="https://github.com/SabakiHQ/Sabaki.git"
+	EGIT_REPO_URI="mirror://github/SabakiHQ/Sabaki.git"
 	EGIT_BRANCH="develop"
 else
 	SRC_URI="mirror://github/SabakiHQ/Sabaki/archive/v${PV}.tar.gz -> ${P}.tar.gz"

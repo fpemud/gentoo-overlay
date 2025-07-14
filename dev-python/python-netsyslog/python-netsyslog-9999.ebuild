@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python2_7 )
 
 inherit distutils-r1 eutils git-r3
 
-xEGIT_REPO_URI="https://github.com/gma/python-netsyslog.git"
+xEGIT_REPO_URI="mirror://github/gma/python-netsyslog.git"
 DESCRIPTION="WebSocket support for Python"
 HOMEPAGE="https://github.com/gma/python-netsyslog"
 LICENSE="unknown"

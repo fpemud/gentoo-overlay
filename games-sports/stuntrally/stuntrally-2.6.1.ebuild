@@ -17,7 +17,7 @@ IUSE="dedicated +game editor"
 if [[ ${PV} = 9999* ]]; then
 	SRC_URI=""
 	KEYWORDS=""
-	EGIT_REPO_URI="https://github.com/stuntrally/stuntrally"
+	EGIT_REPO_URI="mirror://github/stuntrally/stuntrally"
 	LIVE_PDEPEND="=${CATEGORY}/${PN}-tracks-${PV}"
 else
 	KEYWORDS="~amd64 ~x86"

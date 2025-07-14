@@ -8,7 +8,7 @@ inherit git-r3
 
 DESCRIPTION="A torrent searching application"
 HOMEPAGE="http://torrent-search.sourceforge.net/"
-EGIT_REPO_URI="https://github.com/fpemud/torrent-search.git"
+EGIT_REPO_URI="mirror://github/fpemud/torrent-search.git"
 
 LICENSE="GPL-3"
 SLOT="0"
