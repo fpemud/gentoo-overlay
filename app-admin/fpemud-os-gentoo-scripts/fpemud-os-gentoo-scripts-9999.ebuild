@@ -13,7 +13,10 @@ EGIT_REPO_URI="https://gitee.com/fpemud/gentoo-scripts"
 KEYWORDS="amd64"
 LICENSE="GPL-3"
 SLOT="0"
-IUSE="os-prober"
+IUSE="os-prober
+      session-physical-gui-workstation
+      session-vnc-vnc-workstation
+      session-rdp-gui-workstation"
 
 RDEPEND="sys-apps/systemd
          app-admin/gentoo-bashrc
@@ -72,6 +75,41 @@ RDEPEND="sys-apps/systemd
 # dependencies for auxillary os detection
 RDEPEND="${RDEPEND}
          os-prober? ( sys-boot/os-prober )"
+
+RDEPEND="${RDEPEND}
+         session-physical-gui-workstation? (
+                 gui-libs/greetd
+                 media-video/pipewire
+                 media-video/wireplumber
+                 media-plugins/gst-plugins-pulse
+                 gui-wm/wayfire
+                 gui-apps/wf-shell
+                 app-i18n/fcitx[-autostart]
+                 app-i18n/fcitx-gtk
+                 app-i18n/fcitx-qt
+                 app-i18n/fcitx-chinese-addons
+                 app-misc/brightnessctl
+                 gui-apps/wl-clipboard
+                 gui-apps/grim
+                 gui-apps/slurp
+                 media-video/uxplay
+         )
+         session-vnc-vnc-workstation? (
+                 gui-apps/wayvnc
+                 app-i18n/fcitx[-autostart]
+                 app-i18n/fcitx-gtk
+                 app-i18n/fcitx-qt
+         )
+         session-rdp-gui-workstation? (
+                 gui-libs/greetd
+                 media-video/pipewire
+                 media-video/wireplumber
+                 gui-wm/wayfire
+                 gui-apps/wf-shell
+                 app-i18n/fcitx[-autostart]
+                 app-i18n/fcitx-gtk
+                 app-i18n/fcitx-qt
+         )"
 
 DEPEND="${RDEPEND}
         virtual/pkgconfig"
