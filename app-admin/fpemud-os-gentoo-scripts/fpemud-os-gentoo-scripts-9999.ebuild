@@ -65,7 +65,7 @@ RDEPEND="sys-apps/systemd
          dev-python/strict_nsswitch
          dev-python/strict_pam
          dev-python/strict_pgs
-         dev-python/strict_portage_cfg
+         dev-python/strict_portage
          dev-python/strict_systemd
          dev-python/tenacity
          dev-python/wstage4
