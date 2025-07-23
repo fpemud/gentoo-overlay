@@ -122,7 +122,7 @@ HTML_DOCS=()
 src_prepare() {
 	eapply_user
 	if ! use os-prober ; then
-		sed -i -e "s/supportOsProber = .*/supportOsProber = False/g" "${WORKDIR}/${P}/lib/fm_param.py"
+		sed -i -e "s/supportOsProber = .*/supportOsProber = False/g" "${WORKDIR}/${P}/sysman/lib/fm_param.py"
 	fi
 }
 
