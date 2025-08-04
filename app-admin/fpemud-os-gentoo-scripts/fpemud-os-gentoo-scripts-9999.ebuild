@@ -126,18 +126,18 @@ src_prepare() {
 	fi
 }
 
+src_install() {
+	default
+	if use session-physical-gui-workstation ; then
+		dodir /usr/lib/systemd/system
+		dosym greetd.service /usr/lib/systemd/system/display-manager.service
+	fi
+}
+
 pkg_postinst() {
 	udev_reload
 }
 
 pkg_postrm() {
 	udev_reload
-}
-
-pkg_extra_files() {
-	echo "/var/cache/bbki/***"
-	echo "/var/lib/bbki/***"
-
-	echo "/var/cache/portage/***"
-	echo "/var/lib/portage/***"
 }
