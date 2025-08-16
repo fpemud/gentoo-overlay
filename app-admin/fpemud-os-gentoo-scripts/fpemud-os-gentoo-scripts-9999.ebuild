@@ -77,6 +77,7 @@ RDEPEND="sys-apps/systemd
 RDEPEND="${RDEPEND}
          os-prober? ( sys-boot/os-prober )"
 
+# media-video/uxplay: it should be in session-physical-gui-workstation, but it hard depends on avahi
 RDEPEND="${RDEPEND}
          session-physical-gui-workstation? (
                  gui-libs/greetd
@@ -93,7 +94,6 @@ RDEPEND="${RDEPEND}
                  gui-apps/wl-clipboard
                  gui-apps/grim
                  gui-apps/slurp
-                 media-video/uxplay
          )
          session-vnc-vnc-workstation? (
                  gui-apps/wayvnc
