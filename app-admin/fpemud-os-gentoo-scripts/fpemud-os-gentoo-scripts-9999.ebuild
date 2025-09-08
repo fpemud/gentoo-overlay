@@ -59,7 +59,7 @@ RDEPEND="sys-apps/systemd
          dev-python/pyudev
          dev-python/requests
          dev-python/setproctitle
-         dev-python/strict_cups_cfg
+         dev-python/strict_cups
          dev-python/strict_fsh
          dev-python/strict_hdds[btrfs]
          dev-python/strict_hwcfg
