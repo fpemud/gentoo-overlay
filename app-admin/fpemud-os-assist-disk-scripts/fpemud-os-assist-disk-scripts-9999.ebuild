@@ -21,6 +21,7 @@ RDEPEND="${RDEPEND}
          app-arch/xz-utils
          dev-python/blessed
          dev-python/gstage4
+         dev-python/pyudev
          dev-python/strict_hdds[bcachefs,btrfs,ntfs]"
 
 src_install() {
