@@ -26,4 +26,10 @@ RDEPEND="${RDEPEND}
 
 src_install() {
     dobin bin/*
+
+    exeinto /usr/libexec
+    doexe libexec/*
+
+    insinto /etc
+    newins etc/bt-agent.conf.jinja2 bt-agent.conf
 }
