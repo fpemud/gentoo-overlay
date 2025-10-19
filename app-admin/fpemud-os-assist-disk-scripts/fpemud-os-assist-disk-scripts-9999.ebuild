@@ -22,9 +22,9 @@ RDEPEND="${RDEPEND}
          dev-python/blessed
          dev-python/grub_install
          dev-python/gstage4
-         dev-python/pybcd
          dev-python/pyudev
-         dev-python/strict_hdds[bcachefs,btrfs,ntfs]"
+         dev-python/strict_hdds[bcachefs,btrfs,ntfs]
+         dev-python/strict_winbcd"
 
 src_install() {
     dobin bin/*
