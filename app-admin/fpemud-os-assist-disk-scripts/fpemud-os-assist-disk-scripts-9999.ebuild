@@ -35,5 +35,5 @@ src_install() {
     doexe libexec/*
 
     insinto /etc
-    newins etc/btagent.conf.jinja2 btagent.conf
+    doins etc/rcagent.conf.in
 }
