@@ -24,6 +24,7 @@ RDEPEND="${RDEPEND}
          dev-python/gstage4
          dev-python/pyudev
          dev-python/strict_hdds[bcachefs,btrfs,ntfs]
+         dev-python/strict_openssh
          dev-python/strict_winbcd"
 
 src_install() {
