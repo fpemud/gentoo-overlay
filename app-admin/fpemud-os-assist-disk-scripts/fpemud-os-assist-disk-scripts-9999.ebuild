@@ -25,7 +25,8 @@ RDEPEND="${RDEPEND}
          dev-python/pyudev
          dev-python/strict_hdds[bcachefs,btrfs,ntfs]
          dev-python/strict_openssh
-         dev-python/strict_winbcd"
+         dev-python/strict_winbcd
+         net-wireless/hostapd"
 
 src_install() {
     dobin bin/*
