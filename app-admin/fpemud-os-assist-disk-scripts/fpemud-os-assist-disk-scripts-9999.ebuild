@@ -26,6 +26,9 @@ RDEPEND="${RDEPEND}
          dev-python/strict_hdds[bcachefs,btrfs,ntfs]
          dev-python/strict_openssh
          dev-python/strict_winbcd
+         net-misc/dhcpcd
+         net-misc/openssh
+         net-wireless/bluez
          net-wireless/hostapd"
 
 src_install() {
