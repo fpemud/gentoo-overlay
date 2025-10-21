@@ -7,10 +7,9 @@ EAPI=8
 inherit git-r3
 
 DESCRIPTION="Scripts for Fpemud OS Assistant Disk"
-SRC_URI=""
 EGIT_REPO_URI="https://gitee.com/fpemud/assist-disk-scripts"
 
-KEYWORDS="x86 amd64"
+KEYWORDS="amd64"
 LICENSE="GPL-3"
 SLOT="0"
 IUSE=""
@@ -30,13 +29,3 @@ RDEPEND="${RDEPEND}
          net-misc/openssh
          net-wireless/bluez
          net-wireless/hostapd"
-
-src_install() {
-    dobin bin/*
-
-    exeinto /usr/libexec
-    doexe libexec/*
-
-    insinto /etc
-    doins etc/rcagent.conf.in
-}
