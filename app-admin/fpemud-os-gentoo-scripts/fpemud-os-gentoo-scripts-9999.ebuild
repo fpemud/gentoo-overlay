@@ -7,7 +7,6 @@ EAPI=8
 inherit git-r3 udev
 
 DESCRIPTION="Gentoo scripts for Fpemud OS"
-SRC_URI=""
 EGIT_REPO_URI="https://gitee.com/fpemud/gentoo-scripts"
 
 KEYWORDS="amd64"
@@ -72,9 +71,6 @@ RDEPEND="sys-apps/systemd
          dev-python/wstage4
          dev-perl/Digest-SHA1
          dev-perl/Proc-ProcessTable"
-
-# dependencies for auxillary os detection
-RDEPEND="${RDEPEND}"
 
 # media-video/uxplay: it should be in session-physical-gui-workstation, but it hard depends on avahi
 RDEPEND="${RDEPEND}
