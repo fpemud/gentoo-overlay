@@ -13,8 +13,7 @@ EGIT_REPO_URI="https://gitee.com/fpemud/gentoo-scripts"
 KEYWORDS="amd64"
 LICENSE="GPL-3"
 SLOT="0"
-IUSE="os-prober
-      session-physical-gui-workstation
+IUSE="session-physical-gui-workstation
       session-vnc-vnc-workstation
       session-rdp-gui-workstation"
 
@@ -75,8 +74,7 @@ RDEPEND="sys-apps/systemd
          dev-perl/Proc-ProcessTable"
 
 # dependencies for auxillary os detection
-RDEPEND="${RDEPEND}
-         os-prober? ( sys-boot/os-prober )"
+RDEPEND="${RDEPEND}"
 
 # media-video/uxplay: it should be in session-physical-gui-workstation, but it hard depends on avahi
 RDEPEND="${RDEPEND}
@@ -119,13 +117,6 @@ DEPEND="${RDEPEND}
 # don't install README doc
 DOCS=()
 HTML_DOCS=()
-
-src_prepare() {
-	eapply_user
-	if ! use os-prober ; then
-		sed -i -e "s/supportOsProber = .*/supportOsProber = False/g" "${WORKDIR}/${P}/sysman/lib/fm_param.py"
-	fi
-}
 
 src_install() {
 	default
