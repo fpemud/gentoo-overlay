@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI="5"
+EAPI=8
 
 DESCRIPTION="A speech recognizer written entirely in the Java programming language: Extra Data"
 HOMEPAGE="http://cmusphinx.sourceforge.net/"

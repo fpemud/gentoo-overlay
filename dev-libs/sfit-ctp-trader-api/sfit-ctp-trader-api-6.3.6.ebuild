@@ -2,8 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
-inherit eutils multilib multilib-minimal
+EAPI=8
+inherit multilib multilib-minimal
 
 DESCRIPTION="SFIT CTP trader API"
 HOMEPAGE="http://www.sfit.com.cn/index.htm"

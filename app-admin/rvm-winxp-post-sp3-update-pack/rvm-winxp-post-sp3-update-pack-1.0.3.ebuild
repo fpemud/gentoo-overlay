@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Id$
 
-EAPI=5
+EAPI=8
 
 DESCRIPTION="RyanVM's Windows XP Post-SP3 Update Pack (x86)"
 HOMEPAGE="http://www.ryanvm.net/msfn/updatepack-sp3.html"

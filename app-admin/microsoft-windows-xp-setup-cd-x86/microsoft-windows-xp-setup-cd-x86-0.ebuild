@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Id$
 
-EAPI=5
+EAPI=8
 
 DESCRIPTION="The .iso image of Microsoft Windows XP setup CD (x86)"
 HOMEPAGE="http://www.microsoft.com/en-us/windows"
