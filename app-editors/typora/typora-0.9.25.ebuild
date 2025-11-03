@@ -2,9 +2,9 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Id$
 
-EAPI=6
+EAPI=8
 
-inherit eutils unpacker versionator
+inherit unpacker
 
 DESCRIPTION="a minimal Markdown reading & writing app."
 HOMEPAGE="http://typora.io"

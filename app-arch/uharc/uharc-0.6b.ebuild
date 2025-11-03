@@ -2,8 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
-inherit eutils
+EAPI=8
 
 DESCRIPTION="high compression multimedia archiver"
 SRC_URI="https://www.sac.sk/download/pack/uharc06b.zip"
