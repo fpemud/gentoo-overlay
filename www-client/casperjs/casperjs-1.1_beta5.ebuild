@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=5
+EAPI=8
 
 EGIT_REPO_URI="git://github.com/n1k0/${PN}.git"
 EGIT_COMMIT="1.1-beta5"

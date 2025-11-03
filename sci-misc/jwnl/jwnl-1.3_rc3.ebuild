@@ -2,7 +2,9 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-inherit eutils versionator java-pkg-2 java-utils-2
+EAPI=8
+
+inherit versionator java-pkg-2 java-utils-2
 
 MY_P=${PN}$(delete_all_version_separators)
 DESCRIPTION="Java interface to WordNet dictionary data"

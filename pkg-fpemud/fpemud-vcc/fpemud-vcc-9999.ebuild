@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI="4"
+EAPI=8
 
 inherit git-r3
 EGIT_REPO_URI="https://coding.net/u/fpemud/p/fpemud-vcc"

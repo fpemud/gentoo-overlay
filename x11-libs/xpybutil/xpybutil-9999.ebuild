@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v3
 # $Header: $
 
-EAPI="4"
+EAPI=8
 
 inherit git-r3 eutils python
 

@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=6
+EAPI=8
 
 SRC_URI="mirror://github/cloudflare/${PN}/archive/v${PV}.tar.gz"
 

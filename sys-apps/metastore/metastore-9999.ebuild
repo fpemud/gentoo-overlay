@@ -2,6 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
+EAPI=8
+
 inherit git-r3
 
 DESCRIPTION="Tool to store the metadata of files,directories,links in a file tree"

@@ -1,7 +1,7 @@
 # Copyright 2017-2019 Gentoo Foundation
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 inherit eutils
 
 DESCRIPTION="Easily and securely share files from the command line. A fully featured Firefox Send client."

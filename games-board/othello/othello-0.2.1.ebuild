@@ -1,6 +1,8 @@
 # Copyright 1999-2021 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+EAPI=8
+
 DESCRIPTION="Othello is a classic strategy game, also known as Reversi"
 HOMEPAGE="http://othello-game.sourceforge.net"
 SRC_URI="mirror://sourceforge/othello-game/${P}.tar.bz2"

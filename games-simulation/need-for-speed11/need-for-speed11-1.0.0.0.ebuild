@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=7
+EAPI=8
 inherit eutils check-reqs
 
 DESCRIPTION="Need For Speed 11 - Hot Pursuit Reloaded"

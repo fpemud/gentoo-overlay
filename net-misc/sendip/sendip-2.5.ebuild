@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI=4
+EAPI=8
 inherit flag-o-matic eutils
 
 DESCRIPTION="SendIP is a commandline tool to allow sending arbitrary IP packets. "

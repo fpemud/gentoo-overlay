@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI="4"
+EAPI=8
 
 #EGIT_REPO_URI="mirror://github/fpemud/fpemud-portage.git"
 #inherit git-r3
