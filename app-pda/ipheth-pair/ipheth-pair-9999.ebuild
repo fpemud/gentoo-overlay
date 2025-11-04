@@ -4,7 +4,7 @@
 
 EAPI=8
 
-inherit autotools eutils git-r3 udev
+inherit autotools git-r3 udev
 
 DESCRIPTION="iPhone USB Ethernet Driver for Linux pairing helper"
 HOMEPAGE="http://giagio.com/wiki/moin.cgi/iPhoneEthernetDriver"

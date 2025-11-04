@@ -3,7 +3,6 @@
 # $Header: $
 
 EAPI=8
-inherit eutils
 
 DESCRIPTION="Yan Fu Dao client for student"
 HOMEPAGE="https://www.yuanfudao.com"

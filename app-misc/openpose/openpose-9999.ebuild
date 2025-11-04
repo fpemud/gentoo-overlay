@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake-utils git-r3
+inherit cmake git-r3
 
 DESCRIPTION="OpenPose: Real-time multi-person keypoint detection library for body, face, and hands estimation."
 HOMEPAGE="https://github.com/CMU-Perceptual-Computing-Lab/openpose"

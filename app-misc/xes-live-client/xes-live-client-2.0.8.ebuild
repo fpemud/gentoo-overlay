@@ -3,7 +3,6 @@
 # $Header: $
 
 EAPI=8
-inherit eutils
 
 DESCRIPTION="Xue Er Si Live Client"
 HOMEPAGE="https://www.xueersi.com"

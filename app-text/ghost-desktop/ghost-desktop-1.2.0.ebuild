@@ -4,7 +4,7 @@
 
 EAPI=8
 
-inherit eutils unpacker versionator
+inherit unpacker
 
 DESCRIPTION="Ghost Desktop is a beautiful desktop application that allows you to easily manage multiple Ghost blogs and work without distractions."
 HOMEPAGE="https://github.com/TryGhost/Ghost-Desktop"

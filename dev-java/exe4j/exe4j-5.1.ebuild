@@ -3,7 +3,6 @@
 # $Header: $
 
 EAPI=8
-inherit eutils
 
 DESCRIPTION="Exe4j is useful if you want to create a Java launcher without an installer."
 HOMEPAGE="http://www.ej-technologies.com"
