@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit git-r3 cmake-utils
+inherit git-r3 cmake
 
 DESCRIPTION="OpenWRT HTTP server"
 HOMEPAGE="http://wiki.openwrt.org/"
