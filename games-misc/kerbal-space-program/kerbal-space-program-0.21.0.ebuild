@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=8
-inherit eutils gnome2-utils games
+inherit gnome2-utils
 
 DESCRIPTION="Kerbal Space Program"
 HOMEPAGE="https://www.kerbalspaceprogram.com"

@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake-utils git-r3
+inherit cmake git-r3
 
 DESCRIPTION="A set of tracks for ${CATEGORY}/${P//-tracks}"
 HOMEPAGE="https://stuntrally.tuxfamily.org/"

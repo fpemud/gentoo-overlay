@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake-utils
+inherit cmake
 
 DESCRIPTION="Go engine with no human-provided knowledge, modeled after the AlphaGo Zero paper."
 HOMEPAGE="https://github.com/leela-zero/leela-zero"

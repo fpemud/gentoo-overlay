@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake-utils
+inherit cmake
 
 DESCRIPTION="A very simple, fast, multithreaded, platform independent HTTP and HTTPS server and client library."
 HOMEPAGE="https://gitlab.com/eidheim/Simple-Web-Server"

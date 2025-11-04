@@ -5,7 +5,7 @@ EAPI=8
 
 [[ ${PV} = 9999* ]] && GIT="git-r3"
 
-inherit cmake-utils ${GIT}
+inherit cmake ${GIT}
 
 DESCRIPTION="Rally game focused on closed rally tracks with possible stunt elements."
 HOMEPAGE="http://stuntrally.tuxfamily.org/"

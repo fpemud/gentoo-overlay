@@ -4,7 +4,7 @@
 
 EAPI=8
 
-inherit eutils unpacker versionator
+inherit unpacker
 
 DESCRIPTION="The streaming torrent client. For OS X, Windows, and Linux."
 HOMEPAGE="https://github.com/feross/webtorrent-desktop"

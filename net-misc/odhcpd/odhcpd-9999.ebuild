@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit git-r3 cmake-utils
+inherit git-r3 cmake
 
 DESCRIPTION="DHCP server for the OpenWRT project."
 HOMEPAGE="https://github.com/sbyx/odhcpd"

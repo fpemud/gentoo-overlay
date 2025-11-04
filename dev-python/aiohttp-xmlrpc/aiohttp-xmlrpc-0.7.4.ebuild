@@ -3,7 +3,8 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{5,6,7,8,9} )
+PYTHON_COMPAT=( python3_{9..14} )
+DISTUTILS_USE_PEP517=setuptools
 
 inherit distutils-r1
 

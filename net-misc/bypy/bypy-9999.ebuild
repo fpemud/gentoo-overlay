@@ -4,8 +4,8 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_9 )
-
+PYTHON_COMPAT=( python3_{9..14} )
+DISTUTILS_USE_PEP517=setuptools
 EGIT_REPO_URI="mirror://github/houtianze/bypy.git"
 
 inherit git-r3 distutils-r1

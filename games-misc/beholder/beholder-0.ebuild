@@ -3,7 +3,6 @@
 # $Header: $
 
 EAPI=8
-inherit eutils games
 
 DESCRIPTION="Beholder"
 HOMEPAGE="http://www.neighbours-from-hell.com"

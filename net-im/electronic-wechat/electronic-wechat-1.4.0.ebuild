@@ -4,7 +4,7 @@
 
 EAPI=8
 
-inherit eutils unpacker versionator
+inherit unpacker
 
 DESCRIPTION="A better WeChat on Mac OS X and Linux. Fewer bugs, more features. Build with Electron."
 HOMEPAGE="https://github.com/geeeeeeeeek/electronic-wechat"

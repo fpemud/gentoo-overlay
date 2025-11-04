@@ -4,7 +4,7 @@
 
 EAPI=8
 
-inherit cmake-utils eutils
+inherit cmake
 
 DESCRIPTION="This is Pluggable Authentication Module for Face based Authentication"
 HOMEPAGE="http://code.google.com/p/pam-face-authentication/"

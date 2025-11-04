@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=8
-inherit eutils check-reqs
+inherit check-reqs
 
 DESCRIPTION="Need For Speed 11 - Hot Pursuit Reloaded"
 HOMEPAGE=""

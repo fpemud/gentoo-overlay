@@ -3,8 +3,9 @@
 
 EAPI=8
 CMAKE_MAKEFILE_GENERATOR="ninja"
-PYTHON_COMPAT=( python3_{7..9} )
-USE_RUBY="ruby24 ruby25 ruby26 ruby27 ruby30"
+PYTHON_COMPAT=( python3_{7..12} )
+DISTUTILS_USE_PEP517=setuptools
+USE_RUBY="ruby24 ruby25 ruby26 ruby27 ruby30 ruby33"
 
 inherit cmake python-any-r1 ruby-single
 

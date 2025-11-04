@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake flag-o-matic user
+inherit cmake flag-o-matic
 
 KERNELS_DIR="opt/lib"
 

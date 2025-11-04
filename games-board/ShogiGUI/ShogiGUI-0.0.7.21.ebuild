@@ -3,7 +3,6 @@
 # $Header: $
 
 EAPI=8
-inherit eutils games
 
 DESCRIPTION=""
 HOMEPAGE="http://shogigui.siganus.com"

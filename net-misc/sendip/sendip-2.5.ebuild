@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=8
-inherit flag-o-matic eutils
+inherit flag-o-matic
 
 DESCRIPTION="SendIP is a commandline tool to allow sending arbitrary IP packets. "
 HOMEPAGE="http://www.earth.li/projectpurple/progs/sendip.html"

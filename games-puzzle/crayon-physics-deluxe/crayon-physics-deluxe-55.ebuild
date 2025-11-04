@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit desktop eutils multilib-minimal
+inherit desktop multilib-minimal
 
 DESCRIPTION="2D physics puzzle / sandbox game."
 HOMEPAGE="http://crayonphysics.com/"

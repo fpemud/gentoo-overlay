@@ -3,8 +3,7 @@
 
 EAPI=8
 
-inherit cmake-utils git-r3
-
+inherit cmake git-r3
 
 DESCRIPTION="Corsair AXi Series PSU monitoring application "
 HOMEPAGE="https://github.com/ka87/cpsumon"

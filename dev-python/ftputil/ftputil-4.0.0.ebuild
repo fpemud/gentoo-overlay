@@ -3,9 +3,10 @@
 # $Header: $
 
 EAPI=8
-PYTHON_COMPAT=( python{3_6,3_7,3_8,3_9} )
+PYTHON_COMPAT=( python3_{9..14} )
+DISTUTILS_USE_PEP517=setuptools
 
-inherit distutils-r1 python-r1 eutils
+inherit distutils-r1
 
 DESCRIPTION="higher-level ftp library using ftplib"
 HOMEPAGE="http://ftputil.sschwarzer.net/trac/wiki"

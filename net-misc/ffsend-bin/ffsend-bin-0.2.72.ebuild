@@ -2,7 +2,6 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-inherit eutils
 
 DESCRIPTION="Easily and securely share files from the command line. A fully featured Firefox Send client."
 HOMEPAGE="https://gitlab.com/timvisee/ffsend"

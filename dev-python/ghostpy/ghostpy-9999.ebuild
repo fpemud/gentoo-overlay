@@ -3,7 +3,8 @@
 # $Header: $
 
 EAPI=8
-PYTHON_COMPAT=( python{3_4,3_5,3_6,3_7} )
+PYTHON_COMPAT=( python3_{7..14} )
+DISTUTILS_USE_PEP517=setuptools
 
 inherit distutils-r1 git-r3
 

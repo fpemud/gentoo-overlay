@@ -3,7 +3,6 @@
 # $Header: $
 
 EAPI=8
-inherit eutils games
 
 DESCRIPTION="StarCraft with BroodWar"
 HOMEPAGE=""

@@ -4,8 +4,6 @@
 
 EAPI=8
 
-inherit eutils games
-
 DESCRIPTION="Grand Theft Auto 3 - Vice City"
 HOMEPAGE=""
 SRC_URI="http://fpemud-distfiles.local/pub/${PN}

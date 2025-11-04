@@ -4,8 +4,6 @@
 
 EAPI=8
 
-inherit eutils games
-
 DESCRIPTION="Grand Theft Auto 3 - San Andreas"
 HOMEPAGE=""
 SRC_URI="http://fpemud-distfiles.local/pub/Grand.Theft.Auto-San.Andreas.iso
