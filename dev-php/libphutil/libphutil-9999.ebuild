@@ -3,7 +3,7 @@
 # $Header: $
 
 EAPI=8
-inherit eutils toolchain-funcs git-r3
+inherit toolchain-funcs git-r3
 
 DESCRIPTION="Collection of utility classes and functions for PHP used by phabricator"
 HOMEPAGE="http://www.phabricator.org"
