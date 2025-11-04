@@ -3,7 +3,6 @@
 # $Header: $
 
 EAPI=8
-inherit eutils
 
 DESCRIPTION="Huo Hua Si Wei client for student"
 HOMEPAGE="https://www.huohua.cn"

@@ -3,7 +3,6 @@
 # $Header: $
 
 EAPI=8
-inherit eutils
 
 DESCRIPTION="ClassIn client for student"
 HOMEPAGE="https://www.eeo.cn"

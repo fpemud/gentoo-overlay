@@ -3,7 +3,6 @@
 # $Header: $
 
 EAPI=8
-inherit eutils
 
 DESCRIPTION=""
 SRC_URI="http://www.guosen.com.cn/guosen/nettrade/soft/new_gxzq_v6_58.exe"

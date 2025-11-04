@@ -3,7 +3,6 @@
 # $Header: $
 
 EAPI=8
-inherit eutils
 
 DESCRIPTION="EastMoney"
 SRC_URI="http://stattg.eastmoney.com/10078 -> dfcft.exe"
