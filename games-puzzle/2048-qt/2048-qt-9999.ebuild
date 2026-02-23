@@ -9,7 +9,7 @@ inherit qmake-utils git-r3
 DESCRIPTION="A Qt-based version of the game 2048"
 HOMEPAGE="https://github.com/fpemud/2048-Qt"
 SRC_URI=""
-EGIT_REPO_URI="${HOMEPAGE}"
+EGIT_REPO_URI="mirror://github/fpemud/2048-Qt"
 
 LICENSE="LGPL-3.0"
 SLOT="0"
